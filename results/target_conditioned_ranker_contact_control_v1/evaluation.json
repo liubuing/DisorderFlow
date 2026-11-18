@@ -1,0 +1,52 @@
+{
+  "scope": "post hoc same-antigen diagnosis; same v1 folds, scaler and alpha; no candidate design",
+  "source_sha256": "8ffbb4e0ed9e2aae5b0f5f1c8d79ecec572b4f15b74101de4f6c3540c81073f6",
+  "v1_protocol_sha256": "a9a7578246d753d22449e197a518aec3ebedeb6eec7186ba9f446ecd0584669b",
+  "control": "Sum 20x20 contact histogram over partner identity, keeping H3 contact degrees and global H3 composition; fit 40 features. Full arm has 420 features, so contrast is not causal.",
+  "folds": {
+    "AAYL49": {
+      "partner_blind": {
+        "n": 281,
+        "spearman": 0.08926652658040278,
+        "top20_recall": 0.3508771929824561,
+        "random_expected_recall": 0.20284697508896798
+      },
+      "typed_contacts": {
+        "n": 281,
+        "spearman": 0.1637130103389524,
+        "top20_recall": 0.3157894736842105,
+        "random_expected_recall": 0.20284697508896798,
+        "delta_spearman_vs_composition": 0.16483038603124836
+      },
+      "composition": {
+        "n": 281,
+        "spearman": -0.0011173756922959446,
+        "top20_recall": 0.19298245614035087,
+        "random_expected_recall": 0.20284697508896798,
+        "delta_spearman_vs_composition": 0.0
+      }
+    },
+    "AAYL51": {
+      "partner_blind": {
+        "n": 227,
+        "spearman": 0.07414866203756075,
+        "top20_recall": 0.2391304347826087,
+        "random_expected_recall": 0.2026431718061674
+      },
+      "typed_contacts": {
+        "n": 227,
+        "spearman": 0.04829306389296459,
+        "top20_recall": 0.1956521739130435,
+        "random_expected_recall": 0.2026431718061674,
+        "delta_spearman_vs_composition": 0.04837770256406711
+      },
+      "composition": {
+        "n": 227,
+        "spearman": -8.463867110252177e-05,
+        "top20_recall": 0.21739130434782608,
+        "random_expected_recall": 0.2026431718061674,
+        "delta_spearman_vs_composition": 0.0
+      }
+    }
+  }
+}

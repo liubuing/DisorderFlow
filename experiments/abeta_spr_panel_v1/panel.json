@@ -1,0 +1,434 @@
+{
+  "doi": "10.1074/jbc.M117.777839",
+  "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5535044/",
+  "source_locator": "Table 1, SPR KD and dash footnote; Table 2, crystal constructs and PDB codes",
+  "scope": "Antibody SPR with peptide analyte. ITC has a separate readout. Crystal coordinates are Fab complexes. Strict matching here requires same ligand construct and supported residue chemistry for the contact-based arms.",
+  "structure_scope": "Four structures reported by this study, selected B/A copy in local mmCIF extracts.",
+  "clone_identity_note": "Paper reports four differences in the variable light domains of clones 6 and 24. Deposited heavy polymer sequences in the selected extracts are not identical; do not encode identical heavy chains based on this prose alone.",
+  "structures": {
+    "5MYO": {
+      "clone": 6,
+      "species": "human",
+      "crystallized_residues": [
+        3,
+        12
+      ],
+      "PEGb": true,
+      "modified_N_terminus": "PCA",
+      "selected_copy": {
+        "heavy": "B",
+        "light": "A",
+        "antigen": "E"
+      },
+      "observed_antigen_CA_by_label_seq_id": {
+        "1": "PCA",
+        "2": "PHE",
+        "3": "ARG",
+        "4": "HIS",
+        "5": "ASP",
+        "6": "SER",
+        "7": "GLY",
+        "8": "TYR",
+        "9": "GLU",
+        "10": "VAL"
+      },
+      "title": "Structure of Pyroglutamate-Abeta-specific Fab c#6 in complex with human Abeta-pE3-12-PEGb",
+      "source_file": "data/successor_v3_exploratory/structures_final/cif/pdb_00005myo-B-A.cif",
+      "sha256": "045cd628f79daa53f7b90588bb7898aa707a0f3f01505cbea83ef72049fe853d"
+    },
+    "5MYX": {
+      "clone": 24,
+      "species": "human",
+      "crystallized_residues": [
+        3,
+        18
+      ],
+      "PEGb": false,
+      "modified_N_terminus": "PCA",
+      "selected_copy": {
+        "heavy": "B",
+        "light": "A",
+        "antigen": "E"
+      },
+      "observed_antigen_CA_by_label_seq_id": {
+        "1": "PCA",
+        "2": "PHE",
+        "3": "ARG",
+        "4": "HIS",
+        "5": "ASP",
+        "6": "SER",
+        "7": "GLY",
+        "8": "TYR",
+        "9": "GLU",
+        "10": "VAL",
+        "11": "HIS",
+        "12": "HIS"
+      },
+      "title": "Structure of Pyroglutamate-Abeta-specific Fab c#24 in complex with human Abeta-pE3-18",
+      "source_file": "data/successor_v3_exploratory/structures_final/cif/pdb_00005myx-B-A.cif",
+      "sha256": "a021c7bf46c21bdbbf1c118c8d72e939eab91e3bf628b9ab1672aef7b8e4b6ba"
+    },
+    "5MY4": {
+      "clone": 17,
+      "species": "human",
+      "crystallized_residues": [
+        3,
+        12
+      ],
+      "PEGb": true,
+      "modified_N_terminus": "PCA",
+      "selected_copy": {
+        "heavy": "B",
+        "light": "A",
+        "antigen": "C"
+      },
+      "observed_antigen_CA_by_label_seq_id": {
+        "1": "PCA",
+        "2": "PHE",
+        "3": "ARG",
+        "4": "HIS",
+        "5": "ASP",
+        "6": "SER"
+      },
+      "title": "Structure of Pyroglutamate-Abeta-specific Fab c#17 in complex with human Abeta-pE3-12PEGb",
+      "source_file": "data/successor_v3_exploratory/structures_final/cif/pdb_00005my4-B-A.cif",
+      "sha256": "362235fafcfe81bd4a9eaa386844b9a40e0d05b4a04110cf2131984a8939a1a7"
+    },
+    "5MYK": {
+      "clone": 17,
+      "species": "mouse",
+      "crystallized_residues": [
+        3,
+        18
+      ],
+      "PEGb": true,
+      "modified_N_terminus": "PCA",
+      "selected_copy": {
+        "heavy": "B",
+        "light": "A",
+        "antigen": "C"
+      },
+      "observed_antigen_CA_by_label_seq_id": {
+        "1": "PCA",
+        "2": "PHE",
+        "3": "GLY",
+        "4": "HIS",
+        "5": "ASP",
+        "6": "SER"
+      },
+      "title": "Structure of Pyroglutamate-Abeta-specific Fab c#17 in complex with murine Abeta-pE3-18PEGb",
+      "source_file": "data/successor_v3_exploratory/structures_final/cif/pdb_00005myk-B-A.cif",
+      "sha256": "051020435e91402490c31029d174fc7f5b29df0d2764fc47b3948b5549fef60d"
+    }
+  },
+  "rows": [
+    {
+      "clone": 6,
+      "species": "human",
+      "start": 3,
+      "end": 18,
+      "N_terminal_pyroglutamate": true,
+      "assay": "SPR",
+      "KD_status": "point_estimate",
+      "KD_nM": 6.7,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": null,
+      "related_same_species_clone_modified_structures": [
+        "5MYO"
+      ],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "PCA outside supported alphabet"
+    },
+    {
+      "clone": 24,
+      "species": "human",
+      "start": 3,
+      "end": 18,
+      "N_terminal_pyroglutamate": true,
+      "assay": "SPR",
+      "KD_status": "point_estimate",
+      "KD_nM": 1.8,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": null,
+      "related_same_species_clone_modified_structures": [
+        "5MYX"
+      ],
+      "antigen_construct_matches": [
+        "5MYX"
+      ],
+      "contact_input_eligible": false,
+      "reason": "PCA outside supported alphabet"
+    },
+    {
+      "clone": 17,
+      "species": "human",
+      "start": 3,
+      "end": 18,
+      "N_terminal_pyroglutamate": true,
+      "assay": "SPR",
+      "KD_status": "point_estimate",
+      "KD_nM": 1.3,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": null,
+      "related_same_species_clone_modified_structures": [
+        "5MY4"
+      ],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "PCA outside supported alphabet"
+    },
+    {
+      "clone": 6,
+      "species": "human",
+      "start": 1,
+      "end": 18,
+      "N_terminal_pyroglutamate": false,
+      "assay": "SPR",
+      "KD_status": "lower_bound",
+      "KD_nM": null,
+      "KD_lower_bound_nM": 30000,
+      "ND_max_tested_nM": null,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "No same-clone unmodified ligand complex in study"
+    },
+    {
+      "clone": 24,
+      "species": "human",
+      "start": 1,
+      "end": 18,
+      "N_terminal_pyroglutamate": false,
+      "assay": "SPR",
+      "KD_status": "lower_bound",
+      "KD_nM": null,
+      "KD_lower_bound_nM": 12600,
+      "ND_max_tested_nM": null,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "No same-clone unmodified ligand complex in study"
+    },
+    {
+      "clone": 17,
+      "species": "human",
+      "start": 1,
+      "end": 18,
+      "N_terminal_pyroglutamate": false,
+      "assay": "SPR",
+      "KD_status": "point_estimate",
+      "KD_nM": 3120,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": null,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "No same-clone unmodified ligand complex in study"
+    },
+    {
+      "clone": 6,
+      "species": "human",
+      "start": 2,
+      "end": 18,
+      "N_terminal_pyroglutamate": false,
+      "assay": "SPR",
+      "KD_status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": 1000,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "No same-clone unmodified ligand complex in study"
+    },
+    {
+      "clone": 24,
+      "species": "human",
+      "start": 2,
+      "end": 18,
+      "N_terminal_pyroglutamate": false,
+      "assay": "SPR",
+      "KD_status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": 1000,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "No same-clone unmodified ligand complex in study"
+    },
+    {
+      "clone": 17,
+      "species": "human",
+      "start": 2,
+      "end": 18,
+      "N_terminal_pyroglutamate": false,
+      "assay": "SPR",
+      "KD_status": "point_estimate",
+      "KD_nM": 293,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": null,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "No same-clone unmodified ligand complex in study"
+    },
+    {
+      "clone": 6,
+      "species": "human",
+      "start": 3,
+      "end": 18,
+      "N_terminal_pyroglutamate": false,
+      "assay": "SPR",
+      "KD_status": "point_estimate",
+      "KD_nM": 1720,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": null,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "No same-clone unmodified ligand complex in study"
+    },
+    {
+      "clone": 24,
+      "species": "human",
+      "start": 3,
+      "end": 18,
+      "N_terminal_pyroglutamate": false,
+      "assay": "SPR",
+      "KD_status": "lower_bound",
+      "KD_nM": null,
+      "KD_lower_bound_nM": 500,
+      "ND_max_tested_nM": null,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "No same-clone unmodified ligand complex in study"
+    },
+    {
+      "clone": 17,
+      "species": "human",
+      "start": 3,
+      "end": 18,
+      "N_terminal_pyroglutamate": false,
+      "assay": "SPR",
+      "KD_status": "point_estimate",
+      "KD_nM": 326,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": null,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "No same-clone unmodified ligand complex in study"
+    },
+    {
+      "clone": 6,
+      "species": "human",
+      "start": 4,
+      "end": 18,
+      "N_terminal_pyroglutamate": false,
+      "assay": "SPR",
+      "KD_status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": 10000,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "No same-clone unmodified ligand complex in study"
+    },
+    {
+      "clone": 24,
+      "species": "human",
+      "start": 4,
+      "end": 18,
+      "N_terminal_pyroglutamate": false,
+      "assay": "SPR",
+      "KD_status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": 10000,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "No same-clone unmodified ligand complex in study"
+    },
+    {
+      "clone": 17,
+      "species": "human",
+      "start": 4,
+      "end": 18,
+      "N_terminal_pyroglutamate": false,
+      "assay": "SPR",
+      "KD_status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": 10000,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "No same-clone unmodified ligand complex in study"
+    },
+    {
+      "clone": 6,
+      "species": "mouse",
+      "start": 3,
+      "end": 18,
+      "N_terminal_pyroglutamate": true,
+      "assay": "SPR",
+      "KD_status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": 1000,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "PCA outside supported alphabet"
+    },
+    {
+      "clone": 24,
+      "species": "mouse",
+      "start": 3,
+      "end": 18,
+      "N_terminal_pyroglutamate": true,
+      "assay": "SPR",
+      "KD_status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": 1000,
+      "related_same_species_clone_modified_structures": [],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "PCA outside supported alphabet"
+    },
+    {
+      "clone": 17,
+      "species": "mouse",
+      "start": 3,
+      "end": 18,
+      "N_terminal_pyroglutamate": true,
+      "assay": "SPR",
+      "KD_status": "point_estimate",
+      "KD_nM": 19,
+      "KD_lower_bound_nM": null,
+      "ND_max_tested_nM": null,
+      "related_same_species_clone_modified_structures": [
+        "5MYK"
+      ],
+      "antigen_construct_matches": [],
+      "contact_input_eligible": false,
+      "reason": "PCA outside supported alphabet"
+    }
+  ],
+  "summary": {
+    "pairs": 18,
+    "SPR_status_counts": {
+      "point_estimate": 8,
+      "lower_bound": 3,
+      "not_detected": 7
+    },
+    "matching_ligand_construct": 1,
+    "eligible_for_three_arm_comparison": 0
+  }
+}
