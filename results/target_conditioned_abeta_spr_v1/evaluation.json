@@ -1,0 +1,315 @@
+{
+  "classification": "posthoc_qualitative_nonconfirmatory_n4",
+  "scope": "AAYL-trained three frozen arms applied to the 4 structure-linked Piechotta SPR pairs; independent antigen; no screening claim",
+  "primary_metric_note": "Pre-registered top-20% recall is not computable: 4 pairs give ceil(0.2*4)=1. This check validates the pipeline and records clone ordering only.",
+  "pair_selection": "All 4 of 18 rows with a same-clone, same-species pE3-bound structure (5MYO, 5MYX, 5MY4, 5MYK). partner_blind is exempt from the PCA alphabet rule because its features are invariant to antigen residue identity by construction.",
+  "training": "All 508 AAYL eligible rows; StandardScaler + Ridge alpha 10 svd per frozen protocol; no tuning; no A\u03b2 data in training.",
+  "mapping_policy": {
+    "PCA": "E",
+    "note": "Pre-specified for this check. Affects only typed_contacts; partner_blind sums over the antigen axis and is invariant to this mapping; composition never sees the antigen."
+  },
+  "h3_delimitation": "Nearest framework Cys before the FR4 JH motif (WG[QKRT]GT[A-Z][VL]TV), exclusive on both ends; reproduces all 12 abbibench_structural_audit_v1 cdr_h3_sequence values.",
+  "measured_order_strongest_first": [
+    "5MY4",
+    "5MYX",
+    "5MYO",
+    "5MYK"
+  ],
+  "pairs": [
+    {
+      "structure": "5MYO",
+      "row_index": 0,
+      "clone": 6,
+      "species": "human",
+      "kd_nM": 6.7,
+      "endpoint": 8.173925197299173,
+      "h3_sequence": "TREAKREWDETY",
+      "antigen_mapped": "EFRHDSGYEV"
+    },
+    {
+      "structure": "5MYX",
+      "row_index": 1,
+      "clone": 24,
+      "species": "human",
+      "kd_nM": 1.8,
+      "endpoint": 8.744727494896694,
+      "h3_sequence": "AREGYIVY",
+      "antigen_mapped": "EFRHDSGYEVHH"
+    },
+    {
+      "structure": "5MY4",
+      "row_index": 2,
+      "clone": 17,
+      "species": "human",
+      "kd_nM": 1.3,
+      "endpoint": 8.886056647693163,
+      "h3_sequence": "ARYDYDNILDYVMDY",
+      "antigen_mapped": "EFRHDS"
+    },
+    {
+      "structure": "5MYK",
+      "row_index": 17,
+      "clone": 17,
+      "species": "mouse",
+      "kd_nM": 19,
+      "endpoint": 7.721246399047171,
+      "h3_sequence": "ARYDYDNILDYVMDY",
+      "antigen_mapped": "EFGHDS"
+    }
+  ],
+  "arms": {
+    "composition": {
+      "predictions": [
+        6.037729651298196,
+        6.002904944524955,
+        5.571928642943012,
+        5.571928642943012
+      ],
+      "predicted_order_strongest_first": [
+        "5MYO",
+        "5MYX",
+        "5MY4",
+        "5MYK"
+      ],
+      "spearman_n4": -0.10540925533894598,
+      "kendall_tau_n4": -0.18257418583505539,
+      "pairwise": [
+        {
+          "structures": [
+            "5MYO",
+            "5MYX"
+          ],
+          "predicted_sign": 1,
+          "measured_sign": -1,
+          "status": "disagree"
+        },
+        {
+          "structures": [
+            "5MYO",
+            "5MY4"
+          ],
+          "predicted_sign": 1,
+          "measured_sign": -1,
+          "status": "disagree"
+        },
+        {
+          "structures": [
+            "5MYO",
+            "5MYK"
+          ],
+          "predicted_sign": 1,
+          "measured_sign": 1,
+          "status": "agree"
+        },
+        {
+          "structures": [
+            "5MYX",
+            "5MY4"
+          ],
+          "predicted_sign": 1,
+          "measured_sign": -1,
+          "status": "disagree"
+        },
+        {
+          "structures": [
+            "5MYX",
+            "5MYK"
+          ],
+          "predicted_sign": 1,
+          "measured_sign": 1,
+          "status": "agree"
+        },
+        {
+          "structures": [
+            "5MY4",
+            "5MYK"
+          ],
+          "predicted_sign": 0,
+          "measured_sign": 1,
+          "status": "tie"
+        }
+      ],
+      "pairwise_counts": {
+        "agree": 2,
+        "disagree": 3,
+        "tie": 1
+      }
+    },
+    "partner_blind": {
+      "predictions": [
+        6.126081355864762,
+        5.897453450420953,
+        5.213378267911926,
+        5.213378267911926
+      ],
+      "predicted_order_strongest_first": [
+        "5MYO",
+        "5MYX",
+        "5MY4",
+        "5MYK"
+      ],
+      "spearman_n4": -0.10540925533894598,
+      "kendall_tau_n4": -0.18257418583505539,
+      "pairwise": [
+        {
+          "structures": [
+            "5MYO",
+            "5MYX"
+          ],
+          "predicted_sign": 1,
+          "measured_sign": -1,
+          "status": "disagree"
+        },
+        {
+          "structures": [
+            "5MYO",
+            "5MY4"
+          ],
+          "predicted_sign": 1,
+          "measured_sign": -1,
+          "status": "disagree"
+        },
+        {
+          "structures": [
+            "5MYO",
+            "5MYK"
+          ],
+          "predicted_sign": 1,
+          "measured_sign": 1,
+          "status": "agree"
+        },
+        {
+          "structures": [
+            "5MYX",
+            "5MY4"
+          ],
+          "predicted_sign": 1,
+          "measured_sign": -1,
+          "status": "disagree"
+        },
+        {
+          "structures": [
+            "5MYX",
+            "5MYK"
+          ],
+          "predicted_sign": 1,
+          "measured_sign": 1,
+          "status": "agree"
+        },
+        {
+          "structures": [
+            "5MY4",
+            "5MYK"
+          ],
+          "predicted_sign": 0,
+          "measured_sign": 1,
+          "status": "tie"
+        }
+      ],
+      "pairwise_counts": {
+        "agree": 2,
+        "disagree": 3,
+        "tie": 1
+      }
+    },
+    "typed_contacts": {
+      "predictions": [
+        5.028307334327803,
+        6.896092702861682,
+        7.7667418166736715,
+        7.241352136461776
+      ],
+      "predicted_order_strongest_first": [
+        "5MY4",
+        "5MYK",
+        "5MYX",
+        "5MYO"
+      ],
+      "spearman_n4": 0.39999999999999997,
+      "kendall_tau_n4": 0.3333333333333334,
+      "pairwise": [
+        {
+          "structures": [
+            "5MYO",
+            "5MYX"
+          ],
+          "predicted_sign": -1,
+          "measured_sign": -1,
+          "status": "agree"
+        },
+        {
+          "structures": [
+            "5MYO",
+            "5MY4"
+          ],
+          "predicted_sign": -1,
+          "measured_sign": -1,
+          "status": "agree"
+        },
+        {
+          "structures": [
+            "5MYO",
+            "5MYK"
+          ],
+          "predicted_sign": -1,
+          "measured_sign": 1,
+          "status": "disagree"
+        },
+        {
+          "structures": [
+            "5MYX",
+            "5MY4"
+          ],
+          "predicted_sign": -1,
+          "measured_sign": -1,
+          "status": "agree"
+        },
+        {
+          "structures": [
+            "5MYX",
+            "5MYK"
+          ],
+          "predicted_sign": -1,
+          "measured_sign": 1,
+          "status": "disagree"
+        },
+        {
+          "structures": [
+            "5MY4",
+            "5MYK"
+          ],
+          "predicted_sign": 1,
+          "measured_sign": 1,
+          "status": "agree"
+        }
+      ],
+      "pairwise_counts": {
+        "agree": 4,
+        "disagree": 2,
+        "tie": 0
+      }
+    }
+  },
+  "limitations": [
+    "n=4, post hoc, non-confirmatory; measured values were known before this check",
+    "observed antigen spans only pE3-8 to pE3-14 depending on structure (C-terminal disorder)",
+    "geometry comes from the crystallized pE3-bound construct, including PEGb where present",
+    "PCA->E approximates pyroglutamate chemistry in the typed arm",
+    "single antigen family and 3 clones; endpoint scale transferred from AAYL AlphaSeq estimates",
+    "composition cannot separate the two c#17 rows (identical H3) by construction"
+  ],
+  "input_digests": {
+    "panel": "2c404d304d904521916179952cfd8f18019044052673ff25feefda4027f65b4c",
+    "cohort": "8ffbb4e0ed9e2aae5b0f5f1c8d79ecec572b4f15b74101de4f6c3540c81073f6",
+    "module": "b6977bcce0e87fcd0acb85c8ff88e98e96175c6387e1353b968803b00d866f62",
+    "v1_script": "23820d879847938787fe205bc2b780056cdd8a9f4f2c8e701e57faad2ccc6446",
+    "control_script": "2126d3e1ce6fa5c0485316f274a087885ef6db107feac745132ea14f7b8d602a",
+    "structures": {
+      "5MYO": "045cd628f79daa53f7b90588bb7898aa707a0f3f01505cbea83ef72049fe853d",
+      "5MYX": "a021c7bf46c21bdbbf1c118c8d72e939eab91e3bf628b9ab1672aef7b8e4b6ba",
+      "5MY4": "362235fafcfe81bd4a9eaa386844b9a40e0d05b4a04110cf2131984a8939a1a7",
+      "5MYK": "051020435e91402490c31029d174fc7f5b29df0d2764fc47b3948b5549fef60d"
+    }
+  },
+  "deployment": "research only; app and checkpoints unchanged"
+}

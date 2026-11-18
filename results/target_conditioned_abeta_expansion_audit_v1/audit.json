@@ -1,0 +1,102 @@
+{
+  "classification": "retrospective_expansion_reproduction_and_provenance_audit",
+  "input_sha256": {
+    "panel": "37c08ea5668a50872acb27a0d5255fa7f28cb7b920fd6b30b8e25df331f1328c",
+    "evaluation": "dc85965472ca6289a8cb1e3944576bedc28faf0432b622d3588e06b4b190a514",
+    "evaluator": "4dfa29bd85b23ed10797e3090a07c02b8cc2018ffe0bccf2052ca3c3e89086e2",
+    "audit_script": "5b147c9f9cd03d5e917a3782272ca9aa79e368eea5f786123eea6fe73bdc2c7e"
+  },
+  "reproduction": {
+    "evaluation_objects_identical": true,
+    "evaluation_bytes_identical": true,
+    "scored_pairs": 13,
+    "all_reported_h3_checks_agree": true
+  },
+  "pool_membership": {
+    "historical_strict": 5,
+    "historical_expanded_total": 13,
+    "expanded_additional_to_strict": 8,
+    "nested_pools": true
+  },
+  "structures": {
+    "data/successor_v3_exploratory/structures_final/cif/pdb_00005myx-B-A.cif": "a021c7bf46c21bdbbf1c118c8d72e939eab91e3bf628b9ab1672aef7b8e4b6ba",
+    "experiments/abeta_pairs_panel_v2/structures/4ONG.cif": "929cf1e3684a845649434ced1881c5afca4eca96f60aaee1d60f0c94c953dd5a",
+    "data/successor_v3_exploratory/structures_final/cif/pdb_00005myo-B-A.cif": "045cd628f79daa53f7b90588bb7898aa707a0f3f01505cbea83ef72049fe853d",
+    "data/successor_v3_exploratory/structures_final/cif/pdb_00005myk-B-A.cif": "051020435e91402490c31029d174fc7f5b29df0d2764fc47b3948b5549fef60d",
+    "data/successor_v3_exploratory/structures_final/cif/pdb_00005my4-B-A.cif": "362235fafcfe81bd4a9eaa386844b9a40e0d05b4a04110cf2131984a8939a1a7",
+    "experiments/abeta_pairs_panel_v2/structures/4HIX.pdb": "2bb5404a3b66741f02e89b899f36982fb33f16f042149e3614435f4748004201",
+    "experiments/abeta_pairs_panel_v2/structures/6CO3.cif": "4a4268af66119e042baae3c36d8f1dcc71d3e87f7da9228ada415c6bbc550c61",
+    "experiments/abeta_pairs_panel_v2/structures/5CSZ.cif": "9a2e312f37bd7f9e2e44cea15b1cf4dc0f7cf941c1a3663bd218fc2b768b1df9",
+    "experiments/abeta_pairs_panel_v2/structures/5VZY.cif": "e9f60e63d9a0ff52b52302657f159812edb0bc167c8a1f69fc6aa684e80aa092",
+    "experiments/abeta_pairs_panel_v2/structures/3U0T.cif": "ca57086e4390647d0a4db414693cfcf204b4ca623327a1fd3de151a924db5ea3",
+    "experiments/abeta_pairs_panel_v2/structures/3IFL.cif": "c9078ecbe7d377bc46827e5e8e5595ffb725da1b29fffdb7be48e525b8f53de8",
+    "experiments/abeta_pairs_panel_v2/structures/3IFP.cif": "14aa41996374a0c8f54f9c5fcc228b66c8ce28a7db01c9526ab0f0c2bfd6e82a",
+    "experiments/abeta_pairs_panel_v2/structures/3IFO.cif": "81be5ecbcdac05a8e7bd109ef07c5cee2bef5ae95cae9d21d528040260e0f220"
+  },
+  "new_structure_files_in_panel_directory": 9,
+  "tests": {
+    "unittest_commands": [
+      "test_target_conditioned_ranker.py",
+      "test_abeta_spr_qualitative_v1.py",
+      "test_abeta_pairs_v2.py"
+    ],
+    "passed": 10
+  },
+  "source_findings": [
+    {
+      "issue": "SPR antibody format mislabeled for four Piechotta pairs",
+      "affected_pairs": [
+        "piechotta_c24_human_pE3-18",
+        "piechotta_c6_human_pE3-18",
+        "piechotta_c17_murine_pE3-18",
+        "piechotta_c17_human_pE3-18"
+      ],
+      "correction": "Captured intact mouse antibody with peptide analyte; 1:1 Langmuir fitting. Authors expect no avidity effects in this orientation. The Fab is the crystal construct.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5535044/",
+      "locator": "Methods, Surface plasmon resonance; Fig 2 is a different assay"
+    },
+    {
+      "issue": "strict pool contains three explicitly approximate construct matches",
+      "affected_pairs": [
+        "piechotta_c6_human_pE3-18",
+        "piechotta_c17_murine_pE3-18",
+        "piechotta_c17_human_pE3-18"
+      ],
+      "correction": "Retain strict as a historical pool name. A future uniform-format pool must select records by verified assay fields before scoring."
+    },
+    {
+      "issue": "crenezumab range reduced to an invented exact midpoint",
+      "affected_pairs": [
+        "crenezumab_abeta11_25"
+      ],
+      "correction": "Source reports a 3-5 nM experimental range for IgG4 binding to monomers. Preserve the interval and ligand form. Value 4 nM is a historical analysis choice.",
+      "source": "https://www.nature.com/articles/srep39374",
+      "locator": "Results, SPR monomer and oligomer affinities"
+    },
+    {
+      "issue": "ponezumab measurement provenance unresolved",
+      "affected_pairs": [
+        "ponezumab_abeta30_40"
+      ],
+      "correction": "The panel itself marks the method to verify and cites a secondary quotation. Verify primary assay, antibody format, ligand construct and units before using it as the strongest reference."
+    }
+  ],
+  "interpretation": {
+    "top1_pattern": "typed top1 observed in the four-pair subset does not persist in either expanded historical pool",
+    "rank_correlation": "The expanded 13-pair typed Spearman is positive descriptively; methodological differences and small correlated sample remain unresolved.",
+    "noise": "log10(1.3/1.1) is approximately 0.073; uncertainty for these separate-study measurements has not been quantified here.",
+    "statistics": "1/n is a uniform-random unique-top1 reference, not a p-value or power calculation. Pools are nested and share study and antibody lineages.",
+    "CR9114": "437 variants alone do not establish power. A new analysis would require tied-label inference, sequence/lineage dependence and a prespecified minimum effect."
+  },
+  "next_analysis": {
+    "chosen_scope": "A-beta experimental-label data provenance and uniform-assay development panel",
+    "criteria": [
+      "Record exact antibody format and capture orientation",
+      "Keep point, interval, bound and undetected endpoints distinct",
+      "Group comparable studies, target constructs and antibody lineages",
+      "Freeze eligible membership and baseline comparison before additional scoring",
+      "Label already-scored pairs as exposed development data",
+      "Use actual experimental negatives for specificity evaluation"
+    ]
+  }
+}

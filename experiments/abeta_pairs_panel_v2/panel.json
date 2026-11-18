@@ -1,0 +1,266 @@
+{
+  "schema": "abeta_pairs_panel_v2",
+  "status": "expanded_panel_13_pairs_two_pools",
+  "purpose": "Test whether the typed_contacts arm ranks the measured strongest binder first, on more strictly-matched (antibody, Abeta construct) pairs than the original four.",
+  "standing_policies": {
+    "pca_mapping": "PCA->E for typed_contacts; partner_blind invariant by construction",
+    "h3": "anarcii IMGT CDR3 (105-117) primary with FR4-rule cross-check; disagreement raises; all pair H3s double-verified",
+    "training": "three frozen arms on all 508 AAYL rows, no tuning",
+    "chain_selection": "multi-copy entries: Fab heavy x peptide combination with the most H3-antigen contacts below 8 A",
+    "endpoint_selection": "per pair: the assay on the peptide construct closest to the crystallized antigen; assay method and format recorded"
+  },
+  "pools": {
+    "strict": [
+      "piechotta_c24_human_pE3-18",
+      "three_d6_abeta1_40",
+      "piechotta_c6_human_pE3-18",
+      "piechotta_c17_murine_pE3-18",
+      "piechotta_c17_human_pE3-18"
+    ],
+    "expanded": [
+      "piechotta_c24_human_pE3-18",
+      "three_d6_abeta1_40",
+      "piechotta_c6_human_pE3-18",
+      "piechotta_c17_murine_pE3-18",
+      "piechotta_c17_human_pE3-18",
+      "bapineuzumab_abeta1_28",
+      "aducanumab_abeta1_11",
+      "gantenerumab_abeta1_11",
+      "crenezumab_abeta11_25",
+      "ponezumab_abeta30_40",
+      "12a11_abeta1_7",
+      "12b4_abeta1_7",
+      "10d5_abeta1_7"
+    ]
+  },
+  "pairs": [
+    {
+      "pair_id": "piechotta_c24_human_pE3-18",
+      "tier": "strict",
+      "study": {"doi": "10.1074/jbc.M117.777839"},
+      "antibody": {"name": "c#24"},
+      "structure": {
+        "path": "data/successor_v3_exploratory/structures_final/cif/pdb_00005myx-B-A.cif",
+        "sha256": "a021c7bf46c21bdbbf1c118c8d72e939eab91e3bf628b9ab1672aef7b8e4b6ba",
+        "heavy_chain": "B",
+        "antigen_chain": "E"
+      },
+      "antigen": {"construct": "human Abeta pE3-18 (crystal)", "measured_construct": "human Abeta pE3-18"},
+      "measurement": {"assay": "SPR", "format": "Fab", "KD_status": "point_estimate", "KD_nM": 1.8},
+      "construct_match": {"strictness": "exact", "note": "only exact SPR-construct match in the study; ITC 6.85 nM also reported"},
+      "expected": {"h3": "AREGYIVY"},
+      "include": true
+    },
+    {
+      "pair_id": "three_d6_abeta1_40",
+      "tier": "strict",
+      "study": {"doi": "10.1038/s41598-018-24501-0"},
+      "antibody": {"name": "3D6 (mouse Fab)"},
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/4ONG.cif",
+        "sha256": "929cf1e3684a845649434ced1881c5afca4eca96f60aaee1d60f0c94c953dd5a",
+        "heavy_chain": "H",
+        "antigen_chain": "P"
+      },
+      "antigen": {"construct": "Abeta 1-40 (crystal, 5 residues observed)", "measured_construct": "Abeta 1-40 (C-terminal Lys-biotin)"},
+      "measurement": {"assay": "SPR", "format": "Fab", "KD_status": "point_estimate", "KD_nM": 1.1,
+                      "kinetics": "ka 7.2e5 M-1s-1, kd 7.9e-4 s-1"},
+      "construct_match": {"strictness": "exact", "note": "same peptide; biotin tag at the non-epitope C-terminus"},
+      "expected": {"h3": "VRYDSGSSDY"},
+      "include": true
+    },
+    {
+      "pair_id": "piechotta_c6_human_pE3-18",
+      "tier": "strict",
+      "study": {"doi": "10.1074/jbc.M117.777839"},
+      "antibody": {"name": "c#6"},
+      "structure": {
+        "path": "data/successor_v3_exploratory/structures_final/cif/pdb_00005myo-B-A.cif",
+        "sha256": "045cd628f79daa53f7b90588bb7898aa707a0f3f01505cbea83ef72049fe853d",
+        "heavy_chain": "B",
+        "antigen_chain": "E"
+      },
+      "antigen": {"construct": "human Abeta pE3-12-PEG-biotin (crystal)", "measured_construct": "human Abeta pE3-18"},
+      "measurement": {"assay": "SPR", "format": "Fab", "KD_status": "point_estimate", "KD_nM": 6.7},
+      "construct_match": {"strictness": "approximate", "note": "crystal pE3-12 PEG-biotin vs SPR pE3-18"},
+      "expected": {"h3": "TREAKREWDETY"},
+      "include": true
+    },
+    {
+      "pair_id": "piechotta_c17_murine_pE3-18",
+      "tier": "strict",
+      "study": {"doi": "10.1074/jbc.M117.777839"},
+      "antibody": {"name": "c#17"},
+      "structure": {
+        "path": "data/successor_v3_exploratory/structures_final/cif/pdb_00005myk-B-A.cif",
+        "sha256": "051020435e91402490c31029d174fc7f5b29df0d2764fc47b3948b5549fef60d",
+        "heavy_chain": "B",
+        "antigen_chain": "C"
+      },
+      "antigen": {"construct": "murine Abeta pE3-18-PEG-biotin (crystal)", "measured_construct": "murine Abeta pE3-18"},
+      "measurement": {"assay": "SPR", "format": "Fab", "KD_status": "point_estimate", "KD_nM": 19},
+      "construct_match": {"strictness": "approximate", "note": "crystal murine pE3-18 PEG-biotin vs SPR murine pE3-18"},
+      "expected": {"h3": "ARYDYDNILDYVMDY"},
+      "include": true
+    },
+    {
+      "pair_id": "piechotta_c17_human_pE3-18",
+      "tier": "strict",
+      "study": {"doi": "10.1074/jbc.M117.777839"},
+      "antibody": {"name": "c#17"},
+      "structure": {
+        "path": "data/successor_v3_exploratory/structures_final/cif/pdb_00005my4-B-A.cif",
+        "sha256": "362235fafcfe81bd4a9eaa386844b9a40e0d05b4a04110cf2131984a8939a1a7",
+        "heavy_chain": "B",
+        "antigen_chain": "C"
+      },
+      "antigen": {"construct": "human Abeta pE3-12-PEG-biotin (crystal)", "measured_construct": "human Abeta pE3-18"},
+      "measurement": {"assay": "SPR", "format": "Fab", "KD_status": "point_estimate", "KD_nM": 1.3,
+                      "note": "ITC 0.99 nM on pE3-18"},
+      "construct_match": {"strictness": "approximate", "note": "crystal 3-12 vs measured 3-18; pEF head fully contained"},
+      "expected": {"h3": "ARYDYDNILDYVMDY"},
+      "include": true
+    },
+    {
+      "pair_id": "bapineuzumab_abeta1_28",
+      "tier": "expanded",
+      "study": {"doi": "10.1038/srep01302"},
+      "antibody": {"name": "Bapineuzumab (humanized 3D6 v1)"},
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/4HIX.pdb",
+        "sha256": "2bb5404a3b66741f02e89b899f36982fb33f16f042149e3614435f4748004201",
+        "heavy_chain": "H",
+        "antigen_chain": "A"
+      },
+      "antigen": {"construct": "Abeta 1-28 (crystal, 6 residues observed)", "measured_construct": "Abeta 1-28"},
+      "measurement": {"assay": "MST", "format": "Fab", "KD_status": "point_estimate", "KD_nM": 151,
+                      "note": "same peptide; SPR on Abeta 1-10 (IgG) reports 2.1 nM, recorded as sensitivity"},
+      "construct_match": {"strictness": "approximate", "note": "same peptide but MST rather than SPR/BLI/ITC"},
+      "expected": {"h3": "VRYDHYSGSSDY"},
+      "include": true
+    },
+    {
+      "pair_id": "aducanumab_abeta1_11",
+      "tier": "expanded",
+      "study": {"doi": "10.1038/s41598-018-24501-0"},
+      "antibody": {"name": "Aducanumab (Fab)"},
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/6CO3.cif",
+        "sha256": "4a4268af66119e042baae3c36d8f1dcc71d3e87f7da9228ada415c6bbc550c61",
+        "heavy_chain": "H",
+        "antigen_chain": "Q"
+      },
+      "antigen": {"construct": "Abeta 1-11 (crystal, 2-7 observed)", "measured_construct": "Abeta 1-16"},
+      "measurement": {"assay": "MST", "format": "Fab", "KD_status": "point_estimate", "KD_nM": 1800,
+                      "note": "closest construct; SPR ~9 uM (Aβ1-40) and ITC 5.9 uM (Aβ1-28) also reported"},
+      "construct_match": {"strictness": "approximate", "note": "no Abeta 1-11 measurement; epitope 3-7 contained"},
+      "expected": {"h3": "ARDRGIGARRGPYYMDV"},
+      "include": true
+    },
+    {
+      "pair_id": "gantenerumab_abeta1_11",
+      "tier": "expanded",
+      "study": {"doi": "10.1038/s41598-018-24501-0"},
+      "antibody": {"name": "Gantenerumab (Fab)"},
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/5CSZ.cif",
+        "sha256": "9a2e312f37bd7f9e2e44cea15b1cf4dc0f7cf941c1a3663bd218fc2b768b1df9",
+        "heavy_chain": "H",
+        "antigen_chain": "D"
+      },
+      "antigen": {"construct": "Abeta 1-11 (crystal)", "measured_construct": "Abeta 1-16"},
+      "measurement": {"assay": "MST", "format": "Fab", "KD_status": "point_estimate", "KD_nM": 97,
+                      "note": "closest construct; SPR 23 nM (Aβ1-40), ITC 770 nM (Aβ1-28) also reported"},
+      "construct_match": {"strictness": "approximate", "note": "discontinuous epitope; 1-16 omits 18-27"},
+      "expected": {"h3": "ARGKGYVRYFDV"},
+      "include": true
+    },
+    {
+      "pair_id": "crenezumab_abeta11_25",
+      "tier": "expanded",
+      "study": {"doi": "10.1038/srep39374"},
+      "antibody": {"name": "Crenezumab (Fab)"},
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/5VZY.cif",
+        "sha256": "e9f60e63d9a0ff52b52302657f159812edb0bc167c8a1f69fc6aa684e80aa092",
+        "heavy_chain": "H",
+        "antigen_chain": "A"
+      },
+      "antigen": {"construct": "Abeta 11-25 (crystal)", "measured_construct": "Abeta 11-28 (biotin)"},
+      "measurement": {"assay": "SPR", "format": "IgG4 (bivalent)", "KD_status": "point_estimate", "KD_nM": 4.0,
+                      "note": "reported range 3.0-5.0 nM; midpoint used"},
+      "construct_match": {"strictness": "approximate", "note": "11-28 vs 11-25; epitope 13-24 contained"},
+      "expected": {"h3": "ASGDY"},
+      "include": true
+    },
+    {
+      "pair_id": "ponezumab_abeta30_40",
+      "tier": "expanded",
+      "study": {"doi": "10.1016/j.jmb.2011.11.047"},
+      "antibody": {"name": "Ponezumab (Fab)"},
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/3U0T.cif",
+        "sha256": "ca57086e4390647d0a4db414693cfcf204b4ca623327a1fd3de151a924db5ea3",
+        "heavy_chain": "B",
+        "antigen_chain": "F"
+      },
+      "antigen": {"construct": "Abeta 30-40 (crystal)", "measured_construct": "Abeta 1-40 (wild type)"},
+      "measurement": {"assay": "reported KD (method to verify)", "format": "Fab", "KD_status": "point_estimate", "KD_nM": 0.3,
+                      "note": "value quoted via Crespi 2015"},
+      "construct_match": {"strictness": "approximate", "note": "C-terminal epitope 30-40 contained in Abeta 1-40"},
+      "expected": {"h3": "ASLYSLPVY"},
+      "include": true
+    },
+    {
+      "pair_id": "12a11_abeta1_7",
+      "tier": "expanded",
+      "study": {"doi": "10.1074/jbc.M109.045187"},
+      "antibody": {"name": "12A11"},
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/3IFL.cif",
+        "sha256": "c9078ecbe7d377bc46827e5e8e5595ffb725da1b29fffdb7be48e525b8f53de8",
+        "heavy_chain": "H",
+        "antigen_chain": "P"
+      },
+      "antigen": {"construct": "Abeta 1-7 (crystal)", "measured_construct": "Abeta 1-10 (biotin)"},
+      "measurement": {"assay": "SPR", "format": "IgG (bivalent)", "KD_status": "point_estimate", "KD_nM": 8.4},
+      "construct_match": {"strictness": "approximate", "note": "1-10 vs 1-7; bivalent avidity may inflate"},
+      "expected": {"h3": "ARRTTTADYFAY"},
+      "include": true
+    },
+    {
+      "pair_id": "12b4_abeta1_7",
+      "tier": "expanded",
+      "study": {"doi": "10.1074/jbc.M109.045187"},
+      "antibody": {"name": "12B4"},
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/3IFP.cif",
+        "sha256": "14aa41996374a0c8f54f9c5fcc228b66c8ce28a7db01c9526ab0f0c2bfd6e82a",
+        "heavy_chain": "A",
+        "antigen_chain": "Q"
+      },
+      "antigen": {"construct": "Abeta 1-7 (crystal)", "measured_construct": "Abeta 1-10 (biotin)"},
+      "measurement": {"assay": "SPR", "format": "IgG (bivalent)", "KD_status": "point_estimate", "KD_nM": 24.5},
+      "construct_match": {"strictness": "approximate", "note": "1-10 vs 1-7; bivalent avidity may inflate"},
+      "expected": {"h3": "ARRRIIYDVEDYFDY"},
+      "include": true
+    },
+    {
+      "pair_id": "10d5_abeta1_7",
+      "tier": "expanded",
+      "study": {"doi": "10.1074/jbc.M109.045187"},
+      "antibody": {"name": "10D5"},
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/3IFO.cif",
+        "sha256": "81be5ecbcdac05a8e7bd109ef07c5cee2bef5ae95cae9d21d528040260e0f220",
+        "heavy_chain": "A",
+        "antigen_chain": "Q"
+      },
+      "antigen": {"construct": "Abeta 1-7 (crystal)", "measured_construct": "Abeta 1-10 (biotin)"},
+      "measurement": {"assay": "SPR", "format": "IgG (bivalent)", "KD_status": "point_estimate", "KD_nM": 54.5},
+      "construct_match": {"strictness": "approximate", "note": "1-10 vs 1-7; bivalent avidity may inflate"},
+      "expected": {"h3": "VRRPITPVLVDAMDY"},
+      "include": true
+    }
+  ]
+}
