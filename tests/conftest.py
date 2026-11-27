@@ -70,9 +70,11 @@ CLEAN_OK = {
 # faked with fixtures without gutting the contracts. They are gated on the
 # 4HIX fixture AND a frozen-artifact marker; on a clean CI checkout they skip
 # with a named reason instead of failing with FileNotFoundError.
-_LOCAL_DATA_MARKER = (
-    Path(ROOT) / "results" / "publication" / "h3_ecls_temporal_final_v1" / "final_decision.json"
-)
+# The marker MUST be an untracked frozen artifact (results/ is gitignored but
+# individual files can be force-tracked): final_decision.json turned out to be
+# tracked in 98928a69, so the gate never fired on CI and every Tier-2 module
+# ran into FileNotFoundError (run 46049567633).
+_LOCAL_DATA_MARKER = Path(ROOT) / "results" / "flex_j0_v1" / "cohort.json"
 _HAS_LOCAL_DATA = (
     (Path(ROOT) / "data" / "anti_abeta_refs" / "4HIX.pdb").exists()
     and _LOCAL_DATA_MARKER.exists()
