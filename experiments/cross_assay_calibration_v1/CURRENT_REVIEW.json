@@ -1,0 +1,9 @@
+{
+  "status": "draft_pending_lab_feasibility",
+  "current_review": "SOURCE_REVIEW_20261119.md",
+  "current_design": "BRIDGE_DESIGN_DRAFT_20261119.md",
+  "current_source_audit": "S4_RESOLUTION_AUDIT_v2_20261119.json",
+  "current_validation": "S4_RESOLUTION_VALIDATION_v2_20261119.json",
+  "pilot_role_template": "PILOT_ROLE_MANIFEST_20261119.csv",
+  "earlier_audits": "retained as historical snapshots; superseded for correlation citation by S4 resolution v2"
+}

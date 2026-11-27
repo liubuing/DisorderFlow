@@ -4,6 +4,7 @@ The active manuscript is publication/MANUSCRIPT_DRAFT.md and the active reviewer
 
 ```bash
 python scripts/render_ecls_submission.py
+python scripts/build_ecls_docx.py
 python scripts/prepare_ecls_submission.py
 python scripts/build_zenodo_upload.py
 python scripts/validate_publication_alignment.py
@@ -17,3 +18,10 @@ The same verifier reconstructs the 63 development-pool native ranks and all thre
 Original frozen source files retain their hashes. Portable JSON copies normalize machine-specific execution paths; the separate original and public digests and transformation locations are recorded. Frozen final decision and scope are kept unchanged, including historical title and result references.
 
 The active upload manifest enumerates only the current ECLS package and readable manuscript/provenance assets. The old artifact_bundle_manifest.json describes a separate historical bundle and its unresolved remote upload; it is not evidence that the new archive has been published. Current author declarations and publication state are in submission_metadata.json. Only a verified remote record and downloaded checksums can establish remote publication.
+
+
+## Unified revision 17 November 2026
+
+publication/MANUSCRIPT_DRAFT.md is the sole active submission source. The expanded V2 and former cross-architecture companion are superseded editorial sources. AntiFold/M3 are same-panel secondary checks; AAYL is a separate public-data retrospective, not new wet-lab validation. All 15 filtered M3 seed-by-epoch cells are included. The prior corresponding author was removed; replacement and declarations remain pending.
+
+The review archive also includes plot_ecls_extensions.py and extension_figure_source_data.json; redraw with `python plot_ecls_extensions.py --archive-root .` after manifest verification (NumPy, SciPy and Matplotlib required).

@@ -351,7 +351,10 @@ def run_unified_pipeline(pdb_path, region_spec, num_samples, stochastic, enable_
                                              num_recycle=int(af2_num_recycle))
             progress(0.9, desc="AF2 validation complete, re-ranking...")
             from cascade_filter import apply_cascade_af2
-            af2_filtered, af2_report = apply_cascade_af2(af2_results)
+            from webapp.state import cascade_settings
+            wf_thresholds, wf_weights = cascade_settings('workflow')
+            af2_filtered, af2_report = apply_cascade_af2(
+                af2_results, thresholds=wf_thresholds, weights=wf_weights)
             if af2_filtered:
                 df = build_results_dataframe(af2_filtered)
                 report = f"{'='*50}\nStage 0: Pre-Design Confidence\n{'='*50}\n{conf_text}\n\n{text_design}\n\n{'='*50}\nStage 2: BFN Cascade Filter (PPL+entropy+pLDDT+ipTM)\n{'='*50}\n{filter_report}\n\n{'='*50}\nStage 3: AF2 Validation + Re-rank\n{'='*50}\n{af2_report}"

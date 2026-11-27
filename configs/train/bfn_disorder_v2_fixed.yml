@@ -112,4 +112,8 @@ dataset:
       - type: patch_around_anchor
   # Legacy weak lookup. Do not use this config for disorder-function claims.
   # Feeds BOTH epitope_disorder_profile (conditioning) AND disorder_label (head loss)
-  disorder_lookup: data/sabdab_disorder_lookup_experimental.pkl
+  # 2026-11-14 去循环化：原值 data/sabdab_disorder_lookup_experimental.pkl
+  # （来源不可考，已隔离至 _archive_local/）。改用带 sha256 审计的
+  # metapredict 3.0.2 抗原无序档案（scripts/build/build_external_disorder_lookup.py 产物，
+  # 见 configs/CHECKPOINT_TRUTH.md "Disorder lookup 真相表"）。
+  disorder_lookup: data/phase3_v5_1_routing_train_dev_v2/disorder_profile_train_metapredict_v3.pkl

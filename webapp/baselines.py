@@ -14,11 +14,27 @@ import closed_loop_orchestrator as clo
 from runtime_environment import build_colabfold_command, colabfold_environment
 
 from webapp.design import diagnose_design_results
-from webapp.state import PROJECT_DIR, load_esmif
+from webapp.state import PROJECT_DIR, load_app_config, load_esmif
+
+
+def _mpnn_weights_dir(mp_cfg, defaults):
+    """Resolve ProteinMPNN weights from app_config, falling back to the vanilla bundle."""
+    fallback = PROJECT_DIR / 'ProteinMPNN' / 'vanilla_model_weights'
+    use_soluble = bool(defaults.get('use_soluble', False))
+    raw = mp_cfg.get('soluble_weights_dir' if use_soluble else 'weights_dir')
+    path = Path(raw).expanduser() if raw else fallback
+    if not path.is_absolute():
+        path = PROJECT_DIR / path
+    return path if path.exists() else fallback
 
 
 def run_mpnn(pdb_path, chains, num_samples, temperature, seed, omit_aas):
     # ProteinMPNN 基线设计：以子进程调用官方脚本，解析其 FASTA 输出并计算诊断
+    cfg = load_app_config() or {}
+    mp_cfg = (cfg.get('models') or {}).get('proteinmpnn') or {}
+    defaults = cfg.get('mpnn_defaults') or {}
+    chains = str(chains or defaults.get('chains') or 'A')
+    weights_dir = _mpnn_weights_dir(mp_cfg, defaults)
     out_dir = tempfile.mkdtemp(prefix='mpnn_')
     # protein_mpnn_run.py derives its output file names with rfind("/"); a
     # Windows backslash path defeats that and the name becomes the whole path.
@@ -30,8 +46,11 @@ def run_mpnn(pdb_path, chains, num_samples, temperature, seed, omit_aas):
         '--sampling_temp', str(temperature),
         '--seed', str(seed),
         '--out_folder', out_dir, '--save_score', '1',
-        '--path_to_model_weights', str(PROJECT_DIR / 'ProteinMPNN' / 'vanilla_model_weights'),
+        '--path_to_model_weights', str(weights_dir).replace('\\', '/'),
     ]
+    model_name = mp_cfg.get('model_name') or defaults.get('model_name')
+    if model_name:
+        cmd.extend(['--model_name', str(model_name)])
     if omit_aas and omit_aas.strip():
         cmd.extend(['--omit_AAs', omit_aas.strip()])
 

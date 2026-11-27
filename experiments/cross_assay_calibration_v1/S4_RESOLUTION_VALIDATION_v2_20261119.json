@@ -1,0 +1,44 @@
+{
+  "classification": "S4_source_resolution_and_pilot_role_review_v2",
+  "draft_status": "draft_pending_lab_feasibility",
+  "adopted_citations": {
+    "KD_repeat_r": 0.61,
+    "expression_repeat_r": 0.71
+  },
+  "frozen_primary_and_prereg_unchanged": true,
+  "historical_Abeta_and_geometry_results_unchanged": true,
+  "model_fits_or_scoring_reruns_this_review": false,
+  "wetlab_measurements_performed": false,
+  "pilot_slots": 12,
+  "pilot_named_IDs": 6,
+  "pilot_Fab_candidate_slots": 11,
+  "pilot_process_control_slots": 1,
+  "checks": {
+    "released_replicate_correlations_reproduced": true,
+    "S3_pool_and_top88_memberships_checked": true,
+    "p_value_parameter_semantics_checked": true,
+    "ruff_fatal_checks": "passed",
+    "structure_acquisition_tests_passed": 6
+  },
+  "intentional_changes": [
+    "KD citation metadata in memo and review",
+    "draft mechanistic claims qualified and published vector names recorded",
+    "MN283038.1 S3 membership corrected",
+    "pilot roles distinguished from confirmed negatives",
+    "native Windows Temp search added for sandboxed runtime"
+  ],
+  "outputs_sha256": {
+    "BRIDGE_DESIGN_DRAFT_20261119.md": "b6763584422a80933e21c681b4b96c700fd41d83025c9a0daaed6fb940cc3bd0",
+    "SOURCE_REVIEW_20261119.md": "baff35374d3250871982212d11a7d30440c9002f4f3fa5a143e4e172b9b97c36",
+    "MEMO_20261119.md": "e7d9753e741521c1e16df29db91c0aff3cb4f0448781463595c9d3af2ff68de7",
+    "PILOT_ROLE_MANIFEST_20261119.csv": "45cb77195eedf2055855ac38ca31d6dd3b7d247542d22e202355b2159781fa17",
+    "S4_RESOLUTION_AUDIT_v2_20261119.json": "99022853c5fc7c084b9229ae840f1402661f48bb90cc3315d1b5d815c7bc68b3"
+  },
+  "source_resolution_script_sha256": "7c737e3b9b7574a4277bee0aa90368b432dd391e12531951ae5a4fef9e4c2538",
+  "geometry_acquisition_script_sha256": "2f86370bde91d86bf1b39d6aa9cd681a0b609a3d03b05daba4b03c0ca5d70fa6",
+  "prior_records_retained": [
+    "BRIDGE_SOURCE_AUDIT_20261119.json",
+    "BRIDGE_REVIEW_VALIDATION_20261119.json",
+    "VALIDATION_20261119.json"
+  ]
+}

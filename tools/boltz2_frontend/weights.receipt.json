@@ -1,0 +1,21 @@
+{
+  "description": "Boltz-2 weight artifacts pinned for the tools/boltz2_frontend Docker image. Hashed from data/boltz_cache as deployed 2026-11-14 (docs/BOLTZ2_DEPLOYMENT_20261114.md).",
+  "hf_repo": "boltz-community/boltz-2",
+  "hf_revision": "6fdef46d763fee7fbb83ca5501ccceff43b85607",
+  "hf_mirror_used_for_original_download": "https://hf-mirror.com",
+  "recorded_at": "2026-11-16",
+  "files": {
+    "boltz2_conf.ckpt": {
+      "bytes": 2286561469,
+      "sha256": "090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1"
+    },
+    "boltz2_aff.ckpt": {
+      "bytes": 2062139170,
+      "sha256": "dcc5cd3722b1c9eaa34267e4ae32f55cbbf1963f4c19319381ccfa30fdd2ca9e"
+    },
+    "mols.tar": {
+      "bytes": 1855662080,
+      "sha256": "39e076d96dbec6b4e86982bbda16f3a53a2a60c9bdc17828d88f6f9a0c7d1fd7"
+    }
+  }
+}

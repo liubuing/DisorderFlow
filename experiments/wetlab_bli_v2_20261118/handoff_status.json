@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-18",
+  "stage": "pre_assay_handoff_pending_laboratory_and_construct_review",
+  "laboratory_contact": null,
+  "synthesis_arranged": null,
+  "assay_arranged": null,
+  "selected_arm_sample_entries": 22,
+  "selected_unique_sample_ids": 20,
+  "designs_by_arm": {
+    "proteinmpnn": 8,
+    "antifold": 10
+  },
+  "legacy_constructs_with_partial_constant_region_tails": 22,
+  "proposed_construct_length_aa": [
+    251
+  ],
+  "proposal_sequences_approved": false,
+  "wetlab_performed": false,
+  "new_binding_evidence": false,
+  "results_count": 0,
+  "sources": {
+    "results/design_v1_20261101/order_list_v1.csv": "433b7dabb93d37445469abb016d2dce0ccf1281f7206e255188c0e1a10692eee",
+    "experiments/wetlab_bli_v1/antifold_arm_order_list.csv": "dfb357165a76d227d91842685800b3e388d2e6d46f2b79bbb0b3614dcb603ab0"
+  },
+  "blocking_items": [
+    "laboratory/contact and assay access pending",
+    "laboratory review of variable-domain boundaries and expression format",
+    "matched unrelated-antibody negative control not yet selected",
+    "facility-reviewed assay, fitting and specificity criteria",
+    "synthesis/expression receipts and raw measurement files absent"
+  ],
+  "claim_boundary": "Candidate selection and proposed sequences only. No synthesis, expression, binding hit, measured Kd, or hit rate is established."
+}

@@ -14,3 +14,15 @@ Updated 2026-09-28. Every inferential claim in the current main narrative is ass
 No support is claimed for experimental binding, affinity, specificity, therapeutic efficacy, universal candidate ranking, exposure-free generalization or successful antibody design. PAE and historical platform results are outside the primary evidence. The stripped reference is not an experimental unbound structure; counterfactual shuffles are not measured non-binders.
 
 The editorial title has changed; the frozen scientific endpoint and its original title remain in the unmodified scope registry as historical provenance.
+
+
+## Secondary extensions adopted 17 November 2026
+
+| Claim | Saved evidence | Status and limit |
+|---|---|---|
+| AntiFold reproduces the structural contrast | results/ecls_cross_arch_v1/decision_m2.json | Same 31 structures / 15 clusters; 0.306928 [0.124085, 0.497105]; training exposure not controlled |
+| From-scratch reproduction is seed-dependent | decision_m3_seeds.json and all scale_curve.json files | Filtered arm only; epoch 10: 2/3 pass; epoch 20: 1/3 pass; 15/15 cells complete; no robust training-scale trend |
+| M3 ECLS does not track the AAYL endpoint in this retrospective | decision_aayl_m3.json and aayl_m3/scores.json | 508 variants, two lineages, one antigen; +0.0094 / -0.0016; public assay-derived estimates, no new SPR/BLI |
+| Peptide-identity shuffling has negligible effect under the tested inputs | recorded context ablation; ECLS_CROSS_ARCH_STATUS_20261111.md | Backbone-only input limitation; not biological sequence specificity |
+
+These checks do not enlarge the primary inference unit count or modify the original frozen final. No universal architecture, training independence, binding, affinity prediction or designed-binder claim is made. The earlier cross-architecture draft is integrated, not submitted separately.

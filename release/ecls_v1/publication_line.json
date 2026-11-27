@@ -1,6 +1,6 @@
 {
   "schema_version": "publication_line_v1",
-  "updated_date": "2026-11-09",
+  "updated_date": "2026-11-17",
   "primary_line": "ecls",
   "release_id": "disorderflow-ecls-v1",
   "manuscript_title": "Peptide-context scoring of antibody loops: native recognition is not candidate ranking",
@@ -11,7 +11,7 @@
   "primary_results": "results/publication/h3_ecls_temporal_final_v1/results.json",
   "reviewer_package": "dist/disorderflow-ecls-v1-reviewer-package.zip",
   "target_venue": "Bioinformatics",
-  "stage": "editorially_consolidated_pending_author_declarations_and_remote_publication",
+  "stage": "unified_manuscript_author_review_pending_declarations_and_remote_publication",
   "journal_submission_confirmed": false,
   "remote_publication_confirmed": false,
   "separate_research_lines": {
@@ -30,5 +30,11 @@
   "supplement": "publication/ECLS_SUPPLEMENT.md",
   "public_primary_results": "release/ecls_v1/prepared/temporal_results_portable.json",
   "submission_metadata": "release/ecls_v1/submission_metadata.json",
-  "editorial_revision": "2026-11-09 title revision: the seven-cluster development test did not establish a cross-generator candidate-ranking advantage, so the former \"limits of candidate ranking\" overstated what the negative result shows; frozen scientific endpoint unchanged. Prior: 2026-10-03 publication-state correction and current package alignment."
+  "editorial_revision": "2026-11-17: adopted restructured V2 narrative and integrated same-panel AntiFold, filtered M3 three-seed scale curve and separate AAYL retrospective; frozen primary evidence unchanged. Prior cross-architecture draft is superseded as a separate submission.",
+  "integrated_extensions": {
+    "evidence_class": "secondary_same_panel_or_separate_retrospective",
+    "former_companion": "publication/ecls_cross_arch_manuscript_draft_v1.md",
+    "source_data": "release/ecls_v1/extension_figure_source_data.json"
+  },
+  "manuscript_docx": "publication/ECLS_MANUSCRIPT.docx"
 }

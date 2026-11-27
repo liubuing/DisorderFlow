@@ -38,6 +38,7 @@ def validate_sequences(
     stop_at_score: int = 85,
     timeout: int = 3600,
     progress_cb: Optional[Callable] = None,
+    msa_mode: Optional[str] = None,
 ) -> List[Dict]:
     """Run ColabFold prediction on each sequence, return structured results.
 
@@ -52,6 +53,10 @@ def validate_sequences(
         stop_at_score: early stop if pLDDT exceeds this value (0-100)
         timeout: per-sequence timeout in seconds
         progress_cb: optional callback(seq_idx, total, status) for progress reporting
+        msa_mode: optional ``--msa-mode`` override (e.g. 'single_sequence').
+            设计序列验证不需要 MSA（新序列几乎无同源），固定 single_sequence
+            可让验证在 WSL 无外网的环境下离线运行；缺省保持原有 MSA 行为，
+            不影响历史脚本可比性。
 
     Returns:
         list of dicts: [{sequence, plddt, ptm, iptm, max_pae, pdb_path, success, error?}, ...]
@@ -103,12 +108,17 @@ def validate_sequences(
                              if antigen_seq and model_type == 'auto' else model_type),
             '--rank', 'auto',
         ]
+        if msa_mode:
+            arguments.extend(['--msa-mode', str(msa_mode)])
         cmd = build_colabfold_command(
             af2_runtime, PROJECT_DIR, fasta_path, result_dir, arguments)
 
         try:
             env = colabfold_environment(af2_runtime, PROJECT_DIR)
+            # wsl.exe 会先输出本地化的代理提示（非 UTF-8 字节），必须容错解码，
+            # 否则读取线程抛 UnicodeDecodeError、communicate 返回 None
             r = subprocess.run(cmd, capture_output=True, text=True,
+                              encoding='utf-8', errors='replace',
                               timeout=timeout, cwd=str(PROJECT_DIR), env=env)
 
             if r.returncode != 0:

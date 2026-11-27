@@ -1,0 +1,92 @@
+{
+  "classification": "dry_source_review_not_calibration_or_new_validation",
+  "draft_status": "draft_pending_lab_feasibility",
+  "scope": "Teo 2023, Engelhart 2022, Li 2023 and named local projections; not an exhaustive literature survey",
+  "teo": {
+    "source_doi": "10.1016/j.celrep.2023.113410",
+    "table1_total_rows": 12,
+    "table1_light_chain_mutants_excluding_wt": 11,
+    "wt_BLI_reported_KD_uM": 6.2,
+    "wt_TiteSeq_KD_nM": 0.5190000000000019,
+    "nominal_ratio_BLI_over_TiteSeq": 11946.05009633907,
+    "nominal_delta_log10_KD": 4.077224331649794,
+    "pair_matching_status": "nominal variable-region background; full constructs, tags and antigen presentation not matched",
+    "false_positive": {
+      "variant_id": "MN283038.1",
+      "TiteSeq_KD_nM": 1.3500000000000123,
+      "BLI_status": "not_detected",
+      "BLI_KD_nM": null,
+      "BLI_KD_lower_bound_nM": null,
+      "length": 22,
+      "in_frozen_437_pool": false
+    },
+    "historical_candidate_pairs": {
+      "point_point": 1,
+      "point_not_detected": 1,
+      "fully_identity_verified_calibrants": 0
+    },
+    "pool_capped_10uM_count": 4,
+    "original_draft_allocation_slots_before_deduplication": 45,
+    "BLI_model_policy": "1:1 first; conditional 2:1 heterogeneous ligand fallback; per-record model not established",
+    "miniHA_expected_oligomer": "trimeric construct; not monomer",
+    "TiteSeq_binding_incubation_temperature_C": 4,
+    "replicate_correlation_source_conflict": {
+      "narrative_TiteSeq": 0.71,
+      "narrative_expression": 0.61,
+      "figure_S4B_KD": 0.61,
+      "figure_S4A_expression": 0.71,
+      "raw_replicates_recomputed": false
+    }
+  },
+  "engelhart": {
+    "source_doi": "10.1038/s41597-022-01779-4",
+    "BCL2_BLI_AlphaSeq_standards_present": true,
+    "target_antibody_variant_orthogonal_pairs_identified": 0
+  },
+  "li": {
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10258481/",
+    "reviewed_sections": [
+      "Experimental validation of designed sequences",
+      "Data availability"
+    ],
+    "BCL2_BLI_standards_present": true,
+    "target_variant_orthogonal_pairs_identified": 0,
+    "same_platform_training_design_dynamic_range_warning": true,
+    "basis": "primary full-text review; not inferred from keyword absence"
+  },
+  "local_AAYL49_projection_overlap": {
+    "inputs": [
+      {
+        "projection": "data\\abbibench_sequence_mapping_v1\\sequences\\aayl49_benchmarking_data.jsonl",
+        "sha256": "7e4f5d47a27c4defe5717e5f8d327cd7b24b4df222dd620a89fdaff791ec350f",
+        "rows": 4312,
+        "unique_HL_pairs": 4312
+      },
+      {
+        "projection": "data\\abbibench_sequence_mapping_v1\\sequences\\aayl49_ML_benchmarking_data.jsonl",
+        "sha256": "beda3438a04c6acbb751d5dc53066cc4e5e614cf1fa8cf2f665b663aa3139f38",
+        "rows": 8953,
+        "unique_HL_pairs": 8953
+      }
+    ],
+    "exact_HL_intersection": 0,
+    "scope": "local benchmark projections only; no conclusion about full original datasets"
+  },
+  "protected_existing_artifact_sha256": {
+    "data\\cr9114_teo2023_v1\\pool.json": "3ad511968ce5e3e89a8f16f77b5842a916bf703cabe5601ff6027dec047531b0",
+    "data\\cr9114_teo2023_v1\\TableS3.xlsx": "e41f7490c4432bb80773a877dc9f92faca4354dec23499da080fbbd25cb684ad",
+    "results\\target_conditioned_cr9114_v1\\evaluation.json": "8c95a9c72901d2020da03440a87e7e0fe3f75655f67dae7dd956cca66c4e0a3e",
+    "results\\target_conditioned_cr9114_v1\\geometry_sensitivity_v1.json": "31546bfd8e4e93f28329a48f932f9214f915b8553b841473bb23e77c9b970568",
+    "experiments\\cross_assay_calibration_v1\\MEMO_20261119.md": "36f0edab922c406dcf648b10084ff74c9feaba63ceda1c4688169a3a01803df9",
+    "experiments\\abeta_pairs_panel_v3\\panel.json": "8a3a8d9aa4a71badd157c3dbbfd868392a0cc66c2059752b90f9c56aafd8945b"
+  },
+  "source_sha256": {
+    "teo_pmc.xml": "188c3c07d3c400d9ded9625c53c952ecba6ead70c99afe45c7ba7f8fa24604a1",
+    "els-mmc1.pdf": "2013dc6d32c7a749a63fd0ee67c833dc6cf9fe9b11b074cba1899fd78cfd0cf8",
+    "els-mmc5.pdf": "ed55ac2cafedd053361af7cbe165d920d0450d0a004d155bb5739ffe6c168dd0",
+    "engelhart2022.xml": "f74d72aa44c72f5ab5f4ca46c2d14529a11229e9ff724417a615fd59cfa31129"
+  },
+  "reviewed_draft_sha256": "d731478225b6af7a90717bc2aaadb028b44be9a8ffa37c36326ad1d7a0093f4a",
+  "model_training_or_scoring_performed": false,
+  "wetlab_measurements_performed": false
+}

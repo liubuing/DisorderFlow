@@ -89,7 +89,9 @@ def run_alphafold_prediction(fasta_text, fasta_file,
 
     try:
         env = colabfold_environment(af2_runtime, PROJECT_DIR)
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=3600,
+        # wsl.exe 的本地化 banner 可能是非 UTF-8 字节，容错解码避免读取线程崩溃
+        r = subprocess.run(cmd, capture_output=True, text=True,
+                          encoding='utf-8', errors='replace', timeout=3600,
                           cwd=str(PROJECT_DIR), env=env)
         out_text = r.stdout[-3000:] if len(r.stdout) > 3000 else r.stdout
         if out_text:

@@ -1,0 +1,24 @@
+{
+  "classification": "local_implementation_and_curation_validation",
+  "frozen_cr9114_files_unchanged": true,
+  "historical_abeta_files_unchanged": true,
+  "geometry_result_sha256": "31546bfd8e4e93f28329a48f932f9214f915b8553b841473bb23e77c9b970568",
+  "new_model_fits_or_evaluation_reruns": false,
+  "pytest": {
+    "passed": 16,
+    "command": "python -m pytest tests/test_cr9114_structure_acquisition_v1.py tests/test_abeta_endpoint_semantics_v3.py -q"
+  },
+  "rcsb_fallback_test": "mocked verified payload; no live download needed because pinned file exists",
+  "v3_write_once_reproduction": "passed after correcting newline comparison; data bytes unchanged",
+  "artifact_sha256": {
+    "scripts/audit_cr9114_geometry_sensitivity_v1.py": "2c7efd36be896141f25caf5e9e106367d72e3962cb9d015c86e614f923fa2056",
+    "scripts/audit_cr9114_representation_coverage_v1.py": "24d534b50a11648ea3d3215d92c06ff11ff928da527188d59d436ebae9acee18",
+    "scripts/prepare_abeta_matched_panel_v3.py": "378067c3000c71ee619b9af806bbd6b3ee66ee4a2aa3f55649b09547c8f2b27f",
+    "tests/test_cr9114_structure_acquisition_v1.py": "1f549fe4467b64b0a8b30b9ae0e949d8fc2c45d7ff9bfb8aed3c07b917de5907",
+    "tests/test_abeta_endpoint_semantics_v3.py": "9a4946fdcf489ba47e069ed719b96beb75f0109fe1b7085d59d2df280e5e25fd",
+    "experiments/abeta_pairs_panel_v3/panel.json": "8a3a8d9aa4a71badd157c3dbbfd868392a0cc66c2059752b90f9c56aafd8945b",
+    "experiments/abeta_pairs_panel_v3/ENDPOINTS.csv": "4096ba348f135cdfd4b175f47d72bef166720fcd516c5e66ad9d1fa5cee30cdc",
+    "experiments/abeta_pairs_panel_v3/README.md": "cf236c7424a0231a4c8389d3e1118e1bc192d3b3343a00b14ad6b251ac40a14c",
+    "experiments/cross_assay_calibration_v1/MEMO_20261119.md": "36f0edab922c406dcf648b10084ff74c9feaba63ceda1c4688169a3a01803df9"
+  }
+}

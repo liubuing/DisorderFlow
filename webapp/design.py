@@ -116,21 +116,12 @@ def run_bfn_confidence_evaluation(pdb_path, region_spec):
     from disorderflow.utils.data import PaddingCollate
     from disorderflow.utils.transforms import get_transform
 
-    regions = {}
-    for cid, spec in re.findall(r'([A-Za-z0-9]+):([0-9,\-\s]+)', region_spec):
-        indices = []
-        for seg in spec.split(','):
-            seg = seg.strip()
-            if not seg: continue
-            if '-' in seg:
-                a, b = seg.split('-')
-                indices.extend(range(int(a.strip()), int(b.strip()) + 1))
-            else:
-                indices.append(int(seg))
-        regions[cid] = sorted(set(indices))
-
-    if not regions:
-        return "Error: invalid region format", pd.DataFrame()
+    # 与设计路径共用同一套 1-based → 0-based 解析，避免区域整体偏移 1 个残基
+    from modules.bfn_loader import parse_region_spec
+    try:
+        regions = parse_region_spec(region_spec)
+    except ValueError as exc:
+        return f"Error: invalid region format ({exc})", pd.DataFrame()
 
     model, config = load_bfn()
     seed_all(getattr(config.sampling, 'seed', 42))

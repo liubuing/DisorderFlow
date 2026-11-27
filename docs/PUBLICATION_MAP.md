@@ -35,3 +35,10 @@ Previous editorial files are preserved under release/zenodo_v1/archive/pre-conso
 ## Rebuild
 
 Run scripts/render_ecls_submission.py, scripts/prepare_ecls_submission.py, scripts/build_zenodo_upload.py and scripts/validate_publication_alignment.py in that order. Numerical verification is available in the current archive as verify_ecls_saved_results.py. The build does not perform model inference or publish a record.
+
+
+## Unified revision 17 November 2026
+
+publication/MANUSCRIPT_DRAFT.md is the sole active submission source. The expanded V2 and former cross-architecture companion are superseded editorial sources. AntiFold/M3 are same-panel secondary checks; AAYL is a separate public-data retrospective, not new wet-lab validation. All 15 filtered M3 seed-by-epoch cells are included. The prior corresponding author was removed; replacement and declarations remain pending.
+
+The review archive also includes plot_ecls_extensions.py and extension_figure_source_data.json; redraw with `python plot_ecls_extensions.py --archive-root .` after manifest verification (NumPy, SciPy and Matplotlib required).

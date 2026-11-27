@@ -190,29 +190,75 @@ def design_target(params: dict, outdir: Path, progress: Progress = _noop) -> OpR
 
 
 def design_disease(params: dict, outdir: Path, progress: Progress = _noop) -> OpResult:
+    """疾病靶点设计 — 口径 v1（docs/DISEASE_DESIGN_SPEC_V1.md）。
+
+    靶点/表位参与边界：
+    - 设计几何用支架真实 PDB（知识库 pdb_file），没有时才退到 α-helix 模板并显著标注；
+    - 表位做 provenance 记录 + 表面性质报告（供 CDR 互补性人工判读），不参与打分；
+    - AF2 multimer 复合体验证为可选开关（默认关）：CDR 嫁接回支架全长序列 +
+      表位连续肽段 → alphafold2_multimer_v3 → 接口级联阈值 → Quality 分档。
+    """
     import cascade_filter as cf
+    import misfolding_knowledge_base as mkb
+
+    import target_design_helpers as tdh
     from webapp.baselines import run_esmif, run_mpnn
-    from webapp.design import run_bfn_protein
+    from webapp.design import confidence_quality_label, run_bfn_protein
+    from webapp.graft import cdr_spans, epitope_peptide, graft_region, parse_region_chain
     from webapp.sequtils import fasta_to_pdb_file
 
     sequence = (params.get("sequence") or "").strip()
     target_pdb = params.get("target_pdb")
-    region = (params.get("region") or "").strip() or "A:26-33,51-58,97-110"
+    epitope = (params.get("epitope") or "").strip()
     tool = params.get("tool", "BFN (通用蛋白设计)")
     samples = int(params.get("samples", 8))
+    stochastic = bool(params.get("stochastic", False))
+    eval_mode = bool(params.get("eval_mode", True))
+    af2_validate = bool(params.get("af2_validate", False))
+    af2_topk = max(1, min(5, int(params.get("af2_topk", 3))))
+
+    scaffold_key = params.get("scaffold") or ""
+    scaffold = mkb.get_scaffold(scaffold_key) or {}
+    scaffold_chain = scaffold.get("chain") or "A"
+    spans = cdr_spans(scaffold.get("cdr_definitions") or {})
+    scaffold_seq = (scaffold.get("sequence") or "").strip()
+    if sequence and scaffold_seq and sequence != scaffold_seq:
+        # 界面允许手改序列；此时 CDR 区间不再可靠，AF2 嫁接验证没有意义
+        spans = []
+
+    region = (params.get("region") or "").strip()
+    if not region and spans:
+        region = f"{scaffold_chain}:" + ",".join(f"{a}-{b}" for a, b in spans)
+    if not region:
+        region = "A:26-33,51-58,97-110"
 
     if not sequence:
         return OpResult("error", "请先选择支架或输入抗体序列")
     if not target_pdb:
         return OpResult("error", "请先加载靶点结构")
 
-    ab_pdb, conversion = fasta_to_pdb_file(f">scaffold\n{sequence}")
-    if not ab_pdb:
-        return OpResult("error", f"无法生成抗体模板 — {conversion}")
+    # ── 支架几何：真实结构优先（口径 v1） ──
+    project_root = Path(__file__).resolve().parents[1]
+    structure_file = scaffold.get("pdb_file")
+    structure_path = (project_root / structure_file) if structure_file else None
+    geometry_notes: list[str] = []
+    if structure_path and structure_path.exists():
+        ab_pdb = str(structure_path)
+        geometry_notes.append(f"支架几何: 真实结构 {structure_path.name}（链 {scaffold_chain}）")
+        prefix = re.match(r"^([A-Za-z0-9]+):", region)
+        if prefix and prefix.group(1) != scaffold_chain:
+            region = scaffold_chain + region[prefix.end() - 1:]
+            geometry_notes.append(f"设计区域链前缀已改写为 {scaffold_chain}")
+    else:
+        ab_pdb, conversion = fasta_to_pdb_file(f">scaffold\n{sequence}")
+        if not ab_pdb:
+            return OpResult("error", f"无法生成抗体模板 — {conversion}")
+        geometry_notes.append("支架几何: α-helix 模板（非真实折叠，结构条件仅供参考）")
 
     progress(0.15, desc="设计抗体序列")
     if tool.startswith("BFN"):
-        report, fasta_text, results = run_bfn_protein(ab_pdb, region, samples, False, True)
+        report, fasta_text, results = run_bfn_protein(
+            ab_pdb, region, samples, stochastic, eval_mode)
     elif tool == "ProteinMPNN":
         chain = region.split(":", 1)[0]
         report, fasta_text, results = run_mpnn(ab_pdb, chain, samples, 0.1, 42, "")
@@ -220,19 +266,143 @@ def design_disease(params: dict, outdir: Path, progress: Progress = _noop) -> Op
         chain = region.split(":", 1)[0]
         report, fasta_text, results = run_esmif(ab_pdb, chain, 0.1, samples)
 
+    from webapp.state import cascade_settings
+    thresholds, weights = cascade_settings("misfolding_disease")
     filtered, cascade_report = results, ""
     try:
-        filtered, cascade_report = cf.apply_cascade_misfolding(results, use_af2=False)
+        filtered, cascade_report = cf.apply_cascade_misfolding(
+            results, use_af2=False, thresholds=thresholds, weights=weights)
     except Exception:  # noqa: BLE001 - 级联失败不阻断产出
         filtered = results
 
-    frame = pd.DataFrame([{
-        "Rank": index,
-        "Sequence": (item.get("sequence") or "")[:40],
-        "PPL": round(item["ppl"], 2) if item.get("ppl") is not None else "-",
-        "pLDDT": round(item["plddt"], 3) if item.get("plddt") is not None else "-",
-        "ipTM": round(item["iptm"], 3) if item.get("iptm") is not None else "-",
-    } for index, item in enumerate(filtered or results, 1)])
+    # ── 表位表面性质报告（口径 v1：只做判读辅助，不参与打分） ──
+    epitope_report = ""
+    if epitope:
+        try:
+            e_chain, e_positions = parse_region_chain(epitope)
+            scored = tdh.score_epitope_residues(target_pdb, e_chain)
+            selected = [d for d in scored if d.get("resseq") in set(e_positions)]
+            if selected:
+                positive = sum(d.get("resname") in ("ARG", "LYS", "HIS") for d in selected)
+                negative = sum(d.get("resname") in ("ASP", "GLU") for d in selected)
+                hydrophobic = sum(d.get("resname") in (
+                    "ALA", "VAL", "LEU", "ILE", "PHE", "TRP", "MET", "PRO") for d in selected)
+                polar = len(selected) - positive - negative - hydrophobic
+                mean_sasa = sum(float(d.get("rel_sasa") or 0) for d in selected) / len(selected)
+                epitope_report = (
+                    f"表位表面性质（{e_chain} {e_positions[0]}-{e_positions[-1]}，"
+                    f"{len(selected)} 残基）: 正电 {positive} | 负电 {negative} | "
+                    f"疏水 {hydrophobic} | 极性 {polar} | 平均相对SASA {mean_sasa:.2f}"
+                    "（判读参考：CDR 应与上表互补）")
+        except Exception as exc:  # noqa: BLE001 - 报告失败不阻断设计
+            epitope_report = f"表位报告跳过: {type(exc).__name__}: {exc}"
+
+    # ── 可选 AF2 multimer 复合体验证（默认关） ──
+    from webapp.state import CONFIDENCE_DEFAULTS, load_app_config
+    confidence_thresholds = (load_app_config() or {}).get("confidence", CONFIDENCE_DEFAULTS)
+
+    af2_map: dict[int, dict] = {}
+    grafted: dict[int, str] = {}
+    af2_notes: list[str] = []
+    antigen_seq = ""
+    af2_artifacts: list[Path] = []
+    if af2_validate:
+        try:
+            progress(0.5, desc="AF2 复合体验证")
+            from af2_validator import validate_sequences
+
+            candidates = (filtered or results)[:af2_topk]
+            for index, item in enumerate(candidates):
+                designed = (item.get("sequence") or "").replace("/", "").strip()
+                if tool.startswith("BFN"):
+                    if not spans:
+                        af2_notes.append("候选嫁接跳过: 支架无 CDR 定义或序列被手改")
+                        continue
+                    try:
+                        grafted[index] = graft_region(scaffold_seq or sequence, spans, designed)
+                    except ValueError as exc:
+                        af2_notes.append(f"候选嫁接跳过: {exc}")
+                else:
+                    # ProteinMPNN / ESM-IF 重设计整条链，输出即全长序列
+                    grafted[index] = designed
+
+            if epitope:
+                try:
+                    e_chain, e_positions = parse_region_chain(epitope)
+                    antigen_seq = epitope_peptide(target_pdb, e_chain, e_positions) or ""
+                except ValueError:
+                    antigen_seq = ""
+            if not antigen_seq:
+                # 回落：知识库文献表位（连续区段）
+                e_chain, _ = parse_region_chain(epitope) if epitope else ("A", [])
+                for known in mkb.get_known_epitope_regions(params.get("disease") or ""):
+                    bounds = known.get("region")
+                    if bounds and len(bounds) == 2:
+                        antigen_seq = epitope_peptide(
+                            target_pdb, e_chain,
+                            list(range(bounds[0], bounds[1] + 1))) or ""
+                        if antigen_seq:
+                            af2_notes.append(
+                                f"表位肽回落到文献表位 {bounds[0]}-{bounds[1]} ({known.get('ab', '')})")
+                            break
+            if not antigen_seq:
+                raise ValueError("无法从靶点提取连续表位肽（请把靶点表位改成更集中的区段）")
+            graftable = [(index, seq) for index, seq in grafted.items()]
+            if not graftable:
+                raise ValueError("没有可验证候选（设计区域与 CDR 定义不一致）")
+
+            af2_results = validate_sequences(
+                [seq for _, seq in graftable], antigen_sequences=antigen_seq,
+                output_dir=str(outdir / "af2_complex"),
+                model_type="alphafold2_multimer_v3", num_recycle=1,
+                msa_mode="single_sequence",
+                progress_cb=lambda i, t, s: progress(
+                    0.5 + 0.45 * i / max(1, t), desc=f"AF2 {i + 1}/{t}: {s}"))
+            for position, result in enumerate(af2_results):
+                index = graftable[position][0] if position < len(graftable) else None
+                if index is None:
+                    continue
+                if not result.get("success"):
+                    af2_notes.append(f"候选 {index + 1} AF2 失败: "
+                                     f"{result.get('error') or '未知原因'}")
+                    continue
+                if result.get("success") and result.get("iptm") is not None:
+                    af2_map[index] = result
+                    pdb_file = result.get("pdb_path")
+                    stashed = _stash(pdb_file, outdir, Path(str(pdb_file)).name) if pdb_file else None
+                    if stashed:
+                        af2_artifacts.append(stashed)
+            af2_notes.append(
+                f"AF2 复合体验证: {len(af2_map)}/{len(graftable)} 成功 | "
+                f"抗原肽 {len(antigen_seq)} aa | multimer_v3 ×1 recycle")
+        except Exception as exc:  # noqa: BLE001 - 验证失败不吞掉设计结果
+            af2_notes.append(f"AF2 复合体验证跳过: {type(exc).__name__}: {exc}")
+
+    # ── 结果表：AF2 开启时附接口列 ──
+    ranked = filtered or results
+    record_rows = []
+    for index, item in enumerate(ranked, 1):
+        row = {
+            "Rank": index,
+            "Sequence": (item.get("sequence") or "")[:40],
+            "PPL": round(item["ppl"], 2) if item.get("ppl") is not None else "-",
+            "pLDDT": round(item["plddt"], 3) if item.get("plddt") is not None else "-",
+            "ipTM": round(item["iptm"], 3) if item.get("iptm") is not None else "-",
+        }
+        if af2_validate:
+            validated = af2_map.get(index - 1)
+            iptm = validated.get("iptm") if validated else None
+            row.update({
+                "AF2 pLDDT": (round(validated["plddt"], 1)
+                              if validated and validated.get("plddt") is not None else "-"),
+                "AF2 ipTM": round(iptm, 3) if iptm is not None else "-",
+                "AF2 maxPAE": (round(validated["max_pae"], 1)
+                               if validated and validated.get("max_pae") is not None else "-"),
+                "Quality": confidence_quality_label(iptm, confidence_thresholds, "iptm")
+                if iptm is not None else "-",
+            })
+        record_rows.append(row)
+    frame = pd.DataFrame(record_rows)
     columns, rows = _frame(frame)
 
     artifacts: list[Path] = []
@@ -240,12 +410,36 @@ def design_disease(params: dict, outdir: Path, progress: Progress = _noop) -> Op
         path = outdir / "design.fasta"
         path.write_text(fasta_text, encoding="utf-8")
         artifacts.append(path)
+    if af2_map:
+        # 全长嫁接序列 + 靶点/表位 provenance，供下游 AF2 复现
+        fasta_lines = []
+        for index in sorted(af2_map):
+            iptm = af2_map[index].get("iptm") or 0
+            fasta_lines.append(
+                f">disease_design scaffold={scaffold_key or 'custom'} "
+                f"target={Path(target_pdb).name} epitope={epitope or 'n/a'} "
+                f"antigen_peptide={len(antigen_seq)}aa rank={index + 1} iptm={iptm:.3f}")
+            fasta_lines.append(grafted[index])
+        path = outdir / "disease_complex.fasta"
+        path.write_text("\n".join(fasta_lines) + "\n", encoding="utf-8")
+        artifacts.append(path)
+    artifacts.extend(af2_artifacts)
 
-    log = f"{report}\n\n{cascade_report}".strip()
-    if not filtered:
+    # 靶点与表位进入运行日志/manifest：界面拆成两个字段后不再互相覆盖
+    context = [f"靶点: {Path(target_pdb).name} | 表位: {epitope or '未指定'}"
+               f" | 抗体设计区域: {region}"]
+    context.extend(geometry_notes)
+    if epitope_report:
+        context.append(epitope_report)
+    context.extend(af2_notes)
+    log = "\n\n".join(part for part in ["\n".join(context), report, cascade_report]
+                      if part.strip())
+    if not filtered and not af2_map:
         return OpResult("warn", "设计完成但没有候选通过级联", columns, rows, log)
-    return OpResult("ok", f"完成 · {len(filtered)} 条候选通过级联",
-                    columns, rows, log, artifacts)
+    summary = f"完成 · {len(ranked)} 条候选 · 表位 {epitope or '—'}"
+    if af2_validate:
+        summary += f" · AF2 {len(af2_map)}/{len(grafted)} 成功"
+    return OpResult("ok", summary, columns, rows, log, artifacts)
 
 
 # ── 验证 ────────────────────────────────────────────────────────────────────
@@ -306,20 +500,13 @@ def validate_iterative(pdb_path: str, params: dict, outdir: Path,
     recycles = int(params.get("recycles", 1))
 
     def _regions(spec: str) -> dict[str, list[int]]:
-        parsed: dict[str, list[int]] = {}
-        for chain, body in re.findall(r"([A-Za-z0-9]+):([0-9,\-\s]+)", spec):
-            indices: list[int] = []
-            for segment in body.split(","):
-                segment = segment.strip()
-                if not segment:
-                    continue
-                if "-" in segment:
-                    start, end = segment.split("-")
-                    indices.extend(range(int(start), int(end) + 1))
-                else:
-                    indices.append(int(segment))
-            parsed[chain] = sorted(set(indices))
-        return parsed
+        # 与 bfn_loader.parse_region_spec 共用 1-based → 0-based 语义，
+        # 否则同一 "A:10-25" 在设计区与迭代精修里会差 1 个残基
+        from modules.bfn_loader import parse_region_spec
+        try:
+            return parse_region_spec(spec)
+        except ValueError as exc:
+            raise ValueError(f"区域格式无效: {spec} ({exc})") from exc
 
     def design_fn(pdb, region_spec, count):
         regions = _regions(region_spec)
@@ -361,9 +548,15 @@ def validate_iterative(pdb_path: str, params: dict, outdir: Path,
         return validate_sequences(sequences, output_dir=target_dir,
                                   num_recycle=recycles, progress_cb=progress_cb)
 
+    from webapp.state import cascade_settings
+    thresholds, weights = cascade_settings("workflow")
+
+    def cascade_fn(rows):
+        return apply_cascade_af2(rows, thresholds=thresholds, weights=weights)
+
     refiner = IterativeRefiner(
         design_fn=design_fn, af2_validator=af2_validator,
-        cascade_fn=apply_cascade_af2, n_samples=samples, top_k=top_k,
+        cascade_fn=cascade_fn, n_samples=samples, top_k=top_k,
         max_rounds=rounds,
         progress_cb=lambda r, m, s: progress((r - 1) / m, desc=f"第 {r} 轮: {s}"),
         log_cb=lambda m: None,

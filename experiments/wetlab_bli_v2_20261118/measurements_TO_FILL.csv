@@ -1,0 +1,1 @@
+﻿run_id,arm,sample_id,construct_sha256,target_id,negative_control_id,concentration_nM,replicate,sensor_id,response_nm,kon_M_inv_s_inv,koff_s_inv,Kd_nM,fit_model,fit_qc,raw_data_file,raw_data_sha256,notes

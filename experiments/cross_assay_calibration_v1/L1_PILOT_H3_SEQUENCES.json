@@ -1,0 +1,53 @@
+{
+  "schema": "l1_pilot_sequences_v1",
+  "purpose": "H3 sequences for the L1 pilot feasibility request; backbones are lab-side choices (identity check per bridge draft sec 2.1)",
+  "sources": {
+    "pool_sha256": "3ad511968ce5e3e89a8f16f77b5842a916bf703cabe5601ff6027dec047531b0",
+    "quality_sha256": "83c00bda4ddb6ab21bc73638ff269dca5ddfc70efff55242f0e237e72f7a366e"
+  },
+  "entries": [
+    {
+      "variant_id": "CR9114_WT",
+      "h3_length": 14,
+      "h3_sequence": "ARHGNYYYYSGMDV",
+      "kd_nM_pool": 0.5190000000000019,
+      "in_frozen_pool": true
+    },
+    {
+      "variant_id": "CR9114_D13E",
+      "h3_length": 14,
+      "h3_sequence": "ARHGNYYYYSGMEV",
+      "kd_nM_pool": 0.35900000000000054,
+      "in_frozen_pool": true
+    },
+    {
+      "variant_id": "CR9114_D13Q",
+      "h3_length": 14,
+      "h3_sequence": "ARHGNYYYYSGMQV",
+      "kd_nM_pool": 0.37800000000000367,
+      "in_frozen_pool": true
+    },
+    {
+      "variant_id": "AB826546.1",
+      "h3_length": 14,
+      "h3_sequence": "ARHSGYHLIGYFDS",
+      "kd_nM_pool": 1.4700000000000133,
+      "in_frozen_pool": true
+    },
+    {
+      "variant_id": "MK900817.1",
+      "h3_length": 14,
+      "h3_sequence": "ARLHDYGDLFYFDY",
+      "kd_nM_pool": 1.569999999999985,
+      "in_frozen_pool": true
+    },
+    {
+      "variant_id": "MN283038.1",
+      "h3_length": 22,
+      "h3_sequence": "ARGSREWQRFEVDMDYYYDMDV",
+      "kd_nM_zenodo": 1.35,
+      "in_frozen_pool": false,
+      "note": "external discordance control; graft onto gHC backbone per Teo Figure S4E"
+    }
+  ]
+}

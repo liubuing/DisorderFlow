@@ -16,14 +16,20 @@ Residue labels use the following default confidence weights:
 | Evidence | Weight | Role |
 |---|---:|---|
 | DisProt/MobiDB experimental structural state | 1.00 | Primary supervision |
+| ATLAS MD RMSF (physical measurement) | 0.65 | Secondary supervision; added 2026-11-14, see `docs/DISORDER_LABEL_TIER_AUDIT_20261114.md` |
 | Missing-density or NMR-ensemble structural proxy | 0.65 | Secondary supervision |
-| Multi-conformation RMSF proxy | 0.55 | Secondary supervision |
+| Multi-conformation RMSF proxy | 0.55 | Secondary supervision; **AF2-seed RMSF variant demoted to rank-only on 2026-11-14** (NMR calibration median Spearman 0.217 < 0.30 gate) |
 | External predictor | 0.25 | Auxiliary teacher only |
 | Charge-hydropathy heuristic | 0.10 | Legacy weak baseline only |
 
 Unannotated residues have `mask=false`; they are not converted to ordered
 labels. Every record requires a homology `cluster_id`, source, confidence, and
 per-residue mask.
+
+Teacher tier ruling (2026-11-14): ATLAS MD RMSF is the only teacher that passes
+both the NMR calibration gate (0.725) and a large-n consistency check against
+AF2 pLDDT (0.730, n=1,938). AF2-seed RMSF fails its own 0.30 gate (0.217).
+Merged supervision artifacts: `data/disorder_supervision/{train,dev}_afdb_atlas_v1.pkl`.
 
 ## Build
 

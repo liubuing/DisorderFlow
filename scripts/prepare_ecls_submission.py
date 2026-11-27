@@ -70,7 +70,23 @@ def build(root=ROOT):
         "results/publication/h3_candidate_reranking_dev_v1/results.json": "candidate_results.json",
         "results/publication/h3_generator_calibration_v1/analysis.json": "calibration_analysis.json",
         "results/publication/h3_ecls_statistical_summary_v1/analysis.json": "statistical_sensitivity.json",
+        "results/ecls_cross_arch_v1/decision_m2.json": "extensions/m2_decision.json",
+        "results/ecls_cross_arch_v1/antifold/antifold_results.json": "extensions/m2_scores.json",
+        "results/ecls_cross_arch_v1/antifold/antifold_summary.json": "extensions/m2_summary.json",
+        "results/ecls_cross_arch_v1/decision_m3_seeds.json": "extensions/m3_seed_decision.json",
+        "results/ecls_cross_arch_v1/decision_aayl_m3.json": "extensions/aayl_decision.json",
+        "results/ecls_cross_arch_v1/aayl_m3/scores.json": "extensions/aayl_scores.json",
+        "results/ecls_cross_arch_v1/m3_scale_eval/scale_curve.json": "extensions/seed1_scale_curve.json",
+        "results/ecls_cross_arch_v1/m3_scale_eval_seed20261112/scale_curve.json": "extensions/seed2_scale_curve.json",
+        "results/ecls_cross_arch_v1/m3_scale_eval_seed20261113/scale_curve.json": "extensions/seed3_scale_curve.json",
+        "results/ecls_cross_arch_v1/m3_scale_eval_seed20261112_ep20/scale_curve.json": "extensions/seed2_epoch20.json",
+        "results/ecls_cross_arch_v1/m3_scale_eval_seed20261113_ep20/scale_curve.json": "extensions/seed3_epoch20.json",
     }
+    for seed, folder in ((20261111, 'm3_scale_eval'), (20261112, 'm3_scale_eval_seed20261112'),
+                         (20261113, 'm3_scale_eval_seed20261113')):
+        for epoch in (1, 3, 5, 10, 20):
+            source_folder = folder + ('_ep20' if epoch == 20 and seed != 20261111 else '')
+            data_sources[f'results/ecls_cross_arch_v1/{source_folder}/ecls_epoch_{epoch}/results.json'] = f'extensions/m3_{seed}_epoch{epoch}_scores.json'
     for source, name in data_sources.items():
         changes = []
         original = json.loads((root / source).read_text(encoding="utf-8"))
@@ -113,6 +129,9 @@ def build(root=ROOT):
         "publication/figures/ecls_frozen_evidence.svg": "manuscript/figures/ecls_frozen_evidence.svg",
         "release/ecls_v1/figure_source_data.json": "figure_source_data.json",
         "scripts/plot_ecls_narrative.py": "plot_ecls_narrative.py",
+        "scripts/plot_ecls_extensions.py": "plot_ecls_extensions.py",
+        "release/ecls_v1/extension_figure_source_data.json": "extension_figure_source_data.json",
+        "release/ecls_v1/EDITORIAL_INTEGRATION_20261117.json": "EDITORIAL_INTEGRATION.json",
         line["primary_decision"]: "evidence/final_decision_original.json",
         "publication/ECLS_SCOPE_FREEZE.yml": "evidence/scope_original.yml",
         "configs/benchmarks/peptide_h3_ecls_adaptation_v1.yml": "protocols/adaptation_original.yml",
@@ -125,6 +144,11 @@ def build(root=ROOT):
         "release/ecls_v1/PUBLICATION_STATUS_CHECK_20261003.json": "PUBLICATION_STATUS.json",
         PREPARED + "/SOURCE_PROVENANCE.json": "SOURCE_PROVENANCE.json",
     }
+    for figure in ("ecls_replication_seeds", "ecls_affinity_boundary"):
+        for suffix in ("png", "pdf", "svg"):
+            mapping[f"publication/figures/{figure}.{suffix}"] = f"manuscript/figures/{figure}.{suffix}"
+    if line.get("manuscript_docx") and (root / line["manuscript_docx"]).is_file():
+        mapping[line["manuscript_docx"]] = "manuscript/ECLS_MANUSCRIPT.docx"
     for name in [*data_sources.values(), "adaptation_cluster_assignments.json"]:
         mapping[PREPARED + "/" + name] = "evidence/" + name
     files = []

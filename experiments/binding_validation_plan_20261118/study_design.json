@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-18",
+  "status": "prospective_draft_pending_native_pilot_and_facility_review",
+  "parameters_frozen": false,
+  "wetlab_performed": false,
+  "primary_goal": "at_least_one_reproducibly_quantified_design_with_unlabelled_full_length_and_epitope_follow_up",
+  "primary_format": "monovalent_Fab_pending_construct_review",
+  "screen_total_antibodies": 21,
+  "designs": {
+    "proteinmpnn": 8,
+    "antifold": 10
+  },
+  "shared_controls": 3,
+  "screen_concentrations_nM": [
+    30,
+    300,
+    1000
+  ],
+  "technical_replicates": 2,
+  "screen_candidate_conditions": 126,
+  "process_control_conditions": 6,
+  "blank_conditions": 12,
+  "sample_plate_conditions": 144,
+  "sample_plates": 2,
+  "conditions_per_plate": 72,
+  "plates_scope": "analyte sample wells only; baseline/load/dissociation reagent layout is instrument-specific and not supplied",
+  "conservative_bli_sensor_uses_excluding_pilot": 288,
+  "confirmation_independent_expression_batches": 3,
+  "initial_spr_series_nM": [
+    0,
+    6.25,
+    12.5,
+    25,
+    50,
+    100,
+    200,
+    400,
+    800
+  ],
+  "spr_duplicate_concentration_nM": 100,
+  "sources": {
+    "experiments/wetlab_bli_v2_20261118/selected_constructs.csv": "014509b8b1d1134fb413aa7f9e7024a02e5d9c3f6a11ba2581b4c926945a3453"
+  },
+  "operator_instructions": "Keep BLIND_KEY.json with research lead; send only plate CSV and locked assay SOP to assay operator.",
+  "claim_boundaries": [
+    "does not validate ECLS ranking",
+    "no therapeutic efficacy claim",
+    "no general generator superiority claim",
+    "scramble controls are not established non-binders"
+  ],
+  "peptide_counterfactual": {
+    "sequence": "DQYHHSFGHEAEDRVK",
+    "native_sequence": "DAEFRHDSGYEVHHQK",
+    "fixed_positions": [
+      1,
+      16
+    ],
+    "seed": 20261118,
+    "status": "counterfactual_not_established_nonbinder"
+  }
+}

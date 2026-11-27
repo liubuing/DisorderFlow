@@ -22,9 +22,9 @@
     },
     {
       "path": "PUBLICATION_PROTOCOL.md",
-      "bytes": 4043,
+      "bytes": 4742,
       "hash_mode": "canonical_lf",
-      "sha256": "e560f409f35efbbfcc09e52aa58ef87afb07be921e675d4ce223bc4a613646da"
+      "sha256": "546fdcaaf9c7f51349d2a4b6b361b81a0ea62a4a550dada5468489d656f2f4ba"
     },
     {
       "path": "README.md",
@@ -208,9 +208,9 @@
     },
     {
       "path": "disorderflow/disorder_supervision.py",
-      "bytes": 4579,
+      "bytes": 4790,
       "hash_mode": "canonical_lf",
-      "sha256": "9b1fdcc49dc30b4c7c93e8bbf6799f4c5826e6b9e8687bd2e5f1368ad92fca81"
+      "sha256": "09c0dd5ce16ffb4692acd3512ceee7b9041cf344ceababd5af6508d6cb4fa927"
     },
     {
       "path": "disorderflow/models/__init__.py",
@@ -784,9 +784,9 @@
     },
     {
       "path": "release/ecls_v1/REPRODUCIBILITY.md",
-      "bytes": 2204,
+      "bytes": 2926,
       "hash_mode": "canonical_lf",
-      "sha256": "245c0639eaf1275f1f878cde4e4470bf9b0d3adc8551b391d049bedb289d6de4"
+      "sha256": "2a357320428419b6e55128dd298914fe392136c6b5cb7b6fb01e88d3c9986585"
     },
     {
       "path": "release/ecls_v1/artifact_bundle_manifest.json",

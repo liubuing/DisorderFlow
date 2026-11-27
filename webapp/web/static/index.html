@@ -267,6 +267,13 @@
                 <output>10</output></div></div>
             </div>
             <div class="row">
+              <label class="lab">解码</label>
+              <div class="ctl inline gap">
+                <label class="chk"><button class="switch" data-switch="stochastic" aria-pressed="false"><span></span></button>随机采样</label>
+                <label class="chk"><button class="switch on" data-switch="eval_mode" aria-pressed="true"><span></span></button>评估模式</label>
+              </div>
+            </div>
+            <div class="row">
               <label class="lab">序列数</label>
               <div class="ctl"><div class="range">
                 <input type="range" data-field="samples" min="1" max="20" step="1" value="3">
@@ -279,12 +286,12 @@
             <div class="band">靶点</div>
             <div class="row">
               <label class="lab">疾病</label>
-              <div class="ctl"><select class="text" data-field="disease" data-source="diseases"></select></div>
+              <div class="ctl"><select class="text" data-field="disease"></select></div>
             </div>
             <div class="row">
               <label class="lab">构象</label>
               <div class="ctl inline">
-                <select class="text mono" data-field="conformation" data-source="conformations"></select>
+                <select class="text mono" data-field="conformation"></select>
                 <button class="btn xs" data-action="load-disease">加载</button>
               </div>
             </div>
@@ -293,7 +300,7 @@
               <div class="ctl"><div class="note" id="disease-state">尚未加载靶点</div></div>
             </div>
             <div class="row">
-              <label class="lab">表位</label>
+              <label class="lab">表位 Top-N</label>
               <div class="ctl inline">
                 <div class="range w140">
                   <input type="range" data-field="top_n" min="5" max="30" step="1" value="20">
@@ -303,13 +310,20 @@
               </div>
             </div>
             <div class="row">
-              <label class="lab">区域</label>
-              <div class="ctl"><input class="text mono" data-field="region" placeholder="A:26-33,51-58,97-110"></div>
+              <label class="lab">靶点表位</label>
+              <div class="ctl"><input class="text mono" data-field="epitope" placeholder="分析后自动填入；随 manifest 记录"></div>
+            </div>
+            <div class="row">
+              <label class="lab">设计区域</label>
+              <div class="ctl">
+                <input class="text mono" data-field="region" value="A:26-33,51-58,97-110">
+                <div class="hint">抗体模板 CDR；选择支架后按该支架的 CDR 定义自动更新</div>
+              </div>
             </div>
             <div class="band">抗体模板</div>
             <div class="row">
               <label class="lab">支架</label>
-              <div class="ctl"><select class="text" data-field="scaffold" data-source="scaffolds"></select></div>
+              <div class="ctl"><select class="text" data-field="scaffold"></select></div>
             </div>
             <div class="row">
               <label class="lab">序列</label>
@@ -323,6 +337,26 @@
                 <button data-value="ProteinMPNN">ProteinMPNN</button>
                 <button data-value="ESM-IF">ESM-IF</button>
               </div></div>
+            </div>
+            <div class="row">
+              <label class="lab">解码</label>
+              <div class="ctl inline gap">
+                <label class="chk"><button class="switch" data-switch="stochastic" aria-pressed="false"><span></span></button>随机采样</label>
+                <label class="chk"><button class="switch on" data-switch="eval_mode" aria-pressed="true"><span></span></button>评估模式</label>
+              </div>
+            </div>
+            <div class="row">
+              <label class="lab">AF2 复合体验证</label>
+              <div class="ctl inline gap">
+                <label class="chk"><button class="switch" data-switch="af2_validate" aria-pressed="false"><span></span></button>multimer_v3</label>
+                <div class="range w140">
+                  <input type="range" data-field="af2_topk" min="1" max="5" step="1" value="3">
+                  <output>3</output>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="hint">AF2 验证：CDR 嫁接回支架全长序列，与表位连续肽段做复合预测并按接口分分档；每候选约 1-2 分钟</div>
             </div>
             <div class="row">
               <label class="lab">序列数</label>
@@ -691,6 +725,11 @@
     </div>
 
     <div class="band">配置 <span class="hint inline" id="config-path"></span></div>
+    <div class="hint">
+      Web 生效：server / models / confidence / alphafold / bfn_defaults / mpnn_defaults /
+      esmif_defaults / workflow.cascade / misfolding_disease。
+      其余节（batch、closed_loop、target_design 等）由 CLI/脚本读取，改动不影响本页面。
+    </div>
     <textarea class="text mono" id="config-text" rows="18" spellcheck="false"></textarea>
     <div class="inline gap">
       <button class="btn primary xs" id="config-save">保存</button>

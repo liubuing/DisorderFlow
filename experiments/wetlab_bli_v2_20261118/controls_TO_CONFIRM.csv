@@ -1,0 +1,5 @@
+﻿control_id,control_role,identity,source_or_lot,same_batch_as_designs,qc_receipt,status
+4HIX-native,native_reference,4HIX antibody format to be confirmed,,,,pending
+4HIX-H3scramble,composition_matched_counterfactual,saved scrambled H3,,,,pending; not an established non-binder
+unrelated_antibody,experimental_negative,to be selected by laboratory,,,,missing
+blank_reference,reference_subtraction,to be specified by laboratory,,,,pending

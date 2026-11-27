@@ -1,0 +1,14 @@
+{
+  "classification": "bridge_dry_review_validation",
+  "protected_historical_artifacts_unchanged": true,
+  "earlier_validation_artifact_hashes_still_match": true,
+  "numeric_and_inventory_assertions_passed": true,
+  "no_model_fits_or_wetlab_measurements": true,
+  "outputs_sha256": {
+    "BRIDGE_DESIGN_DRAFT_20261119.md": "d731478225b6af7a90717bc2aaadb028b44be9a8ffa37c36326ad1d7a0093f4a",
+    "BRIDGE_SOURCE_AUDIT_20261119.json": "9fc91a88970ab6a9846f49c541d13b722af830622d662d8786830c06bf75b6ae",
+    "SOURCE_REVIEW_20261119.md": "c82df263b2556c1828687c3f00ef13bf0dc93c2c7b8107e04ddb3bd80918f975",
+    "BRIDGE_PAIR_INVENTORY_20261119.csv": "0bd9d2881ffdbc6ef59ce25406755ce5f29dbe00c21ad400117745d652c60e32",
+    "source_checks/bridge_draft_before_review.md": "f41a95576123cd7d8a136fb070e0a30a44364dc8956df25ec5437f27d61c38c3"
+  }
+}

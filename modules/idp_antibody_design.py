@@ -337,6 +337,7 @@ def run_af2_multimer(ab_seq, epi_seq, output_dir, label='design',
     try:
         result = subprocess.run(
             cmd, capture_output=True, text=True,
+            encoding='utf-8', errors='replace',
             timeout=timeout,
         )
     except subprocess.TimeoutExpired:

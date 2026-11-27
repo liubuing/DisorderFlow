@@ -8,6 +8,7 @@ import re
 from xml.sax.saxutils import escape
 
 from plot_ecls_narrative import build as build_figures
+from plot_ecls_extensions import build as build_extension_figures
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
@@ -31,6 +32,7 @@ def figures_and_table():
     # results/publication 下已落盘的分析工件，证据等级如实标注
     # （如 development_gate_failed / exploratory / superiority_unestablished）。
     build_figures(ROOT)
+    build_extension_figures(ROOT)
     a = read("results/publication/h3_ecls_adaptation_v1/results.json")["aggregate"]
     t = read("results/publication/h3_ecls_temporal_final_v1/results.json")["aggregate"]
     u = read("results/publication/h3_candidate_reranking_dev_v1/results.json")["aggregate"]
@@ -110,7 +112,8 @@ def render(source, output, label, stamp=True):
                 if not all(re.match(r'^:?-+:?$',c) for c in cells):
                     tab.append([Paragraph(inline(c),styles['table']) for c in cells])
                 i+=1
-            table=Table(tab,colWidths=[118,45,63,135,105],repeatRows=1,hAlign='LEFT')
+            weights = {5:[1.6,.65,1.0,1.8,1.45], 6:[1.0,.55,1.2,1.75,.9,.6]}.get(len(tab[0]), [1]*len(tab[0]))
+            table=Table(tab,colWidths=[466*w/sum(weights) for w in weights],repeatRows=1,hAlign='LEFT')
             table.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e8eeef')),
                 ('LINEBELOW',(0,0),(-1,0),.7,colors.HexColor('#405862')),('BOTTOMPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),7),
                 ('LINEBELOW',(0,1),(-1,-1),.3,colors.HexColor('#cccccc'))]))

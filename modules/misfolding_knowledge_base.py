@@ -68,7 +68,7 @@ MISFOLDING_TARGETS = {
         'idp_flag': True,
         'idp_warning': 'Aβ monomer is intrinsically disordered. Design against FIBRIL conformations only (2NAO, 5OQV). BFN pLDDT scores on the monomeric form are unreliable.',
         'design_note': 'Target fibril β-sheet face for aggregation-blocking antibodies. N-terminal region (1-16) is exposed in fibrils and is the validated epitope for aducanumab.',
-        'scaffold_candidates': ['nanobody_cAb1', 'nanobody_4xm4', 'nanobody_3gd8'],
+        'scaffold_candidates': ['nanobody_cAb1', 'nanobody_4xm4', 'nanobody_5imk'],
     },
 
     'alzheimer_tau': {
@@ -178,7 +178,7 @@ MISFOLDING_TARGETS = {
         'idp_flag': True,
         'idp_warning': 'Monomeric α-synuclein is an IDP. Structure is only resolved in the fibril form. Design against PDB 6CU7.',
         'design_note': 'The NAC region (61-95) is critical for aggregation. Fibril-specific conformational antibodies targeting distinct polymorphs (rod vs twister) could provide strain-selective targeting.',
-        'scaffold_candidates': ['nanobody_cAb1', 'nanobody_4xm4', 'nanobody_3gd8'],
+        'scaffold_candidates': ['nanobody_cAb1', 'nanobody_4xm4', 'nanobody_5imk'],
     },
 
     # ═══════════════════════════════════════════════════════════════════
@@ -259,7 +259,7 @@ MISFOLDING_TARGETS = {
         'idp_flag': True,
         'idp_warning': 'TDP-43 C-terminal LCD is partially disordered. Design against crystallized fibril core (6N37). BFN confidence heads unreliable on full-length TDP-43.',
         'design_note': 'TDP-43 pathology spreads in a prion-like manner. Targeting aggregation-prone segments in the LCD region (especially NFGAILS motif at 312-319 and the 332-343 region) may block templated aggregation.',
-        'scaffold_candidates': ['nanobody_cAb1', 'nanobody_4xm4', 'nanobody_3gd8'],
+        'scaffold_candidates': ['nanobody_cAb1', 'nanobody_4xm4', 'nanobody_5imk'],
     },
 
     'als_fus': {
@@ -413,7 +413,7 @@ MISFOLDING_TARGETS = {
         'idp_flag': False,
         'idp_warning': None,
         'design_note': 'CADASIL is caused by cysteine-altering mutations in NOTCH3 EGF repeats that lead to misfolding and aggregation in vascular smooth muscle. Target EGF repeats 7-9 where most pathogenic mutations cluster.',
-        'scaffold_candidates': ['nanobody_cAb1', 'nanobody_4xm4', 'nanobody_3gd8'],
+        'scaffold_candidates': ['nanobody_cAb1', 'nanobody_4xm4', 'nanobody_5imk'],
     },
 
     # ═══════════════════════════════════════════════════════════════════
@@ -497,7 +497,7 @@ MISFOLDING_TARGETS = {
         'idp_flag': True,
         'idp_warning': 'IAPP monomer is disordered. Design against the fibril structure (6UC3).',
         'design_note': 'The SNNFGAILSS region (20-29) is the key amyloidogenic core. N-terminal disulfide bond (C2-C7) is preserved in fibrils. Target fibril-specific epitopes, avoiding cross-reactivity with monomeric IAPP (normal function).',
-        'scaffold_candidates': ['nanobody_cAb1', 'nanobody_4xm4', 'nanobody_3gd8'],
+        'scaffold_candidates': ['nanobody_cAb1', 'nanobody_4xm4', 'nanobody_5imk'],
     },
 
     # ═══════════════════════════════════════════════════════════════════
@@ -535,15 +535,20 @@ MISFOLDING_TARGETS = {
 # CDR 区间按 Chothia 编号（1 起编号）；sequence 为 None 的条目在运行时从 PDB 提取
 NANOBODY_SCAFFOLDS = {
     'nanobody_cAb1': {
-        'name': 'cAb1 (4W6Y)',
-        'pdb_id': '4W6Y',
+        # 2026-11-21 审计：4W6Y 实为 NbFedF9（抗 FedF），与本项目沿用的 cAb1
+        # 序列不符；序列按项目记录保留，length 以内置序列为准（原标 124，实为 125）
+        # pdb_file=None → 设计走 α-helix 几何模板（口径 v1：日志标注不可信）
+        'name': 'cAb1 (VHH, PDB 引用待核)',
+        'pdb_id': '',
         'type': 'VHH (Camelid nanobody)',
         'sequence': (
             "QVQLQESGGGLVQAGGSLRLSCAASGRTFPSTYAMGWFRQAPGKEREFVAAIRWS"
             "GGSTYYTDSVKGRFTISRDNAKNTVYLQMNSLKPEDTAVYYCAATYLRMYYDYAD"
             "EYDYWGQGTQVTVSS"
         ),
-        'length': 124,
+        'length': 125,
+        'chain': 'A',
+        'pdb_file': None,
         'cdr_definitions': {
             'H_CDR1': (26, 33),
             'H_CDR2': (51, 58),
@@ -552,15 +557,19 @@ NANOBODY_SCAFFOLDS = {
         'notes': 'Well-characterized lysozyme-binding nanobody. Good scaffold stability.',
     },
     'nanobody_4xm4': {
-        'name': '4XM4 VHH',
-        'pdb_id': '4XM4',
+        # 2026-11-21 审计：RCSB 4XM4 是 Mex67:Mtr2（mRNA 输出因子），并非 VHH；
+        # 该条目序列为项目记录的真实 VHH，length 以内置序列为准（原标 113，实为 116）
+        'name': '4XM4 VHH (PDB 引用待核)',
+        'pdb_id': '',
         'type': 'VHH (Camelid nanobody)',
         'sequence': (
             "QVQLQESGGGLVQPGGSLRLSCAASGFTFSSYWMYWVRQAPGKGLEWVSAINTD"
             "GSTTYADSVKGRFTISRDNAKNTLYLQMNSLKPEDTAVYFCARDGTTPTNNWGQ"
             "GTQVTVSS"
         ),
-        'length': 113,
+        'length': 116,
+        'chain': 'A',
+        'pdb_file': None,
         'cdr_definitions': {
             'H_CDR1': (26, 33),
             'H_CDR2': (51, 57),
@@ -568,19 +577,10 @@ NANOBODY_SCAFFOLDS = {
         },
         'notes': 'Generic VHH scaffold. Good thermodynamic stability. Suitable for CDR grafting.',
     },
-    'nanobody_3gd8': {
-        'name': '3GD8 (anti-AQP4 scaffold)',
-        'pdb_id': '3GD8',
-        'type': 'Engineered VHH',
-        'sequence': None,   # loaded from PDB
-        'length': None,
-        'cdr_definitions': {
-            'H_CDR1': (26, 33),
-            'H_CDR2': (51, 58),
-            'H_CDR3': (97, 110),
-        },
-        'notes': 'Existing project scaffold for AQP4. Sequence loaded from PDB at runtime.',
-    },
+    # 2026-11-21 审计移除 'nanobody_3gd8'：RCSB 3GD8 是 aquaporin-4 本体
+    # （223 aa，仅链 A），不是 VHH。scripts/eval 里所谓 "3GD8 scaffold"
+    # 实际是把设计位点嫁接到 AQP4 表面，与纳米抗体 CDR 不是一回事，
+    # 放进 NANOBODY_SCAFFOLDS 会给出错误的 CDR 区间和空序列。
     'nanobody_5imk': {
         'name': '5IMK VHH (anti-fibril)',
         'pdb_id': '5IMK',
@@ -591,13 +591,16 @@ NANOBODY_SCAFFOLDS = {
             "QDEYDYWGQGTQVTVSS"
         ),
         'length': 125,
+        'chain': 'B',
+        'pdb_file': 'data/misfolding_targets/5IMK.pdb',
         'cdr_definitions': {
             'H_CDR1': (26, 33),
             'H_CDR2': (51, 58),
             'H_CDR3': (97, 113),
         },
         'notes': 'Nanobody optimized for amyloid fibril binding. Extended CDR3 for groove recognition. '
-                 'Sequence corrected 2026-05-31 from PDB chain B (was 118AA, now 125AA).',
+                 'Sequence corrected 2026-05-31 from PDB chain B (was 118AA, now 125AA). '
+                 'Design geometry uses the real chain-B structure (口径 v1).',
     },
 }
 

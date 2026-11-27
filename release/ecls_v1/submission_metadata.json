@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_date": "2026-11-09",
+  "updated_date": "2026-11-17",
   "primary_line": "ecls",
   "target_venue": "Bioinformatics",
   "article_type": "Original Paper",
@@ -48,20 +48,9 @@
       "affiliation": "Qilu University of Technology (Shandong Academy of Sciences)",
       "affiliation_confirmed": false,
       "english_spelling_confirmed": false
-    },
-    {
-      "name_zh": "胡岳",
-      "name_en": "Yue Hu",
-      "deposit_name": "Hu, Yue",
-      "order": 5,
-      "corresponding": true,
-      "email": null,
-      "affiliation": null,
-      "affiliation_confirmed": false,
-      "english_spelling_confirmed": false
     }
   ],
-  "author_order_source": "explicit user confirmation in this chat, 2026-09-28 (five-author order of record), revised by explicit user confirmations, 2026-10-18: one previously listed author removed entirely at user instruction and corresponding author assigned to Hu Yue in last position; the 2026-10-18 removal supersedes the 2026-09-28 order",
+  "author_order_source": "User instruction 2026-11-17 removed the previous last/corresponding author. Remaining order: Haoyang Chen, Jing Hu, Tanyu Dai, Yuchao Sun. Replacement corresponding author, email and affiliation explicitly pending.",
   "author_contributions": null,
   "funding": null,
   "conflicts_of_interest": null,
@@ -75,7 +64,9 @@
   "remote_record_url": null,
   "pending": [
     "English spellings and author-affiliation mapping",
-    "Corresponding author (Hu Yue) email and affiliation",
+    "Replacement corresponding author, email and affiliation (user: pending 2026-11-17)",
+    "Replacement corresponding author, email and affiliation (user: pending 2026-11-17)",
+    "Replacement corresponding author, email and affiliation (user: pending 2026-11-17)",
     "All-author approval (reverted 2026-11-09: the 2026-10-29 entry had no in-repo approval record; declarations draft still DRAFT)",
     "CRediT contributions",
     "Funding and conflict-of-interest declarations",
@@ -84,10 +75,11 @@
     "Authenticated Zenodo publication and remote checksum verification"
   ],
   "authors_withheld_from_rendered_artifacts": true,
-  "authors_withheld_note": "Author names/email removed from manuscript, cover letter, PDF metadata and Zenodo creators on 2026-09-29 pending spelling/affiliation confirmation; the authors array below remains the internal order-of-record.",
+  "authors_withheld_note": "Author identities remain withheld from rendered artifacts pending spelling, affiliation and declaration confirmation. The previous corresponding author was removed at user instruction on 2026-11-17; no replacement is inferred.",
   "reserved_doi": "10.5281/zenodo.23037055",
   "reserved_record_url": "https://zenodo.org/records/23037055",
   "doi_status": "recorded_as_reserved; public_release_unverified",
   "reserved_doi_source_commit": "278ff97c (recorded as 04581bb0 on 2026-09-29, prior to the 2026-10-18 history scrub of the release line)",
-  "publication_status_check": "release/ecls_v1/PUBLICATION_STATUS_CHECK_20261003.json"
+  "publication_status_check": "release/ecls_v1/PUBLICATION_STATUS_CHECK_20261003.json",
+  "corresponding_author_status": "pending_user_designation"
 }

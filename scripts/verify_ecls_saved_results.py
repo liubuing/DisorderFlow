@@ -209,9 +209,63 @@ def verify(root):
     original = ledger["sources"]["results/publication/h3_ecls_temporal_final_v1/results.json"]
     if original["original_sha256"] != decision["source_result_sha256"]:
         raise ValueError("Original result provenance differs from frozen decision")
+    extensions = verify_extensions(root) if (root/'extension_figure_source_data.json').is_file() else None
     return {"status": "valid", "files_checked": checked, "adaptation": adaptation,
             "temporal_final": temporal, "development_ranking": ranking, "model_forward_performed": False,
-            "scope": "saved-score numerical reanalysis; not end-to-end inference"}
+            "scope": "saved-score numerical reanalysis; not end-to-end inference", "secondary_extensions": extensions}
+
+
+def verify_extensions(root):
+    """Recompute secondary same-panel statistics without increasing primary n."""
+    data = read(root/'extension_figure_source_data.json')
+    evidence = root/'evidence/extensions'
+    summary = read(evidence/'m2_summary.json')
+    rows = read(evidence/'m2_scores.json')
+    payload = {'results':rows, 'inference_units':summary['unit_results'],
+               'aggregate':{'n_complexes':summary['n_records'], 'n_inference_units':summary['n_inference_units'],
+                            **{k:summary[k] for k in ('mean_ecls_advantage','median_ecls_advantage',
+                                                     'ecls_advantage_mean_ci95','fraction_positive_ecls_advantage')}}}
+    m2 = verify_scores(payload, 2309)
+    close(summary['mean_ecls_advantage'],data['m2']['mean_ecls_advantage'],'M2 plotted mean')
+    temporal = read(root/'evidence/temporal_results_portable.json')
+    primary_ids = {r['id'] for r in temporal['results']}
+    if {r['id'] for r in rows} != primary_ids:
+        raise ValueError('M2 panel identifiers differ from frozen panel')
+    completed = 0
+    for index, seed in enumerate((20261111,20261112,20261113)):
+        for epoch in (1,3,5,10,20):
+            payload = read(evidence/f'm3_{seed}_epoch{epoch}_scores.json')
+            observed = verify_scores(payload,2309)
+            if {r['id'] for r in payload['results']} != primary_ids:
+                raise ValueError('M3 panel identifiers differ from frozen panel')
+            saved = data['curves'][index][str(epoch)]
+            close(payload['aggregate']['mean_ecls_advantage'],saved['mean_ecls_advantage'],'M3 plotted mean')
+            close(payload['aggregate']['ecls_advantage_mean_ci95'],saved['ci95'],'M3 plotted interval')
+            if payload['aggregate']['gate_pass'] != saved['gate_pass']:
+                raise ValueError('M3 plotted gate differs from saved result')
+            gate = observed['median_ecls_advantage'] >= .1 and observed['fraction_positive_ecls_advantage'] >= .7 and observed['ecls_advantage_mean_ci95'][0] > 0
+            if gate != saved['gate_pass']:
+                raise ValueError('M3 gate cannot be reconstructed from scores')
+            if observed['n_complexes'] != 31 or observed['n_inference_units'] != 15:
+                raise ValueError('Extension panel size changed')
+            completed += 1
+    scores = read(evidence/'aayl_scores.json')['records']
+    if scores != data['affinity_records']:
+        raise ValueError('Affinity plot points differ from saved scores')
+    def ranks(values):
+        _unique, inverse, counts = np.unique(values,return_inverse=True,return_counts=True)
+        cumulative = np.cumsum(counts)
+        average = cumulative - (counts-1)/2
+        return average[inverse]
+    rhos = {}
+    for family in ('AAYL49','AAYL51'):
+        points = [row for row in scores if row['family']==family]
+        rho = float(np.corrcoef(ranks([r['ecls'] for r in points]), ranks([r['endpoint'] for r in points]))[0,1])
+        close(rho,data['affinity_decision']['result'][family]['spearman_ecls_endpoint'],'Affinity Spearman')
+        rhos[family] = rho
+    return {'same_panel_structures':31,'same_panel_antigen_clusters':15,
+            'm2':m2,'m3_seed_epoch_cells_verified':completed,'aayl_variants':len(scores),
+            'aayl_spearman':rhos,'model_forward_performed':False}
 
 
 def main():

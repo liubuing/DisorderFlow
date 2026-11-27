@@ -8,6 +8,7 @@ caller from growing its own ``C:\\...``/``/mnt/c/...`` assumptions.
 from __future__ import annotations
 
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -83,6 +84,18 @@ def build_colabfold_command(af2_config, project_dir, input_path, output_path, ar
     return [executable, str(input_path), str(output_path), *[str(value) for value in arguments]]
 
 
+def _repair_msys_posix_value(value: str) -> str:
+    """Undo Git-Bash's path mangling of POSIX-looking env values.
+
+    从 Git Bash 启动 Windows 进程时，形如 ``/mnt/d/...`` 的 POSIX 值会被 MSYS
+    改写成 ``<Git 安装根>/mnt/d/...``（例如 ``C:/development/Git/mnt/d/...``）。
+    这种坏值经 WSLENV 传进 WSL 后，appdirs 会把 colabfold 缓存解析到不存在的
+    目录，marker 检查失败进而触发在线下载（WSL 无外网时直接失败）。
+    """
+    match = re.match(r"^[A-Za-z]:[/\\].*?(?P<posix>/mnt/.+)$", value)
+    return match.group("posix") if match else value
+
+
 def colabfold_environment(af2_config, project_dir):
     """Return environment variables suitable for the selected AF2 backend."""
     env = os.environ.copy()
@@ -91,8 +104,12 @@ def colabfold_environment(af2_config, project_dir):
     env.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
     env.setdefault("XLA_PYTHON_CLIENT_MEM_FRACTION", "0.85")
     if str((af2_config or {}).get("backend", "native")).lower() == "wsl":
+        # 修复被 Git Bash 改写过的 POSIX 缓存路径（见 _repair_msys_posix_value）
+        for key in ("XDG_CACHE_HOME", "JAX_COMPILATION_CACHE_DIR"):
+            if env.get(key):
+                env[key] = _repair_msys_posix_value(env[key])
         # WSL does not inherit arbitrary Windows variables. WSLENV explicitly
-        # forwards only the two XLA controls needed by the worker.
+        # forwards only the XLA controls needed by the worker.
         forwarded = ["XLA_PYTHON_CLIENT_PREALLOCATE", "XLA_PYTHON_CLIENT_MEM_FRACTION"]
         existing = [value for value in env.get("WSLENV", "").split(":") if value]
         env["WSLENV"] = ":".join(existing + [name for name in forwarded if name not in existing])

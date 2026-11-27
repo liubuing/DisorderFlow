@@ -1,0 +1,13 @@
+slot,variant_id,role,construct_identity_level,backbone_sequences_source,expression_system,materials_available,expected_purity,expected_amount_ug,sec_oligomer_check_planned,per_sample_cost,timeline_weeks,notes
+P01,CR9114_WT,historical_reference,,,,,,,,,,,
+P02,CR9114_D13E,TiteSeq_strong_readout_candidate,,,,,,,,,,,
+P03,CR9114_D13Q,TiteSeq_strong_readout_candidate,,,,,,,,,,,
+P04,,intermediate_readout_slot_1,,,,,,,,,,,
+P05,,intermediate_readout_slot_2,,,,,,,,,,,
+P06,,weak_or_capped_slot_1,,,,,,,,,,,
+P07,,weak_or_capped_slot_2,,,,,,,,,,,
+P08,MN283038.1,external_format_discordance_control,,,,,,,,,,,
+P09,AB826546.1,top88_graft_verification,,,,,,,,,,,
+P10,MK900817.1,top88_graft_verification,,,,,,,,,,,
+P11,,expression_or_process_control,,,,,,,,,,,
+P12,,unrelated_matched_Fab_negative_slot,,,,,,,,,,,

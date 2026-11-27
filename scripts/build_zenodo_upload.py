@@ -43,10 +43,13 @@ INCLUDE = [
     "publication/ECLS_SCOPE_FREEZE.yml",
     "publication/MANUSCRIPT_DRAFT.md",
     "publication/ECLS_MANUSCRIPT.pdf",
+    "publication/ECLS_MANUSCRIPT.docx",
     "publication/ECLS_SUPPLEMENT.md",
     "publication/ECLS_SUPPLEMENT.pdf",
     "results/publication/h3_ecls_temporal_final_v1/final_decision.json",
     "release/ecls_v1/prepared/temporal_results_portable.json",
+    "release/ecls_v1/extension_figure_source_data.json",
+    "release/ecls_v1/EDITORIAL_INTEGRATION_20261117.json",
 ]
 
 

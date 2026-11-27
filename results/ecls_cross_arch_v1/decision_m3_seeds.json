@@ -22,8 +22,8 @@
       "epoch10_mean": 0.013169,
       "epoch10_positive": 0.466667,
       "epoch10_gate": false,
-      "epoch20_mean": null,
-      "epoch20_gate": null
+      "epoch20_mean": -0.020475,
+      "epoch20_gate": false
     }
   },
   "epoch10_summary": {
@@ -40,15 +40,16 @@
   "epoch20_summary": {
     "means": [
       0.125565,
-      0.24565
+      0.24565,
+      -0.020475
     ],
-    "mean": 0.1856075,
-    "sd": 0.08491291781878656,
+    "mean": 0.1169133333333333,
+    "sd": 0.14172355185817745,
     "pass": 1,
-    "n": 2,
-    "note": "seed 3 epoch 20 not run"
+    "n": 3,
+    "note": "3x5 scale-curve grid complete 2026-11-14 (seed 20261113 epoch 20 resumed from the epoch-10 checkpoint with the frozen preregistration training args); seed 3 null at every epoch"
   },
-  "verdict": "2/3 seeds pass at epoch 10; at epoch 20 seed 1 fails and seed 2 passes. The from-scratch arm is seed-dependent at both epochs; no robust training-scale trend.",
+  "verdict": "2/3 seeds pass at epoch 10; at epoch 20 seed 1 fails, seed 2 passes, seed 3 is null at every epoch. The from-scratch arm is seed-dependent at both epochs; no robust training-scale trend. Scale curve complete (15/15 cells).",
   "claim_boundary": [
     "M2 cross-architecture replication remains robust.",
     "M3 controlled-exposure result is partial.",

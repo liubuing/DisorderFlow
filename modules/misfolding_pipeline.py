@@ -265,7 +265,8 @@ class MisfoldingDesignPipeline:
         try:
             import subprocess
             result = subprocess.run(cmd, shell=False, capture_output=True,
-                                    text=True, timeout=3600, cwd=output_dir)
+                                    text=True, encoding='utf-8', errors='replace',
+                                    timeout=3600, cwd=output_dir)
         except subprocess.TimeoutExpired:
             return {'success': False, 'error': 'AF2 multimer timed out (1 hour).'}
         except FileNotFoundError:

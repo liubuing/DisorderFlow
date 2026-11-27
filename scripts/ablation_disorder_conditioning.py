@@ -262,17 +262,27 @@ def run_ablation(args):
         print("  Train with disorder_lookup enabled first, then re-run this ablation.")
         print("  Proceeding anyway to confirm the null result...\n")
 
-    # Load disorder lookup
+    # Load disorder lookup — 去循环化链（2026-11-14）：优先带 sha256 审计的
+    # metapredict 3.0.2 抗原档案（见 CHECKPOINT_TRUTH.md "Disorder lookup 真相表"）；
+    # experimental（来源不可考，已隔离）与 V18 自蒸馏表仅作历史兜底。
     import pickle
-    lookup_path = PROJECT / 'data' / 'sabdab_disorder_lookup_experimental.pkl'
-    if not lookup_path.exists():
-        lookup_path = PROJECT / 'data' / 'sabdab_disorder_lookup.pkl'
-    if not lookup_path.exists():
-        print("  [ERROR] No disorder lookup found. Run build_disorder_lookup_experimental.py first.")
+    _lookup_candidates = [
+        PROJECT / 'data' / 'phase3_v5_1_routing_train_dev_v2' / 'disorder_profile_train_metapredict_v3.pkl',
+        PROJECT / 'data' / 'phase3_v5_1_routing_train_dev' / 'disorder_profile_train_metapredict_v3.pkl',
+        PROJECT / 'data' / 'sabdab_disorder_lookup_experimental.pkl',
+        PROJECT / 'data' / 'sabdab_disorder_lookup.pkl',
+    ]
+    lookup_path = next((p for p in _lookup_candidates if p.exists()), None)
+    if lookup_path is None:
+        print("  [ERROR] No disorder lookup found. Run scripts/build/build_external_disorder_lookup.py first.")
         return
 
     with open(lookup_path, 'rb') as f:
         lookup = pickle.load(f)
+    if isinstance(lookup, dict) and 'profiles' in lookup:
+        _source = lookup.get('source_contract', {}).get('primary_source', 'unknown')
+        print(f"  [INFO] Envelope artifact: {lookup_path.name} (source={_source})")
+        lookup = lookup['profiles']
 
     # Select samples: mix of high-flex and low-flex antigens
     import lmdb

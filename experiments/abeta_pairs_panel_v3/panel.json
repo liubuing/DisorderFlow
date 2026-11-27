@@ -1,0 +1,1417 @@
+{
+  "schema": "abeta_matched_endpoint_inventory_v3",
+  "classification": "exposed_development_curation_not_new_validation",
+  "model_fit_performed": false,
+  "scoring_performed": false,
+  "historical_input_sha256": {
+    "experiments\\abeta_spr_panel_v1\\panel.json": "2c404d304d904521916179952cfd8f18019044052673ff25feefda4027f65b4c",
+    "experiments\\abeta_pairs_panel_v2\\panel.json": "37c08ea5668a50872acb27a0d5255fa7f28cb7b920fd6b30b8e25df331f1328c",
+    "results\\target_conditioned_abeta_spr_v1\\evaluation.json": "c574aea7d144ed096013c33e41be5fc85edbfcc28c1e78ce978848b49ece350f",
+    "results\\target_conditioned_abeta_pairs_v2\\evaluation.json": "dc85965472ca6289a8cb1e3944576bedc28faf0432b622d3588e06b4b190a514"
+  },
+  "legacy_priority_five": [
+    "piechotta_c24_human_pE3-18",
+    "three_d6_abeta1_40",
+    "piechotta_c6_human_pE3-18",
+    "piechotta_c17_murine_pE3-18",
+    "piechotta_c17_human_pE3-18"
+  ],
+  "legacy_five_split_by_condition": {
+    "piechotta2017_SPR_captured_intact_IgG_human_pE3_18": [
+      "piechotta_c24_human_pE3-18",
+      "piechotta_c6_human_pE3-18",
+      "piechotta_c17_human_pE3-18"
+    ],
+    "arndt2018_SPR_Fab_over_Abeta1_40_biotin": [
+      "three_d6_abeta1_40"
+    ],
+    "piechotta2017_SPR_captured_intact_IgG_mouse_pE3_18": [
+      "piechotta_c17_murine_pE3-18"
+    ]
+  },
+  "matched_assay_groups": {
+    "piechotta2017_SPR_captured_intact_IgG_human_pE3_18": [
+      "piechotta_c24_human_pE3-18",
+      "piechotta_c6_human_pE3-18",
+      "piechotta_c17_human_pE3-18"
+    ],
+    "arndt2018_SPR_Fab_over_Abeta1_40_biotin": [
+      "three_d6_abeta1_40"
+    ],
+    "piechotta2017_SPR_captured_intact_IgG_mouse_pE3_18": [
+      "piechotta_c17_murine_pE3-18"
+    ],
+    "arndt2018_MST_Fab_Abeta1_16": [
+      "aducanumab_abeta1_11",
+      "gantenerumab_abeta1_11"
+    ]
+  },
+  "single_homogeneous_five_pair_pool_available": false,
+  "global_cross_group_ranking_allowed": false,
+  "exact_crystal_assay_construct_match_required_separately": true,
+  "pairs": [
+    {
+      "pair_id": "piechotta_c24_human_pE3-18",
+      "study": {
+        "doi": "10.1074/jbc.M117.777839"
+      },
+      "antibody": {
+        "name": "c#24"
+      },
+      "structure": {
+        "path": "data/successor_v3_exploratory/structures_final/cif/pdb_00005myx-B-A.cif",
+        "sha256": "a021c7bf46c21bdbbf1c118c8d72e939eab91e3bf628b9ab1672aef7b8e4b6ba",
+        "heavy_chain": "B",
+        "antigen_chain": "E"
+      },
+      "antigen": {
+        "construct": "human Abeta pE3-18 (crystal)",
+        "measured_construct": "human Abeta pE3-18"
+      },
+      "measurement": {
+        "assay": "SPR",
+        "format": "captured intact murine IgG; peptide analyte",
+        "KD_status": "point_estimate",
+        "KD_nM": 1.8
+      },
+      "construct_match": {
+        "strictness": "exact",
+        "note": "only exact SPR-construct match in the study; ITC 6.85 nM also reported"
+      },
+      "expected": {
+        "h3": "AREGYIVY"
+      },
+      "historical_tier": "strict",
+      "endpoint": {
+        "status": "point_estimate",
+        "KD_nM": 1.8,
+        "KD_lower_nM": null,
+        "KD_upper_nM": null,
+        "pKD_point": 8.744727494896694,
+        "pKD_lower": null,
+        "pKD_upper": null,
+        "pKD_lower_inclusive": null,
+        "pKD_upper_inclusive": null,
+        "max_tested_nM": null,
+        "usable_for_point_ranking": true
+      },
+      "assay_context": {
+        "group_id": "piechotta2017_SPR_captured_intact_IgG_human_pE3_18",
+        "orientation": "anti-mouse capture -> intact antibody; soluble peptide analyte",
+        "antibody_valency": 2,
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5535044/",
+        "source_locator": "Table 1; Methods: Surface plasmon resonance; Table 2 crystal constructs",
+        "review": "assay verified; approximate crystal/assay constructs retained explicitly"
+      },
+      "legacy_strict_member": true,
+      "eligible_for_matched_group_description": true,
+      "exposure": "labels and historical model predictions already exposed; development only"
+    },
+    {
+      "pair_id": "three_d6_abeta1_40",
+      "study": {
+        "doi": "10.1038/s41598-018-24501-0"
+      },
+      "antibody": {
+        "name": "3D6 (mouse Fab)"
+      },
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/4ONG.cif",
+        "sha256": "929cf1e3684a845649434ced1881c5afca4eca96f60aaee1d60f0c94c953dd5a",
+        "heavy_chain": "H",
+        "antigen_chain": "P"
+      },
+      "antigen": {
+        "construct": "Abeta 1-40 (crystal, 5 residues observed)",
+        "measured_construct": "Abeta 1-40 (C-terminal Lys-biotin)"
+      },
+      "measurement": {
+        "assay": "SPR",
+        "format": "Fab",
+        "KD_status": "point_estimate",
+        "KD_nM": 1.1,
+        "kinetics": "ka 7.2e5 M-1s-1, kd 7.9e-4 s-1"
+      },
+      "construct_match": {
+        "strictness": "exact",
+        "note": "same peptide; biotin tag at the non-epitope C-terminus"
+      },
+      "expected": {
+        "h3": "VRYDSGSSDY"
+      },
+      "historical_tier": "strict",
+      "endpoint": {
+        "status": "point_estimate",
+        "KD_nM": 1.1,
+        "KD_lower_nM": null,
+        "KD_upper_nM": null,
+        "pKD_point": 8.958607314841775,
+        "pKD_lower": null,
+        "pKD_upper": null,
+        "pKD_lower_inclusive": null,
+        "pKD_upper_inclusive": null,
+        "max_tested_nM": null,
+        "usable_for_point_ranking": true
+      },
+      "assay_context": {
+        "group_id": "arndt2018_SPR_Fab_over_Abeta1_40_biotin",
+        "orientation": "immobilized Abeta1-40-biotin; Fab analyte",
+        "antibody_valency": 1,
+        "source": "https://www.nature.com/articles/s41598-018-24501-0",
+        "source_locator": "Table 2; Figure 2",
+        "review": "assay verified; C-terminal biotin retained as a construct difference"
+      },
+      "legacy_strict_member": true,
+      "eligible_for_matched_group_description": true,
+      "exposure": "labels and historical model predictions already exposed; development only"
+    },
+    {
+      "pair_id": "piechotta_c6_human_pE3-18",
+      "study": {
+        "doi": "10.1074/jbc.M117.777839"
+      },
+      "antibody": {
+        "name": "c#6"
+      },
+      "structure": {
+        "path": "data/successor_v3_exploratory/structures_final/cif/pdb_00005myo-B-A.cif",
+        "sha256": "045cd628f79daa53f7b90588bb7898aa707a0f3f01505cbea83ef72049fe853d",
+        "heavy_chain": "B",
+        "antigen_chain": "E"
+      },
+      "antigen": {
+        "construct": "human Abeta pE3-12-PEG-biotin (crystal)",
+        "measured_construct": "human Abeta pE3-18"
+      },
+      "measurement": {
+        "assay": "SPR",
+        "format": "captured intact murine IgG; peptide analyte",
+        "KD_status": "point_estimate",
+        "KD_nM": 6.7
+      },
+      "construct_match": {
+        "strictness": "approximate",
+        "note": "crystal pE3-12 PEG-biotin vs SPR pE3-18"
+      },
+      "expected": {
+        "h3": "TREAKREWDETY"
+      },
+      "historical_tier": "strict",
+      "endpoint": {
+        "status": "point_estimate",
+        "KD_nM": 6.7,
+        "KD_lower_nM": null,
+        "KD_upper_nM": null,
+        "pKD_point": 8.173925197299173,
+        "pKD_lower": null,
+        "pKD_upper": null,
+        "pKD_lower_inclusive": null,
+        "pKD_upper_inclusive": null,
+        "max_tested_nM": null,
+        "usable_for_point_ranking": true
+      },
+      "assay_context": {
+        "group_id": "piechotta2017_SPR_captured_intact_IgG_human_pE3_18",
+        "orientation": "anti-mouse capture -> intact antibody; soluble peptide analyte",
+        "antibody_valency": 2,
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5535044/",
+        "source_locator": "Table 1; Methods: Surface plasmon resonance; Table 2 crystal constructs",
+        "review": "assay verified; approximate crystal/assay constructs retained explicitly"
+      },
+      "legacy_strict_member": true,
+      "eligible_for_matched_group_description": true,
+      "exposure": "labels and historical model predictions already exposed; development only"
+    },
+    {
+      "pair_id": "piechotta_c17_murine_pE3-18",
+      "study": {
+        "doi": "10.1074/jbc.M117.777839"
+      },
+      "antibody": {
+        "name": "c#17"
+      },
+      "structure": {
+        "path": "data/successor_v3_exploratory/structures_final/cif/pdb_00005myk-B-A.cif",
+        "sha256": "051020435e91402490c31029d174fc7f5b29df0d2764fc47b3948b5549fef60d",
+        "heavy_chain": "B",
+        "antigen_chain": "C"
+      },
+      "antigen": {
+        "construct": "murine Abeta pE3-18-PEG-biotin (crystal)",
+        "measured_construct": "murine Abeta pE3-18"
+      },
+      "measurement": {
+        "assay": "SPR",
+        "format": "captured intact murine IgG; peptide analyte",
+        "KD_status": "point_estimate",
+        "KD_nM": 19
+      },
+      "construct_match": {
+        "strictness": "approximate",
+        "note": "crystal murine pE3-18 PEG-biotin vs SPR murine pE3-18"
+      },
+      "expected": {
+        "h3": "ARYDYDNILDYVMDY"
+      },
+      "historical_tier": "strict",
+      "endpoint": {
+        "status": "point_estimate",
+        "KD_nM": 19,
+        "KD_lower_nM": null,
+        "KD_upper_nM": null,
+        "pKD_point": 7.721246399047171,
+        "pKD_lower": null,
+        "pKD_upper": null,
+        "pKD_lower_inclusive": null,
+        "pKD_upper_inclusive": null,
+        "max_tested_nM": null,
+        "usable_for_point_ranking": true
+      },
+      "assay_context": {
+        "group_id": "piechotta2017_SPR_captured_intact_IgG_mouse_pE3_18",
+        "orientation": "anti-mouse capture -> intact antibody; soluble peptide analyte",
+        "antibody_valency": 2,
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5535044/",
+        "source_locator": "Table 1; Methods: Surface plasmon resonance; Table 2 crystal constructs",
+        "review": "assay verified; approximate crystal/assay constructs retained explicitly"
+      },
+      "legacy_strict_member": true,
+      "eligible_for_matched_group_description": true,
+      "exposure": "labels and historical model predictions already exposed; development only"
+    },
+    {
+      "pair_id": "piechotta_c17_human_pE3-18",
+      "study": {
+        "doi": "10.1074/jbc.M117.777839"
+      },
+      "antibody": {
+        "name": "c#17"
+      },
+      "structure": {
+        "path": "data/successor_v3_exploratory/structures_final/cif/pdb_00005my4-B-A.cif",
+        "sha256": "362235fafcfe81bd4a9eaa386844b9a40e0d05b4a04110cf2131984a8939a1a7",
+        "heavy_chain": "B",
+        "antigen_chain": "C"
+      },
+      "antigen": {
+        "construct": "human Abeta pE3-12-PEG-biotin (crystal)",
+        "measured_construct": "human Abeta pE3-18"
+      },
+      "measurement": {
+        "assay": "SPR",
+        "format": "captured intact murine IgG; peptide analyte",
+        "KD_status": "point_estimate",
+        "KD_nM": 1.3,
+        "note": "ITC 0.99 nM on pE3-18"
+      },
+      "construct_match": {
+        "strictness": "approximate",
+        "note": "crystal 3-12 vs measured 3-18; pEF head fully contained"
+      },
+      "expected": {
+        "h3": "ARYDYDNILDYVMDY"
+      },
+      "historical_tier": "strict",
+      "endpoint": {
+        "status": "point_estimate",
+        "KD_nM": 1.3,
+        "KD_lower_nM": null,
+        "KD_upper_nM": null,
+        "pKD_point": 8.886056647693163,
+        "pKD_lower": null,
+        "pKD_upper": null,
+        "pKD_lower_inclusive": null,
+        "pKD_upper_inclusive": null,
+        "max_tested_nM": null,
+        "usable_for_point_ranking": true
+      },
+      "assay_context": {
+        "group_id": "piechotta2017_SPR_captured_intact_IgG_human_pE3_18",
+        "orientation": "anti-mouse capture -> intact antibody; soluble peptide analyte",
+        "antibody_valency": 2,
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5535044/",
+        "source_locator": "Table 1; Methods: Surface plasmon resonance; Table 2 crystal constructs",
+        "review": "assay verified; approximate crystal/assay constructs retained explicitly"
+      },
+      "legacy_strict_member": true,
+      "eligible_for_matched_group_description": true,
+      "exposure": "labels and historical model predictions already exposed; development only"
+    },
+    {
+      "pair_id": "bapineuzumab_abeta1_28",
+      "study": {
+        "doi": "10.1038/srep01302"
+      },
+      "antibody": {
+        "name": "Bapineuzumab (humanized 3D6 v1)"
+      },
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/4HIX.pdb",
+        "sha256": "2bb5404a3b66741f02e89b899f36982fb33f16f042149e3614435f4748004201",
+        "heavy_chain": "H",
+        "antigen_chain": "A"
+      },
+      "antigen": {
+        "construct": "Abeta 1-28 (crystal, 6 residues observed)",
+        "measured_construct": "Abeta 1-28"
+      },
+      "measurement": {
+        "assay": "MST",
+        "format": "Fab",
+        "KD_status": "point_estimate",
+        "KD_nM": 151,
+        "note": "same peptide; SPR on Abeta 1-10 (IgG) reports 2.1 nM, recorded as sensitivity"
+      },
+      "construct_match": {
+        "strictness": "approximate",
+        "note": "same peptide but MST rather than SPR/BLI/ITC"
+      },
+      "expected": {
+        "h3": "VRYDHYSGSSDY"
+      },
+      "historical_tier": "expanded",
+      "endpoint": {
+        "status": "point_estimate",
+        "KD_nM": 151,
+        "KD_lower_nM": null,
+        "KD_upper_nM": null,
+        "pKD_point": 6.821023052706831,
+        "pKD_lower": null,
+        "pKD_upper": null,
+        "pKD_lower_inclusive": null,
+        "pKD_upper_inclusive": null,
+        "max_tested_nM": null,
+        "usable_for_point_ranking": true
+      },
+      "assay_context": {
+        "group_id": "review_only_bapineuzumab_abeta1_28",
+        "orientation": "requires source-level verification",
+        "antibody_valency": null,
+        "source": "https://doi.org/10.1038/srep01302",
+        "source_locator": "historical v2 locator; detailed conditions require verification",
+        "review": "reference inventory only; excluded from matched ranking"
+      },
+      "legacy_strict_member": false,
+      "eligible_for_matched_group_description": false,
+      "exposure": "labels and historical model predictions already exposed; development only"
+    },
+    {
+      "pair_id": "aducanumab_abeta1_11",
+      "study": {
+        "doi": "10.1038/s41598-018-24501-0"
+      },
+      "antibody": {
+        "name": "Aducanumab (Fab)"
+      },
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/6CO3.cif",
+        "sha256": "4a4268af66119e042baae3c36d8f1dcc71d3e87f7da9228ada415c6bbc550c61",
+        "heavy_chain": "H",
+        "antigen_chain": "Q"
+      },
+      "antigen": {
+        "construct": "Abeta 1-11 (crystal, 2-7 observed)",
+        "measured_construct": "Abeta 1-16"
+      },
+      "measurement": {
+        "assay": "MST",
+        "format": "Fab",
+        "KD_status": "point_estimate",
+        "KD_nM": 1800,
+        "note": "closest construct; SPR ~9 uM (Aβ1-40) and ITC 5.9 uM (Aβ1-28) also reported"
+      },
+      "construct_match": {
+        "strictness": "approximate",
+        "note": "no Abeta 1-11 measurement; epitope 3-7 contained"
+      },
+      "expected": {
+        "h3": "ARDRGIGARRGPYYMDV"
+      },
+      "historical_tier": "expanded",
+      "endpoint": {
+        "status": "point_estimate",
+        "KD_nM": 1800,
+        "KD_lower_nM": null,
+        "KD_upper_nM": null,
+        "pKD_point": 5.7447274948966935,
+        "pKD_lower": null,
+        "pKD_upper": null,
+        "pKD_lower_inclusive": null,
+        "pKD_upper_inclusive": null,
+        "max_tested_nM": null,
+        "usable_for_point_ranking": true
+      },
+      "assay_context": {
+        "group_id": "arndt2018_MST_Fab_Abeta1_16",
+        "orientation": "solution MST",
+        "antibody_valency": 1,
+        "source": "https://www.nature.com/articles/s41598-018-24501-0",
+        "source_locator": "Results: affinity and avidity; Figure S3",
+        "review": "assay verified; crystallized 1-11 differs from measured 1-16"
+      },
+      "legacy_strict_member": false,
+      "eligible_for_matched_group_description": true,
+      "exposure": "labels and historical model predictions already exposed; development only"
+    },
+    {
+      "pair_id": "gantenerumab_abeta1_11",
+      "study": {
+        "doi": "10.1038/s41598-018-24501-0"
+      },
+      "antibody": {
+        "name": "Gantenerumab (Fab)"
+      },
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/5CSZ.cif",
+        "sha256": "9a2e312f37bd7f9e2e44cea15b1cf4dc0f7cf941c1a3663bd218fc2b768b1df9",
+        "heavy_chain": "H",
+        "antigen_chain": "D"
+      },
+      "antigen": {
+        "construct": "Abeta 1-11 (crystal)",
+        "measured_construct": "Abeta 1-16"
+      },
+      "measurement": {
+        "assay": "MST",
+        "format": "Fab",
+        "KD_status": "point_estimate",
+        "KD_nM": 97,
+        "note": "closest construct; SPR 23 nM (Aβ1-40), ITC 770 nM (Aβ1-28) also reported"
+      },
+      "construct_match": {
+        "strictness": "approximate",
+        "note": "discontinuous epitope; 1-16 omits 18-27"
+      },
+      "expected": {
+        "h3": "ARGKGYVRYFDV"
+      },
+      "historical_tier": "expanded",
+      "endpoint": {
+        "status": "point_estimate",
+        "KD_nM": 97,
+        "KD_lower_nM": null,
+        "KD_upper_nM": null,
+        "pKD_point": 7.013228265733755,
+        "pKD_lower": null,
+        "pKD_upper": null,
+        "pKD_lower_inclusive": null,
+        "pKD_upper_inclusive": null,
+        "max_tested_nM": null,
+        "usable_for_point_ranking": true
+      },
+      "assay_context": {
+        "group_id": "arndt2018_MST_Fab_Abeta1_16",
+        "orientation": "solution MST",
+        "antibody_valency": 1,
+        "source": "https://www.nature.com/articles/s41598-018-24501-0",
+        "source_locator": "Results: affinity and avidity; Figure S3",
+        "review": "assay verified; crystallized 1-11 differs from measured 1-16"
+      },
+      "legacy_strict_member": false,
+      "eligible_for_matched_group_description": true,
+      "exposure": "labels and historical model predictions already exposed; development only"
+    },
+    {
+      "pair_id": "crenezumab_abeta11_25",
+      "study": {
+        "doi": "10.1038/srep39374"
+      },
+      "antibody": {
+        "name": "Crenezumab (Fab)"
+      },
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/5VZY.cif",
+        "sha256": "e9f60e63d9a0ff52b52302657f159812edb0bc167c8a1f69fc6aa684e80aa092",
+        "heavy_chain": "H",
+        "antigen_chain": "A"
+      },
+      "antigen": {
+        "construct": "Abeta 11-25 (crystal)",
+        "measured_construct": "multiple soluble epitope-containing A-beta fragments; range not assigned to a single exact construct"
+      },
+      "measurement": {
+        "assay": "SPR",
+        "format": "IgG4 (bivalent)",
+        "KD_status": "reported_range",
+        "note": "reported range 3.0-5.0 nM; midpoint used",
+        "historical_v2_midpoint_nM": 4.0,
+        "KD_range_nM": [
+          3.0,
+          5.0
+        ]
+      },
+      "construct_match": {
+        "strictness": "approximate",
+        "note": "11-28 vs 11-25; epitope 13-24 contained"
+      },
+      "expected": {
+        "h3": "ASGDY"
+      },
+      "historical_tier": "expanded",
+      "endpoint": {
+        "status": "reported_range",
+        "KD_nM": null,
+        "KD_lower_nM": 3.0,
+        "KD_upper_nM": 5.0,
+        "pKD_point": null,
+        "pKD_lower": 8.301029995663981,
+        "pKD_upper": 8.522878745280337,
+        "pKD_lower_inclusive": true,
+        "pKD_upper_inclusive": true,
+        "max_tested_nM": null,
+        "usable_for_point_ranking": false,
+        "range_semantics": "reported experimental variation; not a confidence interval"
+      },
+      "assay_context": {
+        "group_id": "review_only_crenezumab_abeta11_25",
+        "orientation": "immobilized A-beta; range reported for intact IgG4",
+        "antibody_valency": 2,
+        "source": "https://doi.org/10.1038/srep39374",
+        "source_locator": "Results: 3.0-5.0 nM monomer range; Methods: SPR; crystallization construct is modified Fab",
+        "review": "range verified; do not equate intact IgG4 range with a single Fab/11-28 experiment"
+      },
+      "legacy_strict_member": false,
+      "eligible_for_matched_group_description": false,
+      "exposure": "labels and historical model predictions already exposed; development only"
+    },
+    {
+      "pair_id": "ponezumab_abeta30_40",
+      "study": {
+        "doi": "10.1016/j.jmb.2011.11.047"
+      },
+      "antibody": {
+        "name": "Ponezumab (Fab)"
+      },
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/3U0T.cif",
+        "sha256": "ca57086e4390647d0a4db414693cfcf204b4ca623327a1fd3de151a924db5ea3",
+        "heavy_chain": "B",
+        "antigen_chain": "F"
+      },
+      "antigen": {
+        "construct": "Abeta 30-40 (crystal)",
+        "measured_construct": "Abeta 1-40 (wild type)"
+      },
+      "measurement": {
+        "assay": "reported KD (method to verify)",
+        "format": "Fab",
+        "KD_status": "point_estimate",
+        "KD_nM": 0.3,
+        "note": "value quoted via Crespi 2015"
+      },
+      "construct_match": {
+        "strictness": "approximate",
+        "note": "C-terminal epitope 30-40 contained in Abeta 1-40"
+      },
+      "expected": {
+        "h3": "ASLYSLPVY"
+      },
+      "historical_tier": "expanded",
+      "endpoint": {
+        "status": "point_estimate",
+        "KD_nM": 0.3,
+        "KD_lower_nM": null,
+        "KD_upper_nM": null,
+        "pKD_point": 9.522878745280337,
+        "pKD_lower": null,
+        "pKD_upper": null,
+        "pKD_lower_inclusive": null,
+        "pKD_upper_inclusive": null,
+        "max_tested_nM": null,
+        "usable_for_point_ranking": true
+      },
+      "assay_context": {
+        "group_id": "review_only_ponezumab_abeta30_40",
+        "orientation": "requires source-level verification",
+        "antibody_valency": null,
+        "source": "https://doi.org/10.1016/j.jmb.2011.11.047",
+        "source_locator": "historical v2 locator; detailed conditions require verification",
+        "review": "reference inventory only; excluded from matched ranking"
+      },
+      "legacy_strict_member": false,
+      "eligible_for_matched_group_description": false,
+      "exposure": "labels and historical model predictions already exposed; development only"
+    },
+    {
+      "pair_id": "12a11_abeta1_7",
+      "study": {
+        "doi": "10.1074/jbc.M109.045187"
+      },
+      "antibody": {
+        "name": "12A11"
+      },
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/3IFL.cif",
+        "sha256": "c9078ecbe7d377bc46827e5e8e5595ffb725da1b29fffdb7be48e525b8f53de8",
+        "heavy_chain": "H",
+        "antigen_chain": "P"
+      },
+      "antigen": {
+        "construct": "Abeta 1-7 (crystal)",
+        "measured_construct": "Abeta 1-10 (biotin)"
+      },
+      "measurement": {
+        "assay": "SPR",
+        "format": "IgG (bivalent)",
+        "KD_status": "point_estimate",
+        "KD_nM": 8.4
+      },
+      "construct_match": {
+        "strictness": "approximate",
+        "note": "1-10 vs 1-7; bivalent avidity may inflate"
+      },
+      "expected": {
+        "h3": "ARRTTTADYFAY"
+      },
+      "historical_tier": "expanded",
+      "endpoint": {
+        "status": "point_estimate",
+        "KD_nM": 8.4,
+        "KD_lower_nM": null,
+        "KD_upper_nM": null,
+        "pKD_point": 8.075720713938118,
+        "pKD_lower": null,
+        "pKD_upper": null,
+        "pKD_lower_inclusive": null,
+        "pKD_upper_inclusive": null,
+        "max_tested_nM": null,
+        "usable_for_point_ranking": true
+      },
+      "assay_context": {
+        "group_id": "review_only_12a11_abeta1_7",
+        "orientation": "requires source-level verification",
+        "antibody_valency": null,
+        "source": "https://doi.org/10.1074/jbc.M109.045187",
+        "source_locator": "historical v2 locator; detailed conditions require verification",
+        "review": "reference inventory only; excluded from matched ranking"
+      },
+      "legacy_strict_member": false,
+      "eligible_for_matched_group_description": false,
+      "exposure": "labels and historical model predictions already exposed; development only"
+    },
+    {
+      "pair_id": "12b4_abeta1_7",
+      "study": {
+        "doi": "10.1074/jbc.M109.045187"
+      },
+      "antibody": {
+        "name": "12B4"
+      },
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/3IFP.cif",
+        "sha256": "14aa41996374a0c8f54f9c5fcc228b66c8ce28a7db01c9526ab0f0c2bfd6e82a",
+        "heavy_chain": "A",
+        "antigen_chain": "Q"
+      },
+      "antigen": {
+        "construct": "Abeta 1-7 (crystal)",
+        "measured_construct": "Abeta 1-10 (biotin)"
+      },
+      "measurement": {
+        "assay": "SPR",
+        "format": "IgG (bivalent)",
+        "KD_status": "point_estimate",
+        "KD_nM": 24.5
+      },
+      "construct_match": {
+        "strictness": "approximate",
+        "note": "1-10 vs 1-7; bivalent avidity may inflate"
+      },
+      "expected": {
+        "h3": "ARRRIIYDVEDYFDY"
+      },
+      "historical_tier": "expanded",
+      "endpoint": {
+        "status": "point_estimate",
+        "KD_nM": 24.5,
+        "KD_lower_nM": null,
+        "KD_upper_nM": null,
+        "pKD_point": 7.610833915635467,
+        "pKD_lower": null,
+        "pKD_upper": null,
+        "pKD_lower_inclusive": null,
+        "pKD_upper_inclusive": null,
+        "max_tested_nM": null,
+        "usable_for_point_ranking": true
+      },
+      "assay_context": {
+        "group_id": "review_only_12b4_abeta1_7",
+        "orientation": "requires source-level verification",
+        "antibody_valency": null,
+        "source": "https://doi.org/10.1074/jbc.M109.045187",
+        "source_locator": "historical v2 locator; detailed conditions require verification",
+        "review": "reference inventory only; excluded from matched ranking"
+      },
+      "legacy_strict_member": false,
+      "eligible_for_matched_group_description": false,
+      "exposure": "labels and historical model predictions already exposed; development only"
+    },
+    {
+      "pair_id": "10d5_abeta1_7",
+      "study": {
+        "doi": "10.1074/jbc.M109.045187"
+      },
+      "antibody": {
+        "name": "10D5"
+      },
+      "structure": {
+        "path": "experiments/abeta_pairs_panel_v2/structures/3IFO.cif",
+        "sha256": "81be5ecbcdac05a8e7bd109ef07c5cee2bef5ae95cae9d21d528040260e0f220",
+        "heavy_chain": "A",
+        "antigen_chain": "Q"
+      },
+      "antigen": {
+        "construct": "Abeta 1-7 (crystal)",
+        "measured_construct": "Abeta 1-10 (biotin)"
+      },
+      "measurement": {
+        "assay": "SPR",
+        "format": "IgG (bivalent)",
+        "KD_status": "point_estimate",
+        "KD_nM": 54.5
+      },
+      "construct_match": {
+        "strictness": "approximate",
+        "note": "1-10 vs 1-7; bivalent avidity may inflate"
+      },
+      "expected": {
+        "h3": "VRRPITPVLVDAMDY"
+      },
+      "historical_tier": "expanded",
+      "endpoint": {
+        "status": "point_estimate",
+        "KD_nM": 54.5,
+        "KD_lower_nM": null,
+        "KD_upper_nM": null,
+        "pKD_point": 7.2636034977233574,
+        "pKD_lower": null,
+        "pKD_upper": null,
+        "pKD_lower_inclusive": null,
+        "pKD_upper_inclusive": null,
+        "max_tested_nM": null,
+        "usable_for_point_ranking": true
+      },
+      "assay_context": {
+        "group_id": "review_only_10d5_abeta1_7",
+        "orientation": "requires source-level verification",
+        "antibody_valency": null,
+        "source": "https://doi.org/10.1074/jbc.M109.045187",
+        "source_locator": "historical v2 locator; detailed conditions require verification",
+        "review": "reference inventory only; excluded from matched ranking"
+      },
+      "legacy_strict_member": false,
+      "eligible_for_matched_group_description": false,
+      "exposure": "labels and historical model predictions already exposed; development only"
+    }
+  ],
+  "endpoint_inventory": [
+    {
+      "record_id": "piechotta_c6_human_pE3_18",
+      "pair_id": "piechotta_c6_human_pE3-18",
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#6",
+      "measured_construct": "human Abeta pE3-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": true,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "point_estimate",
+      "KD_nM": 6.7,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 8.173925197299173,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "piechotta_c24_human_pE3_18",
+      "pair_id": "piechotta_c24_human_pE3-18",
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#24",
+      "measured_construct": "human Abeta pE3-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": true,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "point_estimate",
+      "KD_nM": 1.8,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 8.744727494896694,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "piechotta_c17_human_pE3_18",
+      "pair_id": "piechotta_c17_human_pE3-18",
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#17",
+      "measured_construct": "human Abeta pE3-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": true,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "point_estimate",
+      "KD_nM": 1.3,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 8.886056647693163,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "piechotta_c6_human_1_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#6",
+      "measured_construct": "human Abeta 1-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "lower_bound",
+      "KD_nM": null,
+      "KD_lower_nM": 30000,
+      "KD_upper_nM": null,
+      "pKD_point": null,
+      "pKD_lower": null,
+      "pKD_upper": 4.522878745280337,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": false,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": false
+    },
+    {
+      "record_id": "piechotta_c24_human_1_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#24",
+      "measured_construct": "human Abeta 1-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "lower_bound",
+      "KD_nM": null,
+      "KD_lower_nM": 12600,
+      "KD_upper_nM": null,
+      "pKD_point": null,
+      "pKD_lower": null,
+      "pKD_upper": 4.8996294548824375,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": false,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": false
+    },
+    {
+      "record_id": "piechotta_c17_human_1_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#17",
+      "measured_construct": "human Abeta 1-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "point_estimate",
+      "KD_nM": 3120,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 5.505845405981557,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "piechotta_c6_human_2_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#6",
+      "measured_construct": "human Abeta 2-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": null,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": 1000,
+      "usable_for_point_ranking": false
+    },
+    {
+      "record_id": "piechotta_c24_human_2_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#24",
+      "measured_construct": "human Abeta 2-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": null,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": 1000,
+      "usable_for_point_ranking": false
+    },
+    {
+      "record_id": "piechotta_c17_human_2_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#17",
+      "measured_construct": "human Abeta 2-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "point_estimate",
+      "KD_nM": 293,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 6.53313237964589,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "piechotta_c6_human_3_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#6",
+      "measured_construct": "human Abeta 3-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "point_estimate",
+      "KD_nM": 1720,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 5.764471553092451,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "piechotta_c24_human_3_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#24",
+      "measured_construct": "human Abeta 3-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "lower_bound",
+      "KD_nM": null,
+      "KD_lower_nM": 500,
+      "KD_upper_nM": null,
+      "pKD_point": null,
+      "pKD_lower": null,
+      "pKD_upper": 6.301029995663981,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": false,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": false
+    },
+    {
+      "record_id": "piechotta_c17_human_3_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#17",
+      "measured_construct": "human Abeta 3-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "point_estimate",
+      "KD_nM": 326,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 6.486782399932061,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "piechotta_c6_human_4_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#6",
+      "measured_construct": "human Abeta 4-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": null,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": 10000,
+      "usable_for_point_ranking": false
+    },
+    {
+      "record_id": "piechotta_c24_human_4_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#24",
+      "measured_construct": "human Abeta 4-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": null,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": 10000,
+      "usable_for_point_ranking": false
+    },
+    {
+      "record_id": "piechotta_c17_human_4_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#17",
+      "measured_construct": "human Abeta 4-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": null,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": 10000,
+      "usable_for_point_ranking": false
+    },
+    {
+      "record_id": "piechotta_c6_mouse_pE3_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#6",
+      "measured_construct": "mouse Abeta pE3-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": null,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": 1000,
+      "usable_for_point_ranking": false
+    },
+    {
+      "record_id": "piechotta_c24_mouse_pE3_18",
+      "pair_id": null,
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#24",
+      "measured_construct": "mouse Abeta pE3-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": false,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "not_detected",
+      "KD_nM": null,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": null,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": 1000,
+      "usable_for_point_ranking": false
+    },
+    {
+      "record_id": "piechotta_c17_mouse_pE3_18",
+      "pair_id": "piechotta_c17_murine_pE3-18",
+      "study_doi": "10.1074/jbc.M117.777839",
+      "antibody": "c#17",
+      "measured_construct": "mouse Abeta pE3-18",
+      "assay": "SPR",
+      "antibody_format": "captured intact murine IgG",
+      "structure_link_available": true,
+      "source_locator": "Table 1; dash footnote; Methods: SPR",
+      "status": "point_estimate",
+      "KD_nM": 19,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 7.721246399047171,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "three_d6_abeta1_40",
+      "pair_id": "three_d6_abeta1_40",
+      "study_doi": "10.1038/s41598-018-24501-0",
+      "antibody": "3D6 (mouse Fab)",
+      "measured_construct": "Abeta 1-40 (C-terminal Lys-biotin)",
+      "assay": "SPR",
+      "antibody_format": "Fab",
+      "structure_link_available": true,
+      "source_locator": "Table 2; Figure 2",
+      "status": "point_estimate",
+      "KD_nM": 1.1,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 8.958607314841775,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "bapineuzumab_abeta1_28",
+      "pair_id": "bapineuzumab_abeta1_28",
+      "study_doi": "10.1038/srep01302",
+      "antibody": "Bapineuzumab (humanized 3D6 v1)",
+      "measured_construct": "Abeta 1-28",
+      "assay": "MST",
+      "antibody_format": "Fab",
+      "structure_link_available": true,
+      "source_locator": "historical v2 locator; detailed conditions require verification",
+      "status": "point_estimate",
+      "KD_nM": 151,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 6.821023052706831,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "aducanumab_abeta1_11",
+      "pair_id": "aducanumab_abeta1_11",
+      "study_doi": "10.1038/s41598-018-24501-0",
+      "antibody": "Aducanumab (Fab)",
+      "measured_construct": "Abeta 1-16",
+      "assay": "MST",
+      "antibody_format": "Fab",
+      "structure_link_available": true,
+      "source_locator": "Results: affinity and avidity; Figure S3",
+      "status": "point_estimate",
+      "KD_nM": 1800,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 5.7447274948966935,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "gantenerumab_abeta1_11",
+      "pair_id": "gantenerumab_abeta1_11",
+      "study_doi": "10.1038/s41598-018-24501-0",
+      "antibody": "Gantenerumab (Fab)",
+      "measured_construct": "Abeta 1-16",
+      "assay": "MST",
+      "antibody_format": "Fab",
+      "structure_link_available": true,
+      "source_locator": "Results: affinity and avidity; Figure S3",
+      "status": "point_estimate",
+      "KD_nM": 97,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 7.013228265733755,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "crenezumab_abeta11_25",
+      "pair_id": "crenezumab_abeta11_25",
+      "study_doi": "10.1038/srep39374",
+      "antibody": "Crenezumab (Fab)",
+      "measured_construct": "multiple soluble epitope-containing A-beta fragments; range not assigned to a single exact construct",
+      "assay": "SPR",
+      "antibody_format": "IgG4 (bivalent)",
+      "structure_link_available": true,
+      "source_locator": "Results: 3.0-5.0 nM monomer range; Methods: SPR; crystallization construct is modified Fab",
+      "status": "reported_range",
+      "KD_nM": null,
+      "KD_lower_nM": 3.0,
+      "KD_upper_nM": 5.0,
+      "pKD_point": null,
+      "pKD_lower": 8.301029995663981,
+      "pKD_upper": 8.522878745280337,
+      "pKD_lower_inclusive": true,
+      "pKD_upper_inclusive": true,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": false,
+      "range_semantics": "reported experimental variation; not a confidence interval"
+    },
+    {
+      "record_id": "ponezumab_abeta30_40",
+      "pair_id": "ponezumab_abeta30_40",
+      "study_doi": "10.1016/j.jmb.2011.11.047",
+      "antibody": "Ponezumab (Fab)",
+      "measured_construct": "Abeta 1-40 (wild type)",
+      "assay": "reported KD (method to verify)",
+      "antibody_format": "Fab",
+      "structure_link_available": true,
+      "source_locator": "historical v2 locator; detailed conditions require verification",
+      "status": "point_estimate",
+      "KD_nM": 0.3,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 9.522878745280337,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "12a11_abeta1_7",
+      "pair_id": "12a11_abeta1_7",
+      "study_doi": "10.1074/jbc.M109.045187",
+      "antibody": "12A11",
+      "measured_construct": "Abeta 1-10 (biotin)",
+      "assay": "SPR",
+      "antibody_format": "IgG (bivalent)",
+      "structure_link_available": true,
+      "source_locator": "historical v2 locator; detailed conditions require verification",
+      "status": "point_estimate",
+      "KD_nM": 8.4,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 8.075720713938118,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "12b4_abeta1_7",
+      "pair_id": "12b4_abeta1_7",
+      "study_doi": "10.1074/jbc.M109.045187",
+      "antibody": "12B4",
+      "measured_construct": "Abeta 1-10 (biotin)",
+      "assay": "SPR",
+      "antibody_format": "IgG (bivalent)",
+      "structure_link_available": true,
+      "source_locator": "historical v2 locator; detailed conditions require verification",
+      "status": "point_estimate",
+      "KD_nM": 24.5,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 7.610833915635467,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    },
+    {
+      "record_id": "10d5_abeta1_7",
+      "pair_id": "10d5_abeta1_7",
+      "study_doi": "10.1074/jbc.M109.045187",
+      "antibody": "10D5",
+      "measured_construct": "Abeta 1-10 (biotin)",
+      "assay": "SPR",
+      "antibody_format": "IgG (bivalent)",
+      "structure_link_available": true,
+      "source_locator": "historical v2 locator; detailed conditions require verification",
+      "status": "point_estimate",
+      "KD_nM": 54.5,
+      "KD_lower_nM": null,
+      "KD_upper_nM": null,
+      "pKD_point": 7.2636034977233574,
+      "pKD_lower": null,
+      "pKD_upper": null,
+      "pKD_lower_inclusive": null,
+      "pKD_upper_inclusive": null,
+      "max_tested_nM": null,
+      "usable_for_point_ranking": true
+    }
+  ],
+  "endpoint_status_counts": {
+    "point_estimate": 16,
+    "lower_bound": 3,
+    "not_detected": 7,
+    "reported_range": 1
+  },
+  "interpretation": [
+    "Matched assay grouping is not proof of identical molecular constructs or absence of avidity.",
+    "The legacy five split into groups of 3, 1, 1; do not compute one pooled strongest binder.",
+    "Intervals are retained without a midpoint; ND is not a KD bound.",
+    "A-beta v1 four records are included in v2; these are not independent replications."
+  ],
+  "historical_inputs_unchanged": true
+}

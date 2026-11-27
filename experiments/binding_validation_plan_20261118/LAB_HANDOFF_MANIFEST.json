@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-18",
+  "status": "prospective_draft_pending_pilot_and_facility_review",
+  "wetlab_performed": false,
+  "masking_key_excluded": true,
+  "layout_pages_inspected": 8,
+  "sample_conditions_validated": 144,
+  "files": [
+    {
+      "path": "ASSAY_DESIGN.docx",
+      "bytes": 49967,
+      "sha256": "79b42f32b9cc4376c6815ea996eb26e50971e437536e934b78661237b7156fdd"
+    },
+    {
+      "path": "ASSAY_DESIGN.pdf",
+      "bytes": 469066,
+      "sha256": "9e8c3b5ecfdfba51ad00daa02b59ba48824de138ccecd17ca4df420a61915e29"
+    },
+    {
+      "path": "SCREEN_SAMPLE_PLATES.csv",
+      "bytes": 6484,
+      "sha256": "ab9387256b0afaa788c206c74db37ab89457b087f505d275f43499c21f4c22e2"
+    },
+    {
+      "path": "study_design.json",
+      "bytes": 1940,
+      "sha256": "f9b898f8766db73caa6de22fdba13f358e62dd651ed3955fb0a6c5a90b28cefc"
+    },
+    {
+      "path": "README_LAB.txt",
+      "bytes": 755,
+      "sha256": "878e8c9ba4c65e4faa76f75977d2348252c9a286367f4336afe11a77eca06f8a"
+    }
+  ]
+}

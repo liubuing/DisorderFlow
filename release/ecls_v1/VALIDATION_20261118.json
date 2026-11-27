@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-18",
+  "publication_alignment": {
+    "status": "valid",
+    "primary_line": "ecls",
+    "files_checked": 23,
+    "remote_publication_confirmed": false,
+    "publication_ready": false,
+    "publication_blockers": [
+      "Exactly one confirmed corresponding author with email and affiliation",
+      "Author English spellings and affiliation mapping",
+      "author_contributions",
+      "funding",
+      "conflicts_of_interest",
+      "all_authors_approve_submission",
+      "all_authors_approve_public_archive",
+      "related_manuscripts_status_confirmed",
+      "manuscript_data_license_confirmed",
+      "Published archive, DOI and downloaded checksum verification",
+      "Author information withheld from rendered artifacts (re-add before publication)"
+    ],
+    "errors": []
+  },
+  "selected_tests": {
+    "passed": 51,
+    "failed": 0,
+    "files": 12,
+    "scope": "CPU/core scoring, disorder, runtime helpers, saved-result integrity and publication alignment; web endpoint suite not completed in this environment"
+  },
+  "source_lineage": {
+    "status": "valid",
+    "documents": 2,
+    "artifacts": 218
+  },
+  "extracted_archive_numerical_verification": {
+    "status": "valid",
+    "files_checked": 68,
+    "m2_verified": true,
+    "m3_seed_epoch_cells_verified": 15,
+    "aayl_variants_verified": 508,
+    "model_forward_performed": false
+  },
+  "layout_review": {
+    "docx_pages": 8,
+    "main_pdf_pages": 11,
+    "supplement_pdf_pages": 10,
+    "figures": 4,
+    "new_extension_figures": 2,
+    "formats": [
+      "PNG 350 dpi",
+      "PDF",
+      "editable SVG"
+    ]
+  },
+  "frozen_sha256_unchanged": {
+    "results/publication/h3_ecls_temporal_final_v1/results.json": "d4c47461be4b06367576ffe25532198cf9a0b56463c16bb36050a69f3b3f2c69",
+    "results/publication/h3_ecls_temporal_final_v1/final_decision.json": "0e32c22ceaddd829497011708445b136f4f0a1f13f061bcbfdd76d68bacd8cb0",
+    "publication/ECLS_SCOPE_FREEZE.yml": "97b9a7a408da364c1740485051f9e9c565bf183114514b0082a104955b2807ca"
+  },
+  "external_assay_handoff": "experiments/wetlab_bli_v2_20261118/handoff_status.json",
+  "remote_publication_confirmed": false,
+  "wetlab_performed": false
+}

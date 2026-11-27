@@ -163,10 +163,16 @@ async def bootstrap():
     config = state.load_app_config()
     checkpoint = ""
     try:
-        checkpoint = Path(state.get_bfn_ckpt()).name
+        ckpt = Path(state.get_bfn_ckpt()).expanduser().resolve()
+        try:
+            # 显示仓库相对路径，避免多个训练目录都叫 best.pt 时无法分辨
+            checkpoint = str(ckpt.relative_to(PROJECT_DIR.resolve()))
+        except ValueError:
+            checkpoint = ckpt.name
     except Exception:  # noqa: BLE001
         pass
 
+    bfn_defaults = config.get("bfn_defaults") or {}
     return {
         "status": {
             "device": state.DEVICE,
@@ -178,6 +184,13 @@ async def bootstrap():
         "knowledge": _knowledge(),
         "runs": [_run_row(item) for item in runlog.list_runs(40)],
         "server": config.get("server", {}),
+        # UI 控件默认值：与 app_config.yaml 的 bfn_defaults/mpnn_defaults/esmif_defaults 同步
+        "defaults": {
+            "bfn_protein": bfn_defaults.get("protein") or {},
+            "bfn_antibody": bfn_defaults.get("antibody") or {},
+            "mpnn": config.get("mpnn_defaults") or {},
+            "esmif": config.get("esmif_defaults") or {},
+        },
     }
 
 
@@ -193,7 +206,7 @@ def _knowledge() -> dict[str, Any]:
             "summary": mkb.get_target_summary(key),
             "conformations": [
                 {"key": ck, "pdb": cd.get("pdb_id", ""), "type": cd.get("type", ""),
-                 "resolution": cd.get("resolution", "")}
+                 "resolution": cd.get("resolution") or ""}
                 for ck, cd in (mkb.get_conformations(key) or {}).items()
             ],
         })
@@ -203,10 +216,13 @@ def _knowledge() -> dict[str, Any]:
         detail = mkb.get_scaffold(entry[0]) or {}
         scaffolds.append({
             "key": entry[0], "name": entry[1], "source": entry[2] if len(entry) > 2 else "",
-            "length": detail.get("length", ""),
-            "cdr": detail.get("cdr_definitions", {}),
-            "notes": detail.get("notes", ""),
-            "sequence": detail.get("sequence", ""),
+            "length": detail.get("length") or "",
+            "cdr": detail.get("cdr_definitions") or {},
+            "notes": detail.get("notes") or "",
+            "sequence": detail.get("sequence") or "",
+            # 口径 v1：设计几何来源——真实支架结构（chain + 仓库相对 pdb_file）或 α-helix 模板
+            "chain": detail.get("chain") or "A",
+            "structure": detail.get("pdb_file") or "",
         })
 
     return {"diseases": diseases, "scaffolds": scaffolds}

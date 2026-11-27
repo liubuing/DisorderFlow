@@ -1,0 +1,91 @@
+{
+  "classification": "source_label_resolution_and_input_quality_audit_not_new_validation",
+  "source_doi": "10.1016/j.celrep.2023.113410",
+  "correlations": {
+    "expression": {
+      "n_complete_pairs": 2162,
+      "pearson_r": 0.7084109725711767
+    },
+    "KD_log10": {
+      "n_complete_pairs": 2148,
+      "pearson_r": 0.6111809929957834
+    }
+  },
+  "retained_source_rows": 2162,
+  "retained_IDs_match_S3": true,
+  "correlation_scope": "authors QC selection; WT included at printed correlation step; pairwise finite values; KD log10 transformed",
+  "citation_resolution": {
+    "KD_S4B": 0.61,
+    "expression_S4A": 0.71,
+    "main_text_order_inconsistent_with_figures_and_released_data": true
+  },
+  "record_checks": {
+    "MN283038.1": {
+      "in_S3_2162": true,
+      "in_frozen_pool": false,
+      "in_observed_true_top88": false,
+      "length": 22,
+      "KD_M": 1.35e-09,
+      "KD_SE_M": 9.67e-11,
+      "SE_over_KD": 0.07162962962962963,
+      "KD_parameter_p_value": 0.000794141
+    },
+    "AB826546.1": {
+      "in_S3_2162": true,
+      "in_frozen_pool": true,
+      "in_observed_true_top88": true,
+      "length": 14,
+      "KD_M": 1.47e-09,
+      "KD_SE_M": 2.31e-10,
+      "SE_over_KD": 0.15714285714285714,
+      "KD_parameter_p_value": 0.007870573
+    },
+    "MK900817.1": {
+      "in_S3_2162": true,
+      "in_frozen_pool": true,
+      "in_observed_true_top88": true,
+      "length": 14,
+      "KD_M": 1.57e-09,
+      "KD_SE_M": 9.81e-11,
+      "SE_over_KD": 0.062484076433121025,
+      "KD_parameter_p_value": 0.000527619
+    },
+    "CR9114_H3I": {
+      "in_S3_2162": true,
+      "in_frozen_pool": true,
+      "in_observed_true_top88": false,
+      "length": 14,
+      "KD_M": 1.57e-06,
+      "KD_SE_M": 0.003423072,
+      "SE_over_KD": 2180.3006369426753,
+      "KD_parameter_p_value": 0.999676212
+    }
+  },
+  "p_value_semantics": "broom::tidy(nls) parameter p.value for term Kd; not an omnibus residual fit-quality test or probability of true binding",
+  "published_construct_details": {
+    "Fab_vector": "phCMV3",
+    "display_vector": "pCTcon2_CR9114_GL",
+    "full_construct_sequence_or_map_identity_verified": false
+  },
+  "interpretation_limits": [
+    "Low concentration coverage and short observation windows motivate identifiability checks, not a proven direction of bias.",
+    "A clean titration fit plus soluble N.B. does not identify multivalency as the cause.",
+    "Unknown orthogonal binding of top88 grafts does not make them validated negative controls."
+  ],
+  "input_sha256": {
+    "CDRH3_express_table_summary.csv": "b6219bf5a9baef3c7672d14291df5aac85b97000c6e885c9ca52d8385aed4a1b",
+    "CDRH3_KD_table_summary_rep.csv": "3f8636d63939230951729a839e50cb1592e1632f97c96b4edb7e8d3587533e8f",
+    "CDRH3_KD_table_summary_class.csv": "83c00bda4ddb6ab21bc73638ff269dca5ddfc70efff55242f0e237e72f7a366e",
+    "plot_QC_source": "4918369dc1739590aa38a64e19e1cb190472c101b142f991517af6bd338b5268",
+    "fit_source": "7b66d7e570c51aa0dbc662f1763e6f41a39335cd3c95afb42dc4fc1d25e7887f",
+    "S3": "e41f7490c4432bb80773a877dc9f92faca4354dec23499da080fbbd25cb684ad",
+    "pool": "3ad511968ce5e3e89a8f16f77b5842a916bf703cabe5601ff6027dec047531b0",
+    "source_xml": "188c3c07d3c400d9ded9625c53c952ecba6ead70c99afe45c7ba7f8fa24604a1",
+    "evaluation": "8c95a9c72901d2020da03440a87e7e0fe3f75655f67dae7dd956cca66c4e0a3e",
+    "prereg": "ccb1e368c6499a57e2071e3b4bbdb95a6b89ef72a247e4c65cddcdbc30e234e2",
+    "geometry": "31546bfd8e4e93f28329a48f932f9214f915b8553b841473bb23e77c9b970568"
+  },
+  "script_sha256": "7c737e3b9b7574a4277bee0aa90368b432dd391e12531951ae5a4fef9e4c2538",
+  "model_fitting_or_scoring_performed": false,
+  "source_and_frozen_files_unchanged": true
+}

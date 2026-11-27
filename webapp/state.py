@@ -86,11 +86,28 @@ def load_checkpoint(ckpt_path, map_location='cpu'):
         return torch.load(p, map_location=map_location, weights_only=False)
 
 
+def get_bfn_config_path():
+    """Resolve the model config: app_config.models.bfn.config > configs/demo_design.yml."""
+    cfg = load_app_config() or {}
+    raw = ((cfg.get('models') or {}).get('bfn') or {}).get('config')
+    path = Path(raw).expanduser() if raw else Path(DEFAULT_MODEL_CONFIG)
+    if not path.is_absolute():
+        path = PROJECT_DIR / path
+    return path if path.exists() else Path(DEFAULT_MODEL_CONFIG)
+
+
+def cascade_settings(section='workflow'):
+    """Return (thresholds, weights) overrides from app_config.<section>.cascade."""
+    cfg = load_app_config() or {}
+    node = (cfg.get(section) or {}).get('cascade') or {}
+    return dict(node.get('thresholds') or {}), dict(node.get('weights') or {})
+
+
 def _build_bfn():
     from disorderflow.models import get_model
     from disorderflow.utils.misc import load_config as _lc
     ckpt_path = get_bfn_ckpt()
-    config, _ = _lc(DEFAULT_MODEL_CONFIG)
+    config, _ = _lc(str(get_bfn_config_path()))
     ckpt = load_checkpoint(ckpt_path, map_location=DEVICE)
     mc = ckpt['config'].model
     if hasattr(ckpt['config'], 'train') and hasattr(ckpt['config'].train, 'loss_weights'):
@@ -137,8 +154,16 @@ def load_esmif():
             from esmif_compat import install_biotite_compat, install_torch_scatter_fallback
             install_torch_scatter_fallback()
             install_biotite_compat()
-            from esm.pretrained import esm_if1_gvp4_t16_142M_UR50
-            model, _ = esm_if1_gvp4_t16_142M_UR50()
+            import esm.pretrained as esm_pretrained
+            cfg = load_app_config() or {}
+            model_name = (((cfg.get('models') or {}).get('esmif') or {})
+                          .get('model_name') or 'esm_if1_gvp4_t16_142M_UR50')
+            loader = getattr(esm_pretrained, model_name, None)
+            if loader is None:
+                print(f"  ESM-IF: 未找到模型 {model_name}，回落 esm_if1_gvp4_t16_142M_UR50",
+                      flush=True)
+                loader = esm_pretrained.esm_if1_gvp4_t16_142M_UR50
+            model, _ = loader()
             # fair-esm 的 GVPTransformerModel.sample() 内部用 torch.full 无条件在
             # CPU 上建 token 张量，模型放到 cuda 会与 CPU 索引冲突而报错。
             # 与冻结基准 scripts/benchmark_h3_candidate_reranking.py 一致：ESM-IF 采样跑 CPU。

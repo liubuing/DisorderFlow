@@ -7,7 +7,7 @@ lmdb: data/peptide_h3_temporal_split_v3/sealed_final.lmdb
 inference_axis: official_antigen_cluster
 proteinmpnn:
   script: ProteinMPNN/protein_mpnn_run.py
-  weights: results/ecls_cross_arch_v1/m3_scale_eval/epoch_20/model_weights
+  weights: results/ecls_cross_arch_v1/m3_scale_eval_seed20261113_ep20/epoch_20/model_weights
   model_name: m3
   seed: 2309
 shuffle_trials: 200

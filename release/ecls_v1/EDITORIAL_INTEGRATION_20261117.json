@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-17",
+  "primary_source": "publication/MANUSCRIPT_DRAFT.md",
+  "frozen_sha256_unchanged": {
+    "results/publication/h3_ecls_temporal_final_v1/results.json": "d4c47461be4b06367576ffe25532198cf9a0b56463c16bb36050a69f3b3f2c69",
+    "results/publication/h3_ecls_temporal_final_v1/final_decision.json": "0e32c22ceaddd829497011708445b136f4f0a1f13f061bcbfdd76d68bacd8cb0",
+    "publication/ECLS_SCOPE_FREEZE.yml": "97b9a7a408da364c1740485051f9e9c565bf183114514b0082a104955b2807ca"
+  },
+  "model_forward_performed": false,
+  "corresponding_author_status": "pending",
+  "experimental_contact_status": "pending",
+  "remote_publication_confirmed": false,
+  "journal_submission_confirmed": false,
+  "prior_local_artifacts_backed_up_to": "release/zenodo_v1/archive/editorial-consolidation-20261117"
+}

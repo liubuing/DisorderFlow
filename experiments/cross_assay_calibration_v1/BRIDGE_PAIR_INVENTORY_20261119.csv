@@ -1,0 +1,3 @@
+record_id,nominal_background,assay_A,KD_A_nM,assay_B,KD_B_status,KD_B_nM,KD_B_lower_bound_nM,identity_status,antigen_presentation_matched,calibration_eligible_now,source_locator
+teo_gHC_WT_historical,CR9114 gHC + WT light chain,Tite-Seq,0.5190000000000019,recombinant Fab BLI,reported_point,6200.0,,nominal variable-region background only; full constructs not verified,False,False,Table1; TableS3; FigureS2A
+teo_MN283038_1_historical,CR9114 gHC with MN283038.1 H3,Tite-Seq,1.3500000000000123,recombinant Fab BLI,not_detected,,,nominal graft background only; full constructs not verified,False,False,TableS3; FigureS4C/E

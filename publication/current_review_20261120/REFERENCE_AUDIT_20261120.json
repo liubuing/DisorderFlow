@@ -1,0 +1,167 @@
+{
+  "date": "2026-11-20",
+  "manuscript": "ECLS_EXPANDED_ZH_REFERENCED.md",
+  "reference_count": 22,
+  "numbering": "first appearance",
+  "records": [
+    {
+      "number": 1,
+      "key": "mpnn",
+      "bibliography": "Dauparas J, et al. Robust deep learning-based protein sequence design using ProteinMPNN. Science. 2022;378:49–56.",
+      "url": "https://doi.org/10.1126/science.add2187",
+      "verification_source": "https://www.bakerlab.org/wp-content/uploads/2022/09/Dauparas_etal_Science2022_Sequence_design_via_ProteinMPNN.pdf"
+    },
+    {
+      "number": 2,
+      "key": "if",
+      "bibliography": "Hsu C, et al. Learning inverse folding from millions of predicted structures. Proceedings of ICML. PMLR. 2022;162:8946–8970.",
+      "url": "https://proceedings.mlr.press/v162/hsu22a.html",
+      "verification_source": "https://proceedings.mlr.press/v162/hsu22a.html"
+    },
+    {
+      "number": 3,
+      "key": "anti",
+      "bibliography": "Høie MH, Hummer AM, Olsen TH, et al. AntiFold: improved structure-based antibody design using inverse folding. Bioinformatics Advances. 2025;5(1):vbae202.",
+      "url": "https://doi.org/10.1093/bioadv/vbae202",
+      "verification_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11961221/"
+    },
+    {
+      "number": 4,
+      "key": "sab",
+      "bibliography": "Dunbar J, et al. SAbDab: the structural antibody database. Nucleic Acids Research. 2014;42(D1):D1140–D1146.",
+      "url": "https://doi.org/10.1093/nar/gkt1043",
+      "verification_source": "https://academic.oup.com/nar/article/42/D1/D1140/1044118"
+    },
+    {
+      "number": 5,
+      "key": "sab2",
+      "bibliography": "Capel HL, Vavourakis O, Williams BH, Taylor CR, Deane CM. SAbDab2: the structural antibody database in the age of machine learning. Nucleic Acids Research. 2026. Advance online publication, gkag1091.",
+      "url": "https://doi.org/10.1093/nar/gkag1091",
+      "verification_source": "https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkag1091/9005759"
+    },
+    {
+      "number": 6,
+      "key": "anarci",
+      "bibliography": "Dunbar J, Deane CM. ANARCI: antigen receptor numbering and receptor classification. Bioinformatics. 2016;32(2):298–300.",
+      "url": "https://doi.org/10.1093/bioinformatics/btv552",
+      "verification_source": "https://pubmed.ncbi.nlm.nih.gov/26424857/"
+    },
+    {
+      "number": 7,
+      "key": "oas",
+      "bibliography": "Kovaltsuk A, et al. Observed Antibody Space: A Resource for Data Mining Next-Generation Sequencing of Antibody Repertoires. Journal of Immunology. 2018;201(8):2502–2509.",
+      "url": "https://doi.org/10.4049/jimmunol.1800708",
+      "verification_source": "https://pubmed.ncbi.nlm.nih.gov/30217829/"
+    },
+    {
+      "number": 8,
+      "key": "ablang",
+      "bibliography": "Olsen TH, Moal IH, Deane CM. AbLang: an antibody language model for completing antibody sequences. Bioinformatics Advances. 2022;2(1):vbac046.",
+      "url": "https://doi.org/10.1093/bioadv/vbac046",
+      "verification_source": "https://academic.oup.com/bioinformaticsadvances/article/2/1/vbac046/6609807"
+    },
+    {
+      "number": 9,
+      "key": "af2",
+      "bibliography": "Jumper J, et al. Highly accurate protein structure prediction with AlphaFold. Nature. 2021;596:583–589.",
+      "url": "https://doi.org/10.1038/s41586-021-03819-2",
+      "verification_source": "https://www.nature.com/articles/s41586-021-03819-2"
+    },
+    {
+      "number": 10,
+      "key": "immune",
+      "bibliography": "Abanades B, et al. ImmuneBuilder: Deep-Learning models for predicting the structures of immune proteins. Communications Biology. 2023;6:575.",
+      "url": "https://doi.org/10.1038/s42003-023-04927-7",
+      "verification_source": "https://www.nature.com/articles/s42003-023-04927-7"
+    },
+    {
+      "number": 11,
+      "key": "af3",
+      "bibliography": "Abramson J, et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature. 2024;630:493–500.",
+      "url": "https://doi.org/10.1038/s41586-024-07487-w",
+      "verification_source": "https://pubmed.ncbi.nlm.nih.gov/38718835/"
+    },
+    {
+      "number": 12,
+      "key": "hie",
+      "bibliography": "Hie BL, et al. Efficient evolution of human antibodies from general protein language models. Nature Biotechnology. 2024;42:275–283. Published online 2023.",
+      "url": "https://doi.org/10.1038/s41587-023-01763-2",
+      "verification_source": "https://www.nature.com/articles/s41587-023-01763-2"
+    },
+    {
+      "number": 13,
+      "key": "li",
+      "bibliography": "Li L, et al. Machine learning optimization of candidate antibody yields highly diverse sub-nanomolar affinity antibody libraries. Nature Communications. 2023;14:3454.",
+      "url": "https://doi.org/10.1038/s41467-023-39022-2",
+      "verification_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10258481/"
+    },
+    {
+      "number": 14,
+      "key": "bench",
+      "bibliography": "Li Y, Lang Y, Xu C, Zhou Y, Pang Z, Greisen PJ. Benchmarking inverse folding models for antibody CDR sequence design. PLOS ONE. 2025;20(6):e0324566.",
+      "url": "https://doi.org/10.1371/journal.pone.0324566",
+      "verification_source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0324566"
+    },
+    {
+      "number": 15,
+      "key": "abbi",
+      "bibliography": "Zhao X, Tang YC, Singh A, et al. AbBiBench: A Benchmark for Antibody Binding Affinity Maturation and Design. arXiv. 2025;2506.04235v2. Version 2, 10 October 2025. Preprint.",
+      "url": "https://arxiv.org/abs/2506.04235v2",
+      "verification_source": "https://arxiv.org/abs/2506.04235v2"
+    },
+    {
+      "number": 16,
+      "key": "gym",
+      "bibliography": "Notin P, Kollasch A, Ritter D, et al. ProteinGym: Large-Scale Benchmarks for Protein Fitness Prediction and Design. Advances in Neural Information Processing Systems. 2023;36. Datasets and Benchmarks Track.",
+      "url": "https://papers.nips.cc/paper_files/paper/2023/file/cac723e5ff29f65e3fcbb0739ae91bee-Paper-Datasets_and_Benchmarks.pdf",
+      "verification_source": "https://papers.nips.cc/paper_files/paper/2023/file/cac723e5ff29f65e3fcbb0739ae91bee-Paper-Datasets_and_Benchmarks.pdf"
+    },
+    {
+      "number": 17,
+      "key": "snapshot",
+      "bibliography": "Dauparas J and ProteinMPNN contributors. ProteinMPNN training data documentation: PDB biounits, 2021 August 2. Software documentation. Accessed 20 November 2026.",
+      "url": "https://github.com/dauparas/ProteinMPNN/blob/main/training/README.md",
+      "verification_source": "https://github.com/dauparas/ProteinMPNN/blob/main/training/README.md"
+    },
+    {
+      "number": 18,
+      "key": "boot",
+      "bibliography": "Efron B. Bootstrap methods: another look at the jackknife. Annals of Statistics. 1979;7(1):1–26.",
+      "url": "https://doi.org/10.1214/aos/1176344552",
+      "verification_source": "https://projecteuclid.org/journals/annals-of-statistics/volume-7/issue-1/Bootstrap-Methods-Another-Look-at-the-Jackknife/10.1214/aos/1176344552.full"
+    },
+    {
+      "number": 19,
+      "key": "bfn",
+      "bibliography": "Graves A, Srivastava RK, Atkinson T, Gomez F. Bayesian Flow Networks. arXiv. 2023;2308.07037. Preprint.",
+      "url": "https://arxiv.org/abs/2308.07037",
+      "verification_source": "https://arxiv.org/abs/2308.07037"
+    },
+    {
+      "number": 20,
+      "key": "eng",
+      "bibliography": "Engelhart E, et al. A dataset comprised of binding interactions for 104,972 antibodies against a SARS-CoV-2 peptide. Scientific Data. 2022;9:653.",
+      "url": "https://doi.org/10.1038/s41597-022-01779-4",
+      "verification_source": "https://www.nature.com/articles/s41597-022-01779-4.pdf"
+    },
+    {
+      "number": 21,
+      "key": "perm",
+      "bibliography": "Phipson B, Smyth GK. Permutation P-values should never be zero: calculating exact P-values when permutations are randomly drawn. Statistical Applications in Genetics and Molecular Biology. 2010;9(1):Article 39.",
+      "url": "https://doi.org/10.2202/1544-6115.1585",
+      "verification_source": "https://gksmyth.github.io/pubs/PermPValuesPreprint.pdf"
+    },
+    {
+      "number": 22,
+      "key": "bh",
+      "bibliography": "Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. Journal of the Royal Statistical Society Series B. 1995;57(1):289–300.",
+      "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+      "verification_source": "https://onlinelibrary.wiley.com/doi/full/10.1111/j.2517-6161.1995.tb02031.x"
+    }
+  ],
+  "limitations": [
+    "Verified bibliographic metadata and the cited claim scope from primary publication pages, original papers or author repositories; not every paper read in full.",
+    "AbBiBench v2 pinned to local provenance; current arXiv version has changed.",
+    "External citations establish methods and context, not project-specific numerical results."
+  ]
+}

@@ -17,7 +17,7 @@ Figures: `publication/figures/ecls_fig1..4_*.png/.pdf`.
 | AAYL affinity endpoint | complete; +0.0094 / −0.0016, CIs span zero |
 | Task-specific ranker | complete; composition weak, ECLS adds no signal |
 | AGZArank head-to-head | pending: access requested via [issue #1](https://github.com/jenisbek-git/AGZArank/issues/1), 2026-11-12; no checkpoint for this manuscript |
-| Epoch-20 seeds 2/3 | seed 2 done (0.246, pass); seed 3 not run; epoch 20 is seed-dependent |
+| Epoch-20 seeds 2/3 | complete 2026-11-14: seed 2 0.246 (pass); seed 3 −0.0205, CI [−0.164, 0.137], 6/15 (null at every epoch). 3×5 scale-curve grid complete; epoch 20 is seed-dependent |
 
 ## Figures
 

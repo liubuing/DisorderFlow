@@ -46,3 +46,8 @@ Current authors are recorded in release/ecls_v1/submission_metadata.json. Fundin
 The current archive verifies saved-score numerical results. Public derivatives normalize machine-specific execution paths; original SHA-256 digests and transformed-copy digests are recorded separately. Third-party weights and raw structural databases are excluded. The legacy reviewer ZIP and contact-v2 artifact bundle remain historical and are excluded from current staging. Full model reproduction is not claimed by the minimal archive.
 
 The public record is complete only after a real immutable URL/DOI is returned and downloaded files match the approved manifest. Local compilation or package validation does not establish publication or journal submission.
+
+
+## Editorial integration 17 November 2026
+
+The user authorized adoption of the restructured V2 narrative and the integration of the former cross-architecture companion draft. The sole primary source remains publication/MANUSCRIPT_DRAFT.md. Frozen primary inputs, gates, scores, decisions and inference units are unchanged. AntiFold and filtered M3 seed results are secondary tests on the same panel; AAYL is a separate retrospective affinity endpoint. These extensions are included with explicit limitations and do not supersede the original final. The old companion draft is not an additional submission. The previous corresponding author has been removed; the replacement is explicitly pending.

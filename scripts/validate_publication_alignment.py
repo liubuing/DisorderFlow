@@ -53,7 +53,15 @@ def archive_errors(root, line):
             'scripts/plot_ecls_narrative.py':'plot_ecls_narrative.py',
             'release/ecls_v1/figure_source_data.json':'figure_source_data.json',
         }
-        for figure in ('ecls_study_design','ecls_frozen_evidence'):
+        if line.get('integrated_extensions'):
+            current['scripts/plot_ecls_extensions.py'] = 'plot_ecls_extensions.py'
+            current['release/ecls_v1/extension_figure_source_data.json'] = 'extension_figure_source_data.json'
+        if line.get('manuscript_docx'):
+            current[line['manuscript_docx']] = 'manuscript/ECLS_MANUSCRIPT.docx'
+        figures = ['ecls_study_design','ecls_frozen_evidence']
+        if line.get('integrated_extensions'):
+            figures += ['ecls_replication_seeds','ecls_affinity_boundary']
+        for figure in figures:
             for suffix in ('png','pdf','svg'):
                 current[f'publication/figures/{figure}.{suffix}'] = f'manuscript/figures/{figure}.{suffix}'
         for local, nested in current.items():
@@ -75,6 +83,9 @@ def archive_errors(root, line):
 
 def publication_blockers(submission):
     blockers = []
+    corresponding = [a for a in submission['authors'] if a.get('corresponding')]
+    if len(corresponding) != 1 or not corresponding[0].get('email') or not corresponding[0].get('affiliation'):
+        blockers.append('Exactly one confirmed corresponding author with email and affiliation')
     if any(not a['english_spelling_confirmed'] or not a['affiliation_confirmed'] for a in submission['authors']):
         blockers.append('Author English spellings and affiliation mapping')
     for field in ('author_contributions','funding','conflicts_of_interest'):

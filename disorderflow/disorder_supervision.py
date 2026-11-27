@@ -9,6 +9,9 @@ import numpy as np
 SOURCE_CONFIDENCE = {
     "disprot_experimental": 1.0,
     "mobidb_experimental": 1.0,
+    # 物理测量档：ATLAS 3x100 ns MD RMSF（2026-11-14 新增；NMR 校准 rho=0.725、
+    # 对 pLDDT rho=0.730，见 results/flex_a2_atlas_{nmr,plddt}_audit_v2/summary.json）
+    "atlas_md_rmsf": 0.65,
     "missing_density_proxy": 0.65,
     "nmr_ensemble_proxy": 0.65,
     "rmsf_proxy": 0.55,

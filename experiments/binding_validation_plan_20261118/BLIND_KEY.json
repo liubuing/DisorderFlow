@@ -1,0 +1,173 @@
+{
+  "masking_key_do_not_send_to_operator": true,
+  "samples": [
+    {
+      "blind_id": "B001",
+      "sample_id": "4HIX-AF009",
+      "arm": "antifold",
+      "role": "design",
+      "construct_proposal_sha256": "8b1eb19a795deddad1407090c5e00c5a353bd48f563273a83147586f02898441",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B002",
+      "sample_id": "4HIX-D008",
+      "arm": "proteinmpnn",
+      "role": "design",
+      "construct_proposal_sha256": "14bd3814d3cb640cbdc7841a7cf2bdb23cc48ae0b846b00e23ab5c9153b7f523",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B003",
+      "sample_id": "4HIX-AF003",
+      "arm": "antifold",
+      "role": "design",
+      "construct_proposal_sha256": "4ab6e2369eea340f4818a0c84bdb62b45504cf39821904829e4100b684ae4c85",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B004",
+      "sample_id": "4HIX-H3scramble",
+      "arm": "shared_control",
+      "role": "counterfactual_control",
+      "construct_proposal_sha256": "a63ba541903b491a9ac8d3b7f182f6aac983df399108c6689ee21e612cf726fa",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B005",
+      "sample_id": "4HIX-AF002",
+      "arm": "antifold",
+      "role": "design",
+      "construct_proposal_sha256": "c6e953d203fdb8776102bb55cbc8b5de944112293835970283b8a07a0f80270d",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B006",
+      "sample_id": "4HIX-D004",
+      "arm": "proteinmpnn",
+      "role": "design",
+      "construct_proposal_sha256": "d921d5e8b96f6eaf7b71f35be662193b54cb59b1e4afc1fa85ad6cec7f419364",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B007",
+      "sample_id": "4HIX-AF007",
+      "arm": "antifold",
+      "role": "design",
+      "construct_proposal_sha256": "2c37f34b72c6340bdd5d527004ab294faecbde6ab75f80f5a3d2f966fd97a786",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B008",
+      "sample_id": "4HIX-AF006",
+      "arm": "antifold",
+      "role": "design",
+      "construct_proposal_sha256": "1b1479b7507c2cb8763e84cac2a62df0fffa9152953655ea895ccc2854adab73",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B009",
+      "sample_id": "4HIX-AF005",
+      "arm": "antifold",
+      "role": "design",
+      "construct_proposal_sha256": "5097b8e3fedcc6612ee857403036de4ac5f3f4d4c180cc40f6f0d86c83529a85",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B010",
+      "sample_id": "4HIX-AF008",
+      "arm": "antifold",
+      "role": "design",
+      "construct_proposal_sha256": "bac9d18509169da500ca926427d2c94c3e25d9b93418495bd2974cf5dabdf676",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B011",
+      "sample_id": "4HIX-AF004",
+      "arm": "antifold",
+      "role": "design",
+      "construct_proposal_sha256": "7fe6cab7e80c53531d18fb01990fdf8ea4c09db78030bcd3ac5c23e1d7269f49",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B012",
+      "sample_id": "4HIX-D007",
+      "arm": "proteinmpnn",
+      "role": "design",
+      "construct_proposal_sha256": "3bd835f5a96ebb713a811cd96ad9caccd81527929f13eee149eb0d364d0460e5",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B013",
+      "sample_id": "4HIX-D005",
+      "arm": "proteinmpnn",
+      "role": "design",
+      "construct_proposal_sha256": "1304c18333a10ab35e070f895313a2d303f31ad5c63407b3f7593a2425d85bc0",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B014",
+      "sample_id": "4HIX-AF010",
+      "arm": "antifold",
+      "role": "design",
+      "construct_proposal_sha256": "ffa437687038a755e52dff47b3c81366a83720013f0aaef5a81ab32f5ef320f6",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B015",
+      "sample_id": "4HIX-D003",
+      "arm": "proteinmpnn",
+      "role": "design",
+      "construct_proposal_sha256": "6d7b49cee41dac11c40ef6e4115bc5d1a7adcb0368bc3bc427e0b88748f5916f",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B016",
+      "sample_id": "4HIX-native",
+      "arm": "shared_control",
+      "role": "positive_control",
+      "construct_proposal_sha256": "bd798057f37c242cf60e1c32ac2be3398333861e51f1c6404487459d074142cf",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B017",
+      "sample_id": "4HIX-D001",
+      "arm": "proteinmpnn",
+      "role": "design",
+      "construct_proposal_sha256": "73df0f2dd86033a4d6f6db77a7ec37182d2ba9746d0233374253504b7ba91568",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B018",
+      "sample_id": "4HIX-D002",
+      "arm": "proteinmpnn",
+      "role": "design",
+      "construct_proposal_sha256": "008bc22f8edaaa2a5e42144f1ef42293660110b1b1838440454f1ead776bfa8f",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B019",
+      "sample_id": "4HIX-AF001",
+      "arm": "antifold",
+      "role": "design",
+      "construct_proposal_sha256": "6d3c7394a03a860a5d54741957a7a78b72b3c3b43eaa29e9c96ed9e978f99a8a",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B020",
+      "sample_id": "4HIX-D006",
+      "arm": "proteinmpnn",
+      "role": "design",
+      "construct_proposal_sha256": "411781b18e0a1249cc70c37eb442de9dcc1d7e2897ce74989246dfa38c7bfda1",
+      "construct_approval": "pending"
+    },
+    {
+      "blind_id": "B021",
+      "sample_id": "UNRELATED_FAB_PENDING",
+      "arm": "shared_control",
+      "role": "experimental_negative_pending",
+      "construct_proposal_sha256": null,
+      "construct_approval": "pending"
+    }
+  ]
+}

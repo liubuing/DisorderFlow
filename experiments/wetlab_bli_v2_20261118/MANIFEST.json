@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "stage": "pre_assay_handoff_pending_laboratory_and_construct_review",
+  "files": [
+    {
+      "path": "controls_TO_CONFIRM.csv",
+      "bytes": 444,
+      "sha256": "a37e8621b4adc63438bc4a4cccaee2a5bf5ec27a60915938889442fd6f0b978e"
+    },
+    {
+      "path": "handoff_status.json",
+      "bytes": 1395,
+      "sha256": "f3a3f71ab13daf3a6b1d3cf85d5576b5331af63b1b4a55f6932c3f2c95c18d9c"
+    },
+    {
+      "path": "measurements_TO_FILL.csv",
+      "bytes": 207,
+      "sha256": "f27badfb9f6e3bfe288cd7c10ff7c48366798f497e7028fe16c984f848cb8daa"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3066,
+      "sha256": "b28d5fc07a3fac53719d3eca2c657018ba5d3f9ec281f4e9e0dfb93979480120"
+    },
+    {
+      "path": "sample_receipts_TO_FILL.csv",
+      "bytes": 1378,
+      "sha256": "564cbb24cae17acb461e90ab37744e07647440c0c96aa35ff065f3b747e9753c"
+    },
+    {
+      "path": "scfv_proposals_PENDING_REVIEW.fasta",
+      "bytes": 7052,
+      "sha256": "3168beaf63c962ca6ca5eff399aefc33c92843f8a5c555ff9f2f23a7be60a6bc"
+    },
+    {
+      "path": "selected_constructs.csv",
+      "bytes": 6018,
+      "sha256": "014509b8b1d1134fb413aa7f9e7024a02e5d9c3f6a11ba2581b4c926945a3453"
+    },
+    {
+      "path": "sequence_boundary_audit.csv",
+      "bytes": 3247,
+      "sha256": "d5a224095a821267fb532893c9623fd1481a2143df2e949251d98872c5985437"
+    }
+  ]
+}

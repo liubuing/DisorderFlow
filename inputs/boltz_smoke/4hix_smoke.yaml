@@ -1,0 +1,20 @@
+# Boltz-2 smoke test: 4HIX anti-Aβ antibody + Aβ(1-6) peptide (DAEFRH).
+# Purpose: deployment smoke check only (output completeness + confidence fields).
+# Not a screening or ranking result.
+version: 1
+sequences:
+  - protein:
+      name: 4HIX_heavy
+      id: A
+      msa: inputs/boltz_smoke/msa/chain_A.a3m
+      sequence: VQLLESGGGLVQPGGSLRLSCAASGFTFSNYGMSWVRQAPGKGLEWVASIRSGGGRTYYSDNVKGRFTISRDNAKNSLYLQMNSLRAEDTALYYCVRYDHYSGSSDYWGQGTLVTVSSASTKGPSVFPLAPSSKSTSGGTAALGCLVKDYFPQPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYICNVNHKPSNTKVDKKVEPK
+  - protein:
+      name: 4HIX_light
+      id: B
+      msa: inputs/boltz_smoke/msa/chain_B.a3m
+      sequence: YVVMTQSPLSLPVTPGEPASISCKSSQSLLDSDGKTYLNWLLQKPGQSPQRLIYLVSKLDSGVPDRFSGSGSGTDFTLKISRVEAEDVGVYYCWQGTHFPRTFGQGTKVEIKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGEC
+  - protein:
+      name: Abeta16_peptide
+      id: C
+      msa: inputs/boltz_smoke/msa/chain_C.a3m
+      sequence: DAEFRH

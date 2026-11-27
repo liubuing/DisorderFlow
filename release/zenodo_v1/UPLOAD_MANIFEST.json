@@ -4,7 +4,7 @@
   "release_id": "disorderflow-ecls-v1",
   "stage": "local_preparation_not_published",
   "manuscript": "publication/MANUSCRIPT_DRAFT.md",
-  "publication_line_sha256": "bc08147311bd48f73d6016a5afca5935ea3f4b3aa93e5a143aad4a6c2568b730",
+  "publication_line_sha256": "ad7f191b1d8641287562e9a2c04e2dc339e94a5ea9dc4d51d80404d212342413",
   "metadata": "release/zenodo_v1/zenodo_metadata.json",
   "metadata_sha256": "cc5fcfc498587bd086eba7299d8d1498dbd79d4253db8d6ef77d1ab037dd472a",
   "upload_directory": "release/zenodo_v1/upload",
@@ -15,20 +15,20 @@
     {
       "path": "disorderflow-ecls-v1-reviewer-package.zip",
       "source": "dist/disorderflow-ecls-v1-reviewer-package.zip",
-      "bytes": 2502613,
-      "sha256": "d1f7415197fe165c17f32b78d64e7167d7ae473a60fecca063e0256ef576661c"
+      "bytes": 8743399,
+      "sha256": "2c16d712577666f6b3b3c821f390dd92d974ab6747c6255fcdde85b66183e31d"
     },
     {
       "path": "source_manifest.json",
       "source": "release/ecls_v1/source_manifest.json",
       "bytes": 46963,
-      "sha256": "bbc34a951d9bd7e940e73f8d9364ed9dced163ca88e987e9a9c6a6d6bf70f17c"
+      "sha256": "6ef6bdb33223e072aff4f2ad012f5c5eb15ceb4bcf1c304399f7897211b18742"
     },
     {
       "path": "REPRODUCIBILITY.md",
       "source": "release/ecls_v1/REPRODUCIBILITY.md",
-      "bytes": 2223,
-      "sha256": "5ecfe8a03b1aa65cea2af6a3a79ba6563bbb1399211a2e275653f70699584845"
+      "bytes": 2953,
+      "sha256": "def80e0d1f2634b16aca0bb6fa518cf1778c5b8e8df6cbb1aed90ab631dcb453"
     },
     {
       "path": "LICENSE_SCOPE.md",
@@ -45,14 +45,14 @@
     {
       "path": "CLAIM_EVIDENCE_MAP.md",
       "source": "release/ecls_v1/CLAIM_EVIDENCE_MAP.md",
-      "bytes": 1693,
-      "sha256": "5674cd0a692cef60e90221c4375ac183eb91e5324dcc1a6fbf1d1e96aa1f1c54"
+      "bytes": 2970,
+      "sha256": "861c54ba481cc74304a0bc3b191f00952ed0fb92319b4b4e69138fc8e984c5ad"
     },
     {
       "path": "submission_package_manifest.json",
       "source": "release/ecls_v1/submission_package_manifest.json",
-      "bytes": 467,
-      "sha256": "1071683030de7bba8acd3bc3ed68fb051578a37a57c96bf903892595b661ced1"
+      "bytes": 468,
+      "sha256": "49b1957a2bef8f7db7fbe02121b166f0f12eac0ab6931d1fe342ad40b00db09a"
     },
     {
       "path": "primary_results.csv",
@@ -63,14 +63,14 @@
     {
       "path": "SOURCE_PROVENANCE.json",
       "source": "release/ecls_v1/prepared/SOURCE_PROVENANCE.json",
-      "bytes": 259333,
-      "sha256": "aba510b9a8ce020ba0f70e941ccbc56556f4dce95fd7cb688fb4307f423dcce0"
+      "bytes": 1913657,
+      "sha256": "7b54229813a33fafdf31a9cb014f1a132527b196f2fc8f28cd80c9bbfe48ce7a"
     },
     {
       "path": "publication_line.json",
       "source": "release/ecls_v1/publication_line.json",
-      "bytes": 2023,
-      "sha256": "bc08147311bd48f73d6016a5afca5935ea3f4b3aa93e5a143aad4a6c2568b730"
+      "bytes": 2300,
+      "sha256": "ad7f191b1d8641287562e9a2c04e2dc339e94a5ea9dc4d51d80404d212342413"
     },
     {
       "path": "README.md",
@@ -81,14 +81,14 @@
     {
       "path": "PUBLICATION_PROTOCOL.md",
       "source": "PUBLICATION_PROTOCOL.md",
-      "bytes": 4043,
-      "sha256": "e560f409f35efbbfcc09e52aa58ef87afb07be921e675d4ce223bc4a613646da"
+      "bytes": 4795,
+      "sha256": "80bbc1dea865eb7bc95cb1959c6fa237e6c3e98302617da47bd7228f787ea900"
     },
     {
       "path": "PUBLICATION_MAP.md",
       "source": "docs/PUBLICATION_MAP.md",
-      "bytes": 3695,
-      "sha256": "7df6a2de469ab2b507650dccb0b846cb76bf53a131fd14dd0e1c424dca33383a"
+      "bytes": 4390,
+      "sha256": "d7f61e0318d380962e3feee5303531485fdf1aa2a57ac01a88cc9dc870393e6c"
     },
     {
       "path": "ECLS_SCOPE_FREEZE.yml",
@@ -99,26 +99,32 @@
     {
       "path": "MANUSCRIPT_DRAFT.md",
       "source": "publication/MANUSCRIPT_DRAFT.md",
-      "bytes": 17860,
-      "sha256": "f154575118705c0f5ce7f77218410b0457c07aa3239a4b8125f428d10283c37e"
+      "bytes": 20269,
+      "sha256": "215cf97b1d9d3036b8bf57c3505bb9a3f051c000de4d07d6d1f35ae6f438340b"
     },
     {
       "path": "ECLS_MANUSCRIPT.pdf",
       "source": "publication/ECLS_MANUSCRIPT.pdf",
-      "bytes": 1098082,
-      "sha256": "6820a30897b22dabccb832a8f9e209af84fb798322abf0e776595629b976210a"
+      "bytes": 1847095,
+      "sha256": "77962c4cd18e316abf5e44328bc28c2f92d4dceec3089f70dd85db8c3d33d6c4"
+    },
+    {
+      "path": "ECLS_MANUSCRIPT.docx",
+      "source": "publication/ECLS_MANUSCRIPT.docx",
+      "bytes": 1714650,
+      "sha256": "69a9e9005e2574fd99d81e69b134c739968d5112c645d1759d1151db2368a006"
     },
     {
       "path": "ECLS_SUPPLEMENT.md",
       "source": "publication/ECLS_SUPPLEMENT.md",
-      "bytes": 8691,
-      "sha256": "2b15d3cfa127d74d2acd12be41c8e34c0b829723c6b82f97a7bc0c42701cb11c"
+      "bytes": 17542,
+      "sha256": "91d219ef8486782d45689becbe73f0dd8a1dfcca5874b6a4b70ec23ad00809db"
     },
     {
       "path": "ECLS_SUPPLEMENT.pdf",
       "source": "publication/ECLS_SUPPLEMENT.pdf",
-      "bytes": 11707,
-      "sha256": "89d5e5894e027cc01fa78b9439c6b07db5c6c102df45ca9027686279355307e2"
+      "bytes": 23607,
+      "sha256": "8955cf548c311ff1e9426ebd264172296c82bb2b5a97f0bf223c50392831d28c"
     },
     {
       "path": "final_decision.json",
@@ -131,6 +137,18 @@
       "source": "release/ecls_v1/prepared/temporal_results_portable.json",
       "bytes": 1215435,
       "sha256": "b9d9dd52fa305cd1e7691c5b15bcde7f11c5f1a80b41aa8e01801842d5fe5e27"
+    },
+    {
+      "path": "extension_figure_source_data.json",
+      "source": "release/ecls_v1/extension_figure_source_data.json",
+      "bytes": 100161,
+      "sha256": "a1f55a3bc69b3254a4a2e1d694bd4aefa06654be4c467a1774bc1150ffe08e50"
+    },
+    {
+      "path": "EDITORIAL_INTEGRATION_20261117.json",
+      "source": "release/ecls_v1/EDITORIAL_INTEGRATION_20261117.json",
+      "bytes": 824,
+      "sha256": "20b864086ab71828b4e00106a543f38b6bd3dbfc4477275bcdb7aec0cd68a287"
     }
   ]
 }

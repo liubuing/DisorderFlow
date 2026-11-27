@@ -89,6 +89,18 @@ def test_declarations_are_not_inferred_from_valid_content():
     assert 'all_authors_approve_public_archive' in blockers
 
 
+@pytest.mark.parametrize('corresponding', [[], [{'email':None,'affiliation':'Example'}],
+                                         [{'email':'a@example.org','affiliation':'Example'},
+                                          {'email':'b@example.org','affiliation':'Example'}]])
+def test_missing_or_ambiguous_corresponding_author_blocks_release(corresponding):
+    submission = read(ROOT/'release/ecls_v1/submission_metadata.json')
+    submission['authors'] = [dict(author, corresponding=False) for author in submission['authors']]
+    for record in corresponding:
+        submission['authors'].append(dict(record, corresponding=True,
+                                         english_spelling_confirmed=True, affiliation_confirmed=True))
+    assert 'Exactly one confirmed corresponding author with email and affiliation' in publication_blockers(submission)
+
+
 # DOI 状态机：预留 DOI 不因稿件正文提及"已存档"而升级为已发表——文字不得替代事实确认。
 def test_reserved_doi_cannot_be_promoted_to_publication_by_prose():
     submission = {'remote_publication_confirmed':False, 'reserved_doi':'10.5281/zenodo.23037055'}

@@ -351,10 +351,13 @@
       ];
     }
     if (op === "design_disease") {
+      const af2On = $("[data-switch='af2_validate']", panel)?.classList.contains("on");
       return [
         ["靶点", state.disease ? `链 ${state.disease.chain}` : "未加载", Boolean(state.disease)],
         ["抗体序列", (field("sequence")?.value || "").trim() ? "已就绪" : "未选择", Boolean((field("sequence")?.value || "").trim())],
-        ["区域", field("region")?.value || "默认 CDR", true],
+        ["靶点表位", field("epitope")?.value || "未分析", true],
+        ["设计区域", field("region")?.value || "默认 CDR", true],
+        ["AF2 复合体验证", af2On ? `开 · Top ${field("af2_topk")?.value || 3}` : "关", true],
       ];
     }
 
@@ -622,11 +625,27 @@
       row.onclick = () => selectDisease(row.dataset.key);
     });
 
-    const select = $("#scaffold-select");
-    select.innerHTML = scaffolds.map((s) =>
+    const options = scaffolds.map((s) =>
       `<option value="${s.key}">${escapeHtml(s.name)} (${escapeHtml(s.source)})</option>`).join("");
-    select.onchange = () => showScaffold(select.value);
-    if (scaffolds.length) showScaffold(scaffolds[0].key);
+
+    const select = $("#scaffold-select");
+    select.innerHTML = options;
+    select.onchange = () => { syncScaffoldSelect(select.value); showScaffold(select.value, true); };
+
+    // 设计 → 疾病靶点面板的支架下拉：与知识库页共用同一份数据
+    const panelSelect = $("[data-panel='disease'] [data-field='scaffold']");
+    if (panelSelect) {
+      panelSelect.innerHTML = options;
+      panelSelect.onchange = () => {
+        syncScaffoldSelect(panelSelect.value);
+        showScaffold(panelSelect.value, true);
+      };
+      if (scaffolds.length) panelSelect.value = scaffolds[0].key;
+    }
+    if (scaffolds.length) {
+      syncScaffoldSelect(scaffolds[0].key);
+      showScaffold(scaffolds[0].key);
+    }
 
     // 设计/疾病靶点面板的下拉
     const dselect = $("[data-field='disease']");
@@ -660,14 +679,82 @@
     state.pickedDisease = key;
   }
 
-  function showScaffold(key) {
+  function applyConfigDefaults() {
+    const d = state.boot?.defaults || {};
+    const value = (panel, field, v) => {
+      if (v === undefined || v === null || v === "") return;
+      const el = $(`[data-panel='${panel}'] [data-field='${field}']`);
+      if (!el) return;
+      el.value = String(v);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    const switchOn = (panel, key, on) => {
+      if (on === undefined || on === null) return;
+      const el = $(`[data-panel='${panel}'] [data-switch='${key}']`);
+      if (!el) return;
+      el.classList.toggle("on", Boolean(on));
+      el.setAttribute("aria-pressed", String(Boolean(on)));
+    };
+
+    const protein = d.bfn_protein || {};
+    value("single", "region", protein.region);
+    value("single", "samples", protein.num_samples);
+    switchOn("single", "stochastic", protein.stochastic);
+    switchOn("single", "eval_mode", protein.eval_mode);
+    value("batch", "region", protein.region);
+    value("batch", "samples", protein.num_samples);
+
+    const antibody = d.bfn_antibody || {};
+    value("single", "heavy", antibody.heavy_chain);
+    value("single", "light", antibody.light_chain);
+    value("target", "heavy", antibody.heavy_chain);
+    value("target", "light", antibody.light_chain);
+    value("target", "samples", antibody.num_samples);
+    switchOn("target", "stochastic", antibody.stochastic);
+    switchOn("target", "eval_mode", antibody.eval_mode);
+
+    const mpnn = d.mpnn || {};
+    value("single", "chains", mpnn.chains);
+    value("batch", "chains", mpnn.chains);
+    value("single", "temperature", mpnn.temperature);
+    value("single", "seed", mpnn.seed);
+    value("single", "omit", mpnn.omit_aas);
+
+    const esmif = d.esmif || {};
+    value("single", "chain", esmif.chain);
+    if (mpnn.temperature === undefined) value("single", "temperature", esmif.temperature);
+  }
+
+  function syncScaffoldSelect(key) {
+    $$("#scaffold-select, [data-panel='disease'] [data-field='scaffold']").forEach((el) => {
+      if (el && [...el.options].some((o) => o.value === key)) el.value = key;
+    });
+  }
+
+  function scaffoldRegion(scaffold) {
+    // CDR 定义是支架序列上的 1-based 闭区间；链号来自支架元数据（真实结构用其自身链）
+    const ranges = Object.values(scaffold.cdr || {});
+    if (!ranges.length) return "";
+    const chain = scaffold.chain || "A";
+    return chain + ":" + ranges.map(([start, end]) => `${start}-${end}`).join(",");
+  }
+
+  function showScaffold(key, force = false) {
     const scaffold = state.boot.knowledge.scaffolds.find((s) => s.key === key);
     if (!scaffold) return;
+    const sequence = scaffold.sequence || "";
+    const length = sequence ? sequence.length : (scaffold.length || "—");
+    const geometry = scaffold.structure ? "真实支架结构" : "α-helix 模板（非真实折叠）";
     $("#scaffold-detail").textContent =
-      `${scaffold.name} · ${scaffold.length} aa\nCDR: ${JSON.stringify(scaffold.cdr)}\n\n` +
-      `${scaffold.notes}\n\n${scaffold.sequence}`;
+      `${scaffold.name} · ${length} aa · ${geometry}\nCDR: ${JSON.stringify(scaffold.cdr)}\n\n` +
+      `${scaffold.notes}${sequence ? `\n\n${sequence}` : "\n\n（该支架未内置序列，请手动输入）"}`;
+
     const seq = $("[data-panel='disease'] [data-field='sequence']");
-    if (seq && !seq.value.trim()) seq.value = scaffold.sequence;
+    if (seq && sequence && (force || !seq.value.trim())) seq.value = sequence;
+
+    const region = $("[data-panel='disease'] [data-field='region']");
+    const cdrRegion = scaffoldRegion(scaffold);
+    if (region && cdrRegion) region.value = cdrRegion;
   }
 
   /* ── 表位 ─────────────────────────────────────────────────────────────── */
@@ -699,7 +786,10 @@
           artifacts: [],
         });
       } else {
-        $("[data-field='region']", panel).value = res.region || "";
+        // 靶点表位只做记录与提示，不覆盖抗体设计区域（两者残基编号体系不同）
+        const epitopeEl = $("[data-field='epitope']", panel);
+        epitopeEl.value = res.region || "";
+        epitopeEl.dispatchEvent(new Event("input", { bubbles: true }));
         renderEpitopeTable(res);
         toast(`表位 Top ${topN} 已计算`, "ok");
       }
@@ -955,6 +1045,7 @@
     state.runs = state.boot.runs || [];
     renderStatusChip();
     renderKnowledge();
+    applyConfigDefaults();
     renderRunsTable();
 
     const [hashWs, hashMode] = location.hash.replace("#", "").split("/");

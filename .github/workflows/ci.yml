@@ -38,6 +38,15 @@ jobs:
         # on a clean checkout and are not part of this gate.
         run: python scripts/audit_doc_consistency.py --fail-on-stale
 
+      - name: Download public PDB fixtures
+        # Tier-1 tests (tests/conftest.py CLEAN_OK) run on a clean checkout plus
+        # these public RCSB files. Frozen-artifact tests stay skipped on CI by
+        # their own gate; see tests/conftest.py "local-data collection guards".
+        run: |
+          mkdir -p data/anti_abeta_refs
+          curl -fsSL --retry 3 -o data/anti_abeta_refs/4HIX.pdb https://files.rcsb.org/download/4HIX.pdb
+          test -s data/anti_abeta_refs/4HIX.pdb
+
       - name: Run CPU-only tests
         env:
           BFN_TEST_NO_GPU: "1"

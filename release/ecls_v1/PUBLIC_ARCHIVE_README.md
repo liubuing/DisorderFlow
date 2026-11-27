@@ -41,3 +41,10 @@ Original local result files remain unchanged. Derived public copies normalize ma
 This package provides numerical reanalysis, not end-to-end model inference reproduction. Raw structural databases, third-party weights, historical contact-v2 artifacts, earlier manuscript ZIPs and the separate PAE paper are excluded. Historical commands and configs are provenance, not instructions to rerun the terminal final. The older working title in scope_original.yml is preserved rather than rewriting a frozen record.
 
 No experimental binding, affinity or therapeutic claim is made. See LICENSE_SCOPE.md for the unresolved manuscript/data license before public publication.
+
+
+## Unified revision 17 November 2026
+
+publication/MANUSCRIPT_DRAFT.md is the sole active submission source. The expanded V2 and former cross-architecture companion are superseded editorial sources. AntiFold/M3 are same-panel secondary checks; AAYL is a separate public-data retrospective, not new wet-lab validation. All 15 filtered M3 seed-by-epoch cells are included. The prior corresponding author was removed; replacement and declarations remain pending.
+
+The review archive also includes plot_ecls_extensions.py and extension_figure_source_data.json; redraw with `python plot_ecls_extensions.py --archive-root .` after manifest verification (NumPy, SciPy and Matplotlib required).

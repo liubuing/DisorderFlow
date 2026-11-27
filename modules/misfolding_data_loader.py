@@ -19,29 +19,134 @@ import urllib.request
 from pathlib import Path
 
 
-PROJECT_DIR = Path(__file__).parent
-DATA_DIR = PROJECT_DIR / 'data' / 'misfolding_targets'
-CACHE_FILE = DATA_DIR / 'target_cache.json'
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+MODULE_DIR = Path(__file__).resolve().parent
+DEFAULT_DATA_DIR = PROJECT_ROOT / 'data' / 'misfolding_targets'
+# 2026-11-21 之前下载落在 modules/data/ 下，与项目的 data/misfolding_targets/
+# 形成两套缓存。旧目录只读兼容：查得到就直接用，新下载一律写到统一目录。
+LEGACY_DATA_DIR = MODULE_DIR / 'data' / 'misfolding_targets'
+PROJECT_DIR = PROJECT_ROOT
 
-# Ensure data directory exists
-DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+def data_dir() -> Path:
+    """Resolve the target structure directory.
+
+    单一真相源：app_config.yaml → misfolding_disease.targets_dir（相对项目根），
+    未配置时回落到项目根 data/misfolding_targets/。每次调用都重新解析，
+    这样在 Web 设置里改配置后无需重启。
+    """
+    configured = None
+    try:
+        import yaml
+        with open(PROJECT_ROOT / 'app_config.yaml', encoding='utf-8') as f:
+            configured = ((yaml.safe_load(f) or {}).get('misfolding_disease') or {}).get(
+                'targets_dir')
+    except Exception:  # noqa: BLE001 - 配置缺失/损坏时用项目默认目录
+        configured = None
+    path = Path(configured).expanduser() if configured else DEFAULT_DATA_DIR
+    if not path.is_absolute():
+        path = PROJECT_ROOT / path
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def _cache_path() -> Path:
+    return data_dir() / 'target_cache.json'
+
+
+# 兼容旧代码里 `from misfolding_data_loader import DATA_DIR` 的用法；新代码请调 data_dir()
+DATA_DIR = data_dir()
+CACHE_FILE = _cache_path()
+
+
+def _valid_structure(path: Path) -> bool:
+    try:
+        return path.exists() and path.stat().st_size > 1000
+    except OSError:
+        return False
+
+
+def _find_cached_structure(pdb_id: str) -> Path | None:
+    """Find an already-downloaded structure for ``pdb_id`` in either cache root."""
+    if not pdb_id:
+        return None
+    for root in (data_dir(), LEGACY_DATA_DIR):
+        for name in (f'{pdb_id}.pdb', f'{pdb_id.upper()}.pdb'):
+            candidate = root / name
+            if _valid_structure(candidate):
+                return candidate
+    return None
+
+
+def _promote_to_data_dir(path: Path) -> Path:
+    """Copy a legacy-cache file into the unified data dir so new runs converge on one store."""
+    try:
+        path = Path(path).resolve()
+        target_dir = data_dir().resolve()
+        if path.parent == target_dir:
+            return path
+        dest = target_dir / path.name
+        if not _valid_structure(dest):
+            import shutil
+            shutil.copy2(path, dest)
+        return dest if _valid_structure(dest) else path
+    except OSError:
+        return Path(path)
+
+
+def _resolve_cached_path(raw: str) -> Path | None:
+    """Resolve a cached path, tolerating moves between the two cache roots."""
+    candidate = Path(raw).expanduser()
+    if _valid_structure(candidate):
+        return candidate
+    for root in (data_dir(), LEGACY_DATA_DIR):
+        sibling = root / candidate.name
+        if _valid_structure(sibling):
+            return sibling
+    return None
 
 
 def _load_cache():
-    """Load the local target cache."""
-    if CACHE_FILE.exists():
-        try:
-            with open(CACHE_FILE, 'r') as f:
-                return json.load(f)
-        except (json.JSONDecodeError, IOError):
-            return {}
-    return {}
+    """Load the local target cache and self-heal moved/missing entries."""
+    path = _cache_path()
+    if not path.exists():
+        return {}
+    try:
+        with open(path, 'r', encoding='utf-8-sig') as f:
+            cache = json.load(f)
+    except (json.JSONDecodeError, IOError):
+        return {}
+    if not isinstance(cache, dict):
+        return {}
+
+    changed = False
+    for key, entry in list(cache.items()):
+        if not isinstance(entry, dict):
+            cache.pop(key, None)
+            changed = True
+            continue
+        repaired = _resolve_cached_path(entry.get('pdb_path') or '')
+        if repaired is None:
+            repaired = _find_cached_structure(entry.get('pdb_id') or '')
+        if repaired is None:
+            cache.pop(key, None)  # 文件已不存在，下次重新下载
+            changed = True
+        elif str(repaired) != entry.get('pdb_path'):
+            entry['pdb_path'] = str(repaired)
+            changed = True
+    if changed:
+        _save_cache(cache)
+    return cache
 
 
 def _save_cache(cache):
     """Save the local target cache."""
-    with open(CACHE_FILE, 'w') as f:
+    path = _cache_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix('.json.tmp')
+    with open(tmp, 'w', encoding='utf-8') as f:
         json.dump(cache, f, indent=2, default=str)
+    tmp.replace(path)
 
 
 def fetch_alphafold_structure(uniprot_id, output_dir=None, version=4):
@@ -56,16 +161,20 @@ def fetch_alphafold_structure(uniprot_id, output_dir=None, version=4):
         Path to downloaded PDB file, or None on failure.
     """
     if output_dir is None:
-        output_dir = DATA_DIR
+        output_dir = data_dir()
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     pdb_name = f'AF-{uniprot_id}-F1-model_v{version}.pdb'
     pdb_path = output_dir / pdb_name
 
-    if pdb_path.exists() and pdb_path.stat().st_size > 1000:
+    if _valid_structure(pdb_path):
         # 文件大于 1KB 视为有效缓存（避免半截下载被当作成功）
         return pdb_path
+    for root in (data_dir(), LEGACY_DATA_DIR):
+        cached = root / pdb_name
+        if _valid_structure(cached):
+            return cached
 
     url = f'https://alphafold.ebi.ac.uk/files/AF-{uniprot_id}-F1-model_v{version}.pdb'
     try:
@@ -94,15 +203,20 @@ def fetch_rcsb_structure(pdb_id, output_dir=None):
         Path to downloaded PDB file, or None on failure.
     """
     if output_dir is None:
-        output_dir = DATA_DIR
+        output_dir = data_dir()
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     pdb_name = f'{pdb_id}.pdb'
     pdb_path = output_dir / pdb_name
 
-    if pdb_path.exists() and pdb_path.stat().st_size > 1000:
+    if _valid_structure(pdb_path):
         return pdb_path
+
+    # 项目 data/ 或旧 modules/data/ 里已有同一结构时直接复用，避免重复下载
+    cached = _find_cached_structure(pdb_id)
+    if cached is not None:
+        return cached
 
     url = f'https://files.rcsb.org/download/{pdb_id}.pdb'
     try:
@@ -212,8 +326,8 @@ def prepare_misfolding_target(disease_key, target_data, conformation_key=None):
     # 缓存内容与知识库的警告/设计建议取并集（警告始终来自知识库最新值）
     if cache_key in cache:
         entry = cache[cache_key]
-        pdb_path = Path(entry['pdb_path'])
-        if pdb_path.exists():
+        pdb_path = _resolve_cached_path(entry.get('pdb_path') or '')
+        if pdb_path is not None:
             return {
                 'pdb_path': str(pdb_path),
                 'chain_id': entry.get('chain_id', 'A'),
@@ -276,14 +390,16 @@ def prepare_misfolding_target(disease_key, target_data, conformation_key=None):
 
     # Extract structured region if specified
     if region is not None:
+        # 截取产物统一落到 data_dir()，即使源文件来自旧 modules/data/ 缓存
         extracted_path = (
-            Path(pdb_path).parent
-            / f'{Path(pdb_path).stem}_{chain}_{region[0]}-{region[1]}.pdb'
+            data_dir() / f'{Path(pdb_path).stem}_{chain}_{region[0]}-{region[1]}.pdb'
         )
-        if not extracted_path.exists():
+        if not _valid_structure(extracted_path):
             extract_region_from_pdb(pdb_path, chain, region[0], region[1],
                                     extracted_path)
         pdb_path = extracted_path
+
+    pdb_path = _promote_to_data_dir(Path(pdb_path))
 
     # Update cache
     cache[cache_key] = {

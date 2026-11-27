@@ -527,18 +527,22 @@ MISFOLDING_AF2_WEIGHTS = {
 }
 
 
-def apply_cascade_misfolding(results, use_af2=False):
-    """Apply misfolding-disease-aware cascade with IDP-relaxed thresholds."""
+def apply_cascade_misfolding(results, use_af2=False, thresholds=None, weights=None):
+    """Apply misfolding-disease-aware cascade with IDP-relaxed thresholds.
+
+    ``thresholds``/``weights`` come from app_config.misfolding_disease.cascade and
+    override only the keys they contain; unspecified keys keep the IDP defaults.
+    """
     if use_af2:
         return apply_cascade_af2(
             results,
-            thresholds=MISFOLDING_AF2_THRESHOLDS,
-            weights=MISFOLDING_AF2_WEIGHTS,
+            thresholds={**MISFOLDING_AF2_THRESHOLDS, **(thresholds or {})},
+            weights={**MISFOLDING_AF2_WEIGHTS, **(weights or {})},
         )
     return apply_cascade(
         results,
-        thresholds=MISFOLDING_CASCADE_THRESHOLDS,
-        weights=MISFOLDING_CASCADE_WEIGHTS,
+        thresholds={**MISFOLDING_CASCADE_THRESHOLDS, **(thresholds or {})},
+        weights={**MISFOLDING_CASCADE_WEIGHTS, **(weights or {})},
     )
 
 

@@ -54,18 +54,36 @@ if _importlib_util.find_spec("anarcii") is None:
         "test_idp_ensemble_expanded_structural_v2.py",
     ]
 
-# --- local-data collection guards ------------------------------------------
-# The scientific-contract tests read frozen local artifacts (data/, results/,
-# outputs/) that are intentionally not tracked in Git. A clean CI checkout has
-# none of them, so skip those modules instead of failing with FileNotFoundError.
-if not (Path(ROOT) / "data" / "anti_abeta_refs" / "4HIX.pdb").exists():
+# --- local-data collection guards (two-tier, 2026-11-14) --------------------
+# Tier 1 — CLEAN_OK: verified on a clean checkout + public PDB fixtures
+# (CI downloads 4HIX.pdb from RCSB before running pytest). Never gated.
+# Verified empirically by scripts/oneoff/ci_fixture_analysis_20261114.py +
+# a clean-clone pytest simulation on 2026-11-14.
+CLEAN_OK = {
+    "test_bfn_loader_antigen_roles.py",
+    "test_runtime_environment.py",
+    "test_target_design_helpers.py",
+}
+# Tier 2 — frozen local artifacts: the remaining scientific-contract modules
+# verify sha256-pinned frozen artifacts (results/, release/, outputs/,
+# per-study manifests) that are intentionally not tracked in Git and cannot be
+# faked with fixtures without gutting the contracts. They are gated on the
+# 4HIX fixture AND a frozen-artifact marker; on a clean CI checkout they skip
+# with a named reason instead of failing with FileNotFoundError.
+_LOCAL_DATA_MARKER = (
+    Path(ROOT) / "results" / "publication" / "h3_ecls_temporal_final_v1" / "final_decision.json"
+)
+_HAS_LOCAL_DATA = (
+    (Path(ROOT) / "data" / "anti_abeta_refs" / "4HIX.pdb").exists()
+    and _LOCAL_DATA_MARKER.exists()
+)
+if not _HAS_LOCAL_DATA:
     collect_ignore += [
         "test_aayl_failure_v3.py",
         "test_aayl_learnability.py",
         "test_aayl_low_order.py",
         "test_aayl_remeasurement.py",
         "test_abeta_4hix_af2_gate.py",
-        "test_bfn_loader_antigen_roles.py",
         "test_candidate_interface_dataset_builder.py",
         "test_candidate_interface_multiscaffold_builder.py",
         "test_csn_c0_contracts.py",
@@ -90,13 +108,11 @@ if not (Path(ROOT) / "data" / "anti_abeta_refs" / "4HIX.pdb").exists():
         "test_pae_sequence_order_v5.py",
         "test_publication_alignment.py",
         "test_release_lineage.py",
-        "test_runtime_environment.py",
         "test_statecontrast_v2_fold_loaders.py",
         "test_successor_v3.py",
         "test_successor_v3_confirmatory_contract.py",
         "test_successor_v3_exploratory.py",
         "test_successor_v3_future_snapshot_runner.py",
-        "test_target_design_helpers.py",
         "test_v5_1_expression_package.py",
     ]
 
