@@ -7,7 +7,17 @@ WSL 后端命令必须经由指定发行版与配置环境的可执行文件，
 """
 from pathlib import Path
 
+import pytest
+import sys
+
 from modules.runtime_environment import build_colabfold_command, windows_to_wsl_path
+
+# 本模块验证 Windows 宿主 + WSL 后端的适配行为：/mnt/ 盘符映射依赖 Windows
+# 盘符输入，colabfold 探活依赖真实 wsl.exe 环境。Linux CI 两者皆无，统一跳过。
+pytestmark = pytest.mark.skipif(
+    sys.platform != "win32",
+    reason="Windows→WSL 适配仅在 Windows 宿主上可验证",
+)
 
 
 # 路径映射：D:/ 盘路径必须转成 /mnt/d/ 形式——防止 WSL 内找不到输入文件。

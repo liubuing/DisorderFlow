@@ -39,13 +39,17 @@ jobs:
         run: python scripts/audit_doc_consistency.py --fail-on-stale
 
       - name: Download public PDB fixtures
-        # Tier-1 tests (tests/conftest.py CLEAN_OK) run on a clean checkout plus
-        # these public RCSB files. Frozen-artifact tests stay skipped on CI by
-        # their own gate; see tests/conftest.py "local-data collection guards".
+        # Tier-1 tests (tests/conftest.py CLEAN_OK) plus the disease-design
+        # scaffold contract (tests/test_disease_design_spec_v1.py) run on a
+        # clean checkout plus these public RCSB files. Frozen-artifact tests
+        # stay skipped on CI by their own gate; see tests/conftest.py
+        # "local-data collection guards".
         run: |
-          mkdir -p data/anti_abeta_refs
+          mkdir -p data/anti_abeta_refs data/misfolding_targets
           curl -fsSL --retry 3 -o data/anti_abeta_refs/4HIX.pdb https://files.rcsb.org/download/4HIX.pdb
+          curl -fsSL --retry 3 -o data/misfolding_targets/5IMK.pdb https://files.rcsb.org/download/5IMK.pdb
           test -s data/anti_abeta_refs/4HIX.pdb
+          test -s data/misfolding_targets/5IMK.pdb
 
       - name: Run CPU-only tests
         env:
