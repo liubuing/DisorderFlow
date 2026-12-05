@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "fixed_before_new_fitting": "2026-12-01",
+  "status": "retrospective_development_only_previously_exposed_assays",
+  "purpose": "Test whether frozen structural confidence scores add to a cheap sequence baseline for ranking the upper and lower experimental-score tails.",
+  "targets": {
+    "1mlc": {"name": "hen egg-white lysozyme", "csv_sha256": "b7455794e73086dd5aba9536c75e7317b88349c5d0c7a36d39b91a98a8463407"},
+    "1n8z": {"name": "human HER2", "csv_sha256": "2ca138b0c6324b3cfa074dfdaa9fced69d2777e7e90d384d1cfb2fb2bd720348"},
+    "2fjg": {"name": "human VEGF", "csv_sha256": "2e9827c1b6cedd282bd7674dae8017e3ffc1442309ffcbdd3eaef6e5be1bce2c"}
+  },
+  "panel_sha256": "0de1bd7c16a00bc16a3644b063e98791471bb1725e624a0ee15a4a1ddcfb8389",
+  "endpoint_dictionary_sha256": "537d40d3502af57e6a0ac8b1a716210389dc22d1442083c58c7ee9254a4680f7",
+  "score_table_sha256": {
+    "af2": "6d328753dceac913ac21daa333ffc534f2e7478eeca2e688760af84d9fd746d2",
+    "boltz2": "2a78b7cfc7e2b71cf36c27e2ff1cb5c29667e796ab2bc39d567d291ddd72dac0",
+    "chai1": "b1d1039ec9ae61104cf9c1f55a0867b8e8257dcf51a09999080490bd2d3c7526"
+  },
+  "samples_per_tail": 25,
+  "excluded_endpoint_inventory": {"path": "experiments/abeta_pairs_panel_v3/ENDPOINTS.csv", "sha256": "4096ba348f135cdfd4b175f47d72bef166720fcd516c5e66ad9d1fa5cee30cdc", "use": "Count endpoint categories only; exclude all records from training and evaluation."},
+  "endpoint": "Upper tail vs lower tail within each published binding_score assay, using its declared direction. Use only benchmark rank, with no assumed absolute binding threshold or conversion to Kd.",
+  "selection": "Deduplicate exact heavy/light pairs within target. Sort by descending score, then ascending heavy and light. Take 25 from each end; require agreement with the saved panel, scores and sequence bundles. Reject missing scores and cross-target exact duplicates.",
+  "features": {
+    "sequence": ["heavy_length", "heavy_aromatic_fraction", "heavy_charged_fraction", "light_length", "light_aromatic_fraction", "light_charged_fraction"],
+    "structure_extension": ["af2_iptm", "boltz2_iptm", "chai1_iptm"],
+    "residue_sets": {"aromatic": "FWY", "charged": "DEKR"}
+  },
+  "fit": {"scaler": "StandardScaler", "estimator": "LogisticRegression", "C": 1.0, "solver": "lbfgs", "max_iter": 1000, "class_weight": null},
+  "evaluation": "Train scaler and estimator on two targets. Test on all selected records from the third. Report each held target's AUROC for both fits and each original ipTM (higher = upper tail), with equal-target mean AUROC. No target-specific calibration, tuning or pooled success threshold.",
+  "blind_evaluation": "These three previously exposed targets belong to development. New blind data are required to evaluate practical fixed-budget utility. Full-data parameters are saved only for subsequent locked evaluation.",
+  "scope": "Offline assay-tail ranking. No candidate selection, affinity probabilities, routing into the application, or task-specific structural-model weight updates."
+}

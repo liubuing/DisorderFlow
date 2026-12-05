@@ -1,0 +1,11 @@
+{
+  "model_lock_sha256": "d03c228bba8d731274bde90b1f305bf0b4621c9b3b93e37c84af1e55ed1a5f9c",
+  "cohorts": ["d44", "trast_h3"],
+  "seed": 20261201,
+  "enrollment": "Register the complete independent, unmeasured parent pool before revealing any outcomes. Provide variant_id,source for each variant when the pool contains multiple sources. HER2 requires this inventory; a single source is allowed.",
+  "selection": "Reserve control and repeat measurement capacity separately. Each of the two frozen rankers and the random comparator nominates exactly slots variants. Physical sample capacity is charged once per distinct variant in the union. Unused capacity is recorded; nominations do not change after registration.",
+  "ordering": "Use SHA-256(seed,cohort,namespace,ID) as a seeded permutation. Both scored arms use the same tie breaker. The random arm allocates slots proportional to source size by largest remainder, then samples without replacement within each source.",
+  "endpoint": "Register the assay condition identifier, measurement unit and inclusive minimum hit threshold on a higher-is-stronger Binder readout. Apply the same rule to all arms.",
+  "blind": "Only the independent custodian receives the private registration, which contains the sample-ID mapping and arm membership. Give coded samples and the sheet output to the measurement team. Retain the printed registration checksum independently before measurements.",
+  "unblinding": "Each measured code is supplied at most once. Outcomes use measured with a finite numeric value, or missing, failed, censored, or not_detected with a blank value. A pending worksheet can be completed later. Compute the primary difference in hit counts only once the whole nominated union has a determinate hit status. One batch is descriptive."
+}

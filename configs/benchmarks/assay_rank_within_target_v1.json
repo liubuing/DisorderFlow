@@ -1,0 +1,36 @@
+{
+  "name": "assay_rank_within_target_v1",
+  "date": "2026-12-01",
+  "classification": "retrospective development on previously exposed binding-score libraries",
+  "cohorts": {
+    "d44": {
+      "source": "results/hf_aux_benchmark_v1/abcdr_binding/d44/scores.csv",
+      "sha256": "ee452607b7bfe468e34fa44d22827c719f917afa9dab74ce38981589e1025d0a",
+      "antigen": "hen egg-white lysozyme",
+      "sequence_feature": "blosum62",
+      "structure_feature": "dils",
+      "structure_definition": "difference between complex and stripped-chain mutation log-probability shifts",
+      "split_unit": "entire antibody chain and mutated position"
+    },
+    "trast_h3": {
+      "source": "results/hf_aux_benchmark_v1/abcdr_binding/trast_h3/scores.csv",
+      "sha256": "f786de13208b735f9eccb5c10477ba863c1e118e36c0d44a0233f4f027c0ea73",
+      "antigen": "human HER2",
+      "sequence_feature": "blosum_vs_wt",
+      "structure_feature": "advantage",
+      "structure_definition": "fixed-parent-backbone ECLS advantage against composition-matched H3 shuffles",
+      "split_unit": "connected components of unique length-eleven H3 sequences at Hamming distance <= 1; component label is lexicographically first H3"
+    }
+  },
+  "unit": "one variant; average repeated feature and endpoint measurements of the identical variant within each cohort before splitting",
+  "endpoint": "source Binder value, larger indicates stronger according to the source library; fit separately on each cohort's native assay scale",
+  "eligible_rows": "all previously scored rows in the two specified score files, regardless of Binder rank",
+  "model": "training-fold StandardScaler followed by Ridge with intercept, SVD solver and alpha=10; no hyperparameter search",
+  "ridge_alpha": 10.0,
+  "n_folds": 5,
+  "split": "separate deterministic unshuffled GroupKFold within each cohort; sorted unique variant IDs",
+  "budget_fraction": 0.2,
+  "primary": "within each test fold recover the measured top ceil(20% of n) at the same budget; use fractional membership at ties for both labels and predictions. Equal-weight mean across folds, separately for each cohort. Compare both arms to k/n random expectation and each other.",
+  "secondary": "fold Spearman and descriptive pooled out-of-fold metrics; raw cross-fold predictions use different fitted calibrations",
+  "disposition": "No candidate recommendations, deployment, absolute binding labels, blind evaluation, or cross-target training. Freeze and report the first run irrespective of result."
+}

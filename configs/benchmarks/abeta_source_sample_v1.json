@@ -1,0 +1,17 @@
+{
+  "target": "4HIX / amyloid-beta N terminus",
+  "selection": "Draw without replacement within each generator from all distinct generated H3s on the fixed scaffold. Remove both shared controls. Do not select on score, previous shortlist membership, or eventual measurements.",
+  "draw_method": "Order each source by SHA256(seed|source|H3), with H3 as tie-breaker. Take the first allocated number. The seed and input digests were specified before the draw.",
+  "seed": "DisorderFlow/4HIX/source-sample/2026-12-01/v1",
+  "slots": {"proteinmpnn": 8, "antifold": 10},
+  "slot_basis": "Use the allocations in the existing first-batch handoff as planning assumptions. They do not constitute a booking.",
+  "input_sha256": {
+    "results/design_v1_20261101/mpnn_designs.json": "ff07e18ec701475e5094ca59a201df44bb95785fa42eafc27054ce957d8bb0c8",
+    "results/hf_aux_benchmark_v1/antifold_4hix/antifold_all_scores.csv": "d1d1a369bc83f9aea34c219391f092017f98a1cf88b102c6bcefede23710ea77",
+    "experiments/wetlab_bli_v2_20261118/selected_constructs.csv": "014509b8b1d1134fb413aa7f9e7024a02e5d9c3f6a11ba2581b4c926945a3453"
+  },
+  "controls": "One native reference and one composition-matched control shared by both sources. Reserve an additional unrelated control slot with identity pending facility confirmation.",
+  "shadow_ranks": "Archive the within-source rank of each selected design using its mean generator score over exact duplicates, with average ranks for ties. Follow each source shortlist's score direction. Keep ranks with the custodian. These are generator scores, not binding measurements.",
+  "blinding": "Generate a fresh random assignment of all 21 codes; keep the code key with the custodian. The operator receives only a list of codes with empty measurement fields. All slots are planned; none implies a physical sample has been received.",
+  "analysis": "Before measurements, the facility and custodian must record sample/assay identity, the hit criterion and control acceptance criteria. Report measured hits and denominators separately by source and retain failed or missing measurements as unresolved. Only a fully measured source pool could give full-pool top-k recall."
+}

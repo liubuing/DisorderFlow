@@ -1,0 +1,54 @@
+{
+  "score_snapshot_sha256": "dc85965472ca6289a8cb1e3944576bedc28faf0432b622d3588e06b4b190a514",
+  "historical_pair_ids": {
+    "12A11": "12a11_abeta1_7",
+    "12B4": "12b4_abeta1_7",
+    "10D5": "10d5_abeta1_7",
+    "3D6": "three_d6_abeta1_40",
+    "ch-gantenerumab": "gantenerumab_abeta1_11",
+    "ch-aducanumab": "aducanumab_abeta1_11"
+  },
+  "endpoint_groups": [
+    {
+      "id": "basi_1_10",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2823416/#T1",
+      "locator": "Table 1; Determination of Antibody Affinity for Aβ",
+      "assay": "Intact antibodies, immobilized biotinylated Aβ1–10, bivalent SPR fit",
+      "exposure": "All three values were present in the historical score panel.",
+      "kd_nM": {"12A11": 8.4, "12B4": 24.5, "10D5": 54.5}
+    },
+    {
+      "id": "arndt_1_40",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5913127/#Tab2",
+      "locator": "Table 2, SPR only, and Figure 2",
+      "assay": "Fab fragments, immobilized C-terminally biotinylated Aβ1–40, SPR",
+      "exposure": "3D6 SPR result previously used. Other two antibodies previously scored against different MST endpoints. Aducanumab ~9000 nM is an approximate steady-state estimate.",
+      "kd_nM": {"3D6": 1.1, "m266": 2.7, "ch-gantenerumab": 23, "ch-aducanumab": 9000}
+    },
+    {
+      "id": "linse_42_monomer",
+      "source": "https://www.nature.com/articles/s41594-020-0505-6#Tab1",
+      "locator": "Table 1, monomer KD; Figure 3",
+      "assay": "Murine/chimeric IgG, Aβ42 monomer, solution microfluidic diffusional sizing",
+      "exposure": "New measurement source relative to the frozen score panel. Same three scored antibody identities as the Arndt group.",
+      "kd_nM": {"3D6": 36, "m266": 4.4, "ch-gantenerumab": 490, "ch-aducanumab": 9200}
+    },
+    {
+      "id": "linse_42_fibril",
+      "source": "https://www.nature.com/articles/s41594-020-0505-6#Tab1",
+      "locator": "Table 1, fibril KD; Figure 3",
+      "assay": "Same IgGs, Aβ42 fibrils, solution microfluidic diffusional sizing",
+      "exposure": "Same antibodies and study as the monomer group. Short peptide structures are used for the historical scores; these do not encode fibril state. Comparisons describe point estimates.",
+      "kd_nM": {"3D6": 0.32, "ch-gantenerumab": 29, "ch-aducanumab": 1.5},
+      "not_detected": ["m266"]
+    }
+  ],
+  "unscored_antibodies": {"m266": "No frozen score for parental m266 in the historical panel."},
+  "historical_metadata_correction": {
+    "records": ["aducanumab_abeta1_11", "gantenerumab_abeta1_11"],
+    "affected_endpoint": "Arndt MST, 1800 nM and 97 nM respectively",
+    "verified_format": "Intact chimeric mAb and soluble Lys16-5-TAMRA Aβ1–16",
+    "source": "https://s3.amazonaws.com/pmc-oa-opendata/PMC5913127.1/41598_2018_24501_MOESM1_ESM.pdf",
+    "locator": "Supplementary methods pp. 3–4 and Figure S3"
+  }
+}

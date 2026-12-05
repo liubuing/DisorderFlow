@@ -1,0 +1,335 @@
+{
+  "source_commit": "50c9a2c3ee4c35515f1f7bbe134ed2fb0b675785",
+  "doi": "10.3389/fimmu.2025.1655893",
+  "source_archive_sha256": "531098c293665186ebe36cef114646d5eaaec1842dd63cb2d351d137e4c2331d",
+  "classification": "external retrospective measurement and input-coverage audit",
+  "fibril_binding": {
+    "unit": "nM antibody, apparent EC50 for binding to immobilized human Aβ fibrils",
+    "assay": "IgG1, microsphere flow cytometry; two independent dose-response fits",
+    "doses_per_curve": 8,
+    "curves": 16,
+    "rows": {
+      "97": {
+        "role": "parent",
+        "reported_mean_nM": 4.733771985105429,
+        "reported_sample_sd_nM": 0.9254989164714947,
+        "refit_independent_replicates_nM": [
+          5.388198552247157,
+          4.079345496696332
+        ],
+        "absolute_mean_difference_nM": 3.936631554068981e-08,
+        "absolute_sd_difference_nM": 4.53147731560577e-08
+      },
+      "97A3": {
+        "role": "selected_variant",
+        "reported_mean_nM": 1.3078106654469586,
+        "reported_sample_sd_nM": 0.5472307656897514,
+        "refit_independent_replicates_nM": [
+          1.6947612351525627,
+          0.9208600805391018
+        ],
+        "absolute_mean_difference_nM": 7.601126172929185e-09,
+        "absolute_sd_difference_nM": 1.1294474466794213e-08
+      },
+      "97A5": {
+        "role": "selected_variant",
+        "reported_mean_nM": 0.9679458694589653,
+        "reported_sample_sd_nM": 0.5903641214709937,
+        "refit_independent_replicates_nM": [
+          1.385396296559786,
+          0.5504954038983034
+        ],
+        "absolute_mean_difference_nM": 1.922992065583884e-08,
+        "absolute_sd_difference_nM": 3.865135755898308e-08
+      },
+      "97A7": {
+        "role": "selected_variant",
+        "reported_mean_nM": 0.3761589363606532,
+        "reported_sample_sd_nM": 0.13106161463502033,
+        "refit_independent_replicates_nM": [
+          0.4688334897586867,
+          0.2834843772568528
+        ],
+        "absolute_mean_difference_nM": 2.8528834294938576e-09,
+        "absolute_sd_difference_nM": 2.9806529466824827e-10
+      },
+      "97A34": {
+        "role": "selected_variant",
+        "reported_mean_nM": 0.21671816196179394,
+        "reported_sample_sd_nM": 0.08216798454906023,
+        "refit_independent_replicates_nM": [
+          0.27481971029690516,
+          0.15861662234394958
+        ],
+        "absolute_mean_difference_nM": 4.3586334264045234e-09,
+        "absolute_sd_difference_nM": 6.9372914773824235e-09
+      },
+      "97A35": {
+        "role": "selected_variant",
+        "reported_mean_nM": 1.4183375479577967,
+        "reported_sample_sd_nM": 0.22875454173616086,
+        "refit_independent_replicates_nM": [
+          1.5800913858498122,
+          1.2565836583125163
+        ],
+        "absolute_mean_difference_nM": 2.587663239239646e-08,
+        "absolute_sd_difference_nM": 3.3828288892312486e-08
+      },
+      "aducanumab": {
+        "role": "clinical_control",
+        "reported_mean_nM": 0.7393122315069391,
+        "reported_sample_sd_nM": 0.21483957458200917,
+        "refit_independent_replicates_nM": [
+          0.891226709090073,
+          0.5873977427265161
+        ],
+        "absolute_mean_difference_nM": 5.598644658988405e-09,
+        "absolute_sd_difference_nM": 5.214543868925503e-08
+      },
+      "crenezumab": {
+        "role": "clinical_control",
+        "reported_mean_nM": 6.808818656831366,
+        "reported_sample_sd_nM": 0.1665134200062197,
+        "refit_independent_replicates_nM": [
+          6.926561407955683,
+          6.691075740452494
+        ],
+        "absolute_mean_difference_nM": 8.262727746455312e-08,
+        "absolute_sd_difference_nM": 9.23575260991516e-08
+      }
+    },
+    "within_family_pair_count": 15,
+    "within_family_replicate_order_reversals": [
+      [
+        "97A3",
+        "97A35"
+      ]
+    ]
+  },
+  "other_measured_endpoints": {
+    "97_maturation_monomer_competition.xlsx": {
+      "endpoint": "percent antibody bound in competition",
+      "clone_columns": [
+        "97 WT",
+        "97A3",
+        "97A5",
+        "97A7",
+        "97A34",
+        "97A35",
+        "aducanumab",
+        "crenezumab"
+      ],
+      "included_in_fibril_ranking": false
+    },
+    "97_maturation_SMP_binding.xlsx": {
+      "endpoint": "non-specific binding readout",
+      "clone_columns": [
+        "97 WT",
+        "97A3",
+        "97A5",
+        "97A7",
+        "97A34",
+        "97A35",
+        "aducanumab",
+        "crenezumab",
+        "emibetuzumab",
+        "elotuzumab"
+      ],
+      "included_in_fibril_ranking": false
+    }
+  },
+  "screening_vs_measurement": {
+    "scope": "Five author-selected variants, compared to their separate bead-based IgG EC50 fits. WT is listed as a reference but excluded from all correlations; the two clinical controls are outside this screening library. This is descriptive, conditional on selection.",
+    "input": "Figure-S8.ipynb cached cell 4 (PSERM at displayed precision); clone_names.csv, Figure-3-Fits.csv and two replicate NGS frequency/count tables. Global enrichment is log2(R6 or R7 / R2); local enrichment is log2(round / previous round).",
+    "post_filter_sequence_count_for_frequency_denominators": 8548,
+    "observed_order_lower_EC50_first": [
+      "97A34",
+      "97A7",
+      "97A5",
+      "97A3",
+      "97A35"
+    ],
+    "rows": {
+      "97A3": {
+        "EC50_nM": 1.3078106654469586,
+        "R6": {
+          "pserm": 2.780295,
+          "frequency": 0.0019797597534785645,
+          "global_enrichment": 5.234629946839849,
+          "local_enrichment": 0.9205548450767391
+        },
+        "R7": {
+          "pserm": 7.609858,
+          "frequency": 0.006762202192503011,
+          "global_enrichment": 7.0067977329308455,
+          "local_enrichment": 1.7721677860909963
+        }
+      },
+      "97A5": {
+        "EC50_nM": 0.9679458694589653,
+        "R6": {
+          "pserm": 0.870239,
+          "frequency": 3.4049922049999877e-06,
+          "global_enrichment": 0.6510846319309714,
+          "local_enrichment": 1.1633614426828318
+        },
+        "R7": {
+          "pserm": 1.583418,
+          "frequency": 1.2265179309255764e-05,
+          "global_enrichment": 2.4999295566678548,
+          "local_enrichment": 1.8488449247368834
+        }
+      },
+      "97A7": {
+        "EC50_nM": 0.3761589363606532,
+        "R6": {
+          "pserm": 0.792741,
+          "frequency": 8.269266783571398e-06,
+          "global_enrichment": 1.609264456236344,
+          "local_enrichment": 2.028431862596723
+        },
+        "R7": {
+          "pserm": 1.49274,
+          "frequency": 1.1754130171370107e-05,
+          "global_enrichment": 2.1166009171163487,
+          "local_enrichment": 0.5073364608800046
+        }
+      },
+      "97A34": {
+        "EC50_nM": 0.21671816196179394,
+        "R6": {
+          "pserm": 1.5488,
+          "frequency": 9.728549157142822e-06,
+          "global_enrichment": -3.6481233864563074,
+          "local_enrichment": 1.2628971162337463
+        },
+        "R7": {
+          "pserm": 2.28972,
+          "frequency": 4.343917672028083e-05,
+          "global_enrichment": -1.489423199132637,
+          "local_enrichment": 2.158700187323671
+        }
+      },
+      "97A35": {
+        "EC50_nM": 1.4183375479577967,
+        "R6": {
+          "pserm": 1.187551,
+          "frequency": 9.242121699285681e-06,
+          "global_enrichment": -2.5521989664577722,
+          "local_enrichment": 1.018971533347657
+        },
+        "R7": {
+          "pserm": 1.561958,
+          "frequency": 4.241707844450952e-05,
+          "global_enrichment": -0.3538497024811014,
+          "local_enrichment": 2.1983492639766706
+        }
+      },
+      "97": {
+        "EC50_nM": 4.733771985105429,
+        "R6": {
+          "pserm": -0.002295,
+          "frequency": 0.9456723765143095,
+          "global_enrichment": 0.05724845057309879,
+          "local_enrichment": -0.009909434211802839
+        },
+        "R7": {
+          "pserm": -0.102485,
+          "frequency": 0.9114254744707958,
+          "global_enrichment": 0.004032689616973699,
+          "local_enrichment": -0.05321576095612514
+        }
+      }
+    },
+    "five_variant_comparisons": {
+      "R6": {
+        "pserm": {
+          "spearman_vs_stronger_binding": -0.19999999999999998,
+          "concordant_pairs": 4,
+          "tied_pairs": 0,
+          "total_pairs": 10,
+          "highest_scoring": [
+            "97A3"
+          ]
+        },
+        "frequency": {
+          "spearman_vs_stronger_binding": -0.09999999999999999,
+          "concordant_pairs": 5,
+          "tied_pairs": 0,
+          "total_pairs": 10,
+          "highest_scoring": [
+            "97A3"
+          ]
+        },
+        "global_enrichment": {
+          "spearman_vs_stronger_binding": -0.3,
+          "concordant_pairs": 4,
+          "tied_pairs": 0,
+          "total_pairs": 10,
+          "highest_scoring": [
+            "97A3"
+          ]
+        },
+        "local_enrichment": {
+          "spearman_vs_stronger_binding": 0.7999999999999999,
+          "concordant_pairs": 8,
+          "tied_pairs": 0,
+          "total_pairs": 10,
+          "highest_scoring": [
+            "97A7"
+          ]
+        }
+      },
+      "R7": {
+        "pserm": {
+          "spearman_vs_stronger_binding": 0.0,
+          "concordant_pairs": 5,
+          "tied_pairs": 0,
+          "total_pairs": 10,
+          "highest_scoring": [
+            "97A3"
+          ]
+        },
+        "frequency": {
+          "spearman_vs_stronger_binding": -0.19999999999999998,
+          "concordant_pairs": 4,
+          "tied_pairs": 0,
+          "total_pairs": 10,
+          "highest_scoring": [
+            "97A3"
+          ]
+        },
+        "global_enrichment": {
+          "spearman_vs_stronger_binding": -0.39999999999999997,
+          "concordant_pairs": 3,
+          "tied_pairs": 0,
+          "total_pairs": 10,
+          "highest_scoring": [
+            "97A3"
+          ]
+        },
+        "local_enrichment": {
+          "spearman_vs_stronger_binding": -0.3,
+          "concordant_pairs": 4,
+          "tied_pairs": 0,
+          "total_pairs": 10,
+          "highest_scoring": [
+            "97A35"
+          ]
+        }
+      }
+    }
+  },
+  "applicability": {
+    "varied_regions": [
+      "H1",
+      "L2"
+    ],
+    "H3_varied": false,
+    "author_archive_coordinate_files": [],
+    "fixed_parent_H3_composition": "identical across the six family members",
+    "fixed_parent_H3_contacts": "would tie for any shared valid geometry; no matched coordinates supplied or scores computed",
+    "replication_of_modified_peptide_SPR_result": "not evaluable",
+    "new_4HIX_blind_measurements": 0
+  }
+}

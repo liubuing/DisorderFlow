@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "purpose": "Prospective fixed-budget comparison of two locked within-target research rankers",
+  "cohorts": {
+    "d44": "New single-substitution variants on the same D44.1 background, same lysozyme and comparable Binder readout as development",
+    "trast_h3": "New 11-residue H3 variants on the same trastuzumab background, HER2 and comparable Binder readout as development"
+  },
+  "population": "Enroll a complete independent batch before its assay outcomes are known. Candidate eligibility and inclusion must be independent of both model scores.",
+  "blinding": "The measurement team receives coded samples and keeps the outcome key. An independent custodian retains the printed registration SHA-256 before outcomes become available. The registration command checks known development IDs; the custodian checks batch provenance and external exposure.",
+  "feature_input": "CSV columns variant_id and the exact frozen baseline_plus_structure feature names for this cohort. Use the same feature definitions as the development data.",
+  "outcome_input": "After registration, provide variant_id,binder for the entire batch. Higher measured Binder ranks higher within this assay. Missing, censored or failed measurements do not count as numeric zero; incomplete ascertainment leaves the recall endpoint pending.",
+  "selection": "Each arm receives ceil(n/5) slots. Compare with the same number of true top measured variants. Average ties at the boundary on both axes.",
+  "arms": ["sequence_baseline", "baseline_plus_structure"],
+  "primary": "Paired difference in top-20-percent recall, baseline_plus_structure minus sequence_baseline, evaluated within each new batch",
+  "comparator": "Uniform random expected recall = ceil(n/5) / n",
+  "decision": "One batch provides a descriptive comparison. Require independent replication and a positive lower 95% confidence bound for the gain over both comparators across independent batches before considering automatic recommendation.",
+  "scope": "Within-target screening only. No automatic promotion or probability-of-binding estimate. Historical tail-transfer data and the 437-variant evaluation are development history, never blind evidence here."
+}

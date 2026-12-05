@@ -1,0 +1,346 @@
+{
+  "scope": "Retrospective within-assay ordering of published positive measurements. Groups can share antibodies; no pooled accuracy or binder classification.",
+  "snapshot_sha256": "dc85965472ca6289a8cb1e3944576bedc28faf0432b622d3588e06b4b190a514",
+  "measurements_sha256": "53566db921a71fb7a360a89f49b72469cf440480a303c45917a245d054c3b450",
+  "distinct_scored_antibodies": 6,
+  "structures": {
+    "12A11": {
+      "pdb": "3IFL",
+      "heavy_chain": "H",
+      "antigen_chain": "P",
+      "contacts_lt_8A": 3,
+      "h3_verified_by": "anarcii+fr4_agree"
+    },
+    "12B4": {
+      "pdb": "3IFP",
+      "heavy_chain": "A",
+      "antigen_chain": "Q",
+      "contacts_lt_8A": 5,
+      "h3_verified_by": "anarcii+fr4_agree"
+    },
+    "10D5": {
+      "pdb": "3IFO",
+      "heavy_chain": "A",
+      "antigen_chain": "Q",
+      "contacts_lt_8A": 5,
+      "h3_verified_by": "anarcii+fr4_agree"
+    },
+    "3D6": {
+      "pdb": "4ONG",
+      "heavy_chain": "H",
+      "antigen_chain": "P",
+      "contacts_lt_8A": 6,
+      "h3_verified_by": "anarcii+fr4_agree"
+    },
+    "ch-gantenerumab": {
+      "pdb": "5CSZ",
+      "heavy_chain": "H",
+      "antigen_chain": "D",
+      "contacts_lt_8A": 16,
+      "h3_verified_by": "anarcii+fr4_agree"
+    },
+    "ch-aducanumab": {
+      "pdb": "6CO3",
+      "heavy_chain": "H",
+      "antigen_chain": "Q",
+      "contacts_lt_8A": 4,
+      "h3_verified_by": "anarcii+fr4_agree"
+    }
+  },
+  "groups": {
+    "basi_1_10": {
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2823416/#T1",
+      "assay": "Intact antibodies, immobilized biotinylated Aβ1–10, bivalent SPR fit",
+      "measured_kd_nM_scored_subset": {
+        "12A11": 8.4,
+        "12B4": 24.5,
+        "10D5": 54.5
+      },
+      "excluded_missing_score": [],
+      "measured_order_strongest_first_in_subset": [
+        "12A11",
+        "12B4",
+        "10D5"
+      ],
+      "strongest_reported_point_in_entire_assay": "12A11",
+      "arms": {
+        "composition": {
+          "scores": {
+            "12A11": 6.602109098771888,
+            "12B4": 5.91118730772186,
+            "10D5": 7.068697534706415
+          },
+          "descending_score_order": [
+            "10D5",
+            "12A11",
+            "12B4"
+          ],
+          "pair_counts": {
+            "concordant": 1,
+            "discordant": 2,
+            "tied": 0
+          },
+          "spearman_vs_stronger_binding": -0.5
+        },
+        "partner_blind": {
+          "scores": {
+            "12A11": 4.810229622850171,
+            "12B4": 5.902166452039704,
+            "10D5": 7.1762534993262825
+          },
+          "descending_score_order": [
+            "10D5",
+            "12B4",
+            "12A11"
+          ],
+          "pair_counts": {
+            "concordant": 0,
+            "discordant": 3,
+            "tied": 0
+          },
+          "spearman_vs_stronger_binding": -1.0
+        },
+        "typed_contacts": {
+          "scores": {
+            "12A11": 0.4301875439321856,
+            "12B4": 9.608301392502964,
+            "10D5": 5.71612622060057
+          },
+          "descending_score_order": [
+            "12B4",
+            "10D5",
+            "12A11"
+          ],
+          "pair_counts": {
+            "concordant": 1,
+            "discordant": 2,
+            "tied": 0
+          },
+          "spearman_vs_stronger_binding": -0.5
+        }
+      }
+    },
+    "arndt_1_40": {
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5913127/#Tab2",
+      "assay": "Fab fragments, immobilized C-terminally biotinylated Aβ1–40, SPR",
+      "measured_kd_nM_scored_subset": {
+        "3D6": 1.1,
+        "ch-gantenerumab": 23,
+        "ch-aducanumab": 9000
+      },
+      "excluded_missing_score": [
+        "m266"
+      ],
+      "measured_order_strongest_first_in_subset": [
+        "3D6",
+        "ch-gantenerumab",
+        "ch-aducanumab"
+      ],
+      "strongest_reported_point_in_entire_assay": "3D6",
+      "arms": {
+        "composition": {
+          "scores": {
+            "3D6": 6.678596926732161,
+            "ch-gantenerumab": 6.292769453252432,
+            "ch-aducanumab": 6.216809030332429
+          },
+          "descending_score_order": [
+            "3D6",
+            "ch-gantenerumab",
+            "ch-aducanumab"
+          ],
+          "pair_counts": {
+            "concordant": 3,
+            "discordant": 0,
+            "tied": 0
+          },
+          "spearman_vs_stronger_binding": 1.0
+        },
+        "partner_blind": {
+          "scores": {
+            "3D6": 7.191392241818478,
+            "ch-gantenerumab": 6.688116876814722,
+            "ch-aducanumab": 5.904789943723368
+          },
+          "descending_score_order": [
+            "3D6",
+            "ch-gantenerumab",
+            "ch-aducanumab"
+          ],
+          "pair_counts": {
+            "concordant": 3,
+            "discordant": 0,
+            "tied": 0
+          },
+          "spearman_vs_stronger_binding": 1.0
+        },
+        "typed_contacts": {
+          "scores": {
+            "3D6": 6.939287139136597,
+            "ch-gantenerumab": 6.662077749984967,
+            "ch-aducanumab": 6.306617510412233
+          },
+          "descending_score_order": [
+            "3D6",
+            "ch-gantenerumab",
+            "ch-aducanumab"
+          ],
+          "pair_counts": {
+            "concordant": 3,
+            "discordant": 0,
+            "tied": 0
+          },
+          "spearman_vs_stronger_binding": 1.0
+        }
+      }
+    },
+    "linse_42_monomer": {
+      "source": "https://www.nature.com/articles/s41594-020-0505-6#Tab1",
+      "assay": "Murine/chimeric IgG, Aβ42 monomer, solution microfluidic diffusional sizing",
+      "measured_kd_nM_scored_subset": {
+        "3D6": 36,
+        "ch-gantenerumab": 490,
+        "ch-aducanumab": 9200
+      },
+      "excluded_missing_score": [
+        "m266"
+      ],
+      "measured_order_strongest_first_in_subset": [
+        "3D6",
+        "ch-gantenerumab",
+        "ch-aducanumab"
+      ],
+      "strongest_reported_point_in_entire_assay": "m266",
+      "arms": {
+        "composition": {
+          "scores": {
+            "3D6": 6.678596926732161,
+            "ch-gantenerumab": 6.292769453252432,
+            "ch-aducanumab": 6.216809030332429
+          },
+          "descending_score_order": [
+            "3D6",
+            "ch-gantenerumab",
+            "ch-aducanumab"
+          ],
+          "pair_counts": {
+            "concordant": 3,
+            "discordant": 0,
+            "tied": 0
+          },
+          "spearman_vs_stronger_binding": 1.0
+        },
+        "partner_blind": {
+          "scores": {
+            "3D6": 7.191392241818478,
+            "ch-gantenerumab": 6.688116876814722,
+            "ch-aducanumab": 5.904789943723368
+          },
+          "descending_score_order": [
+            "3D6",
+            "ch-gantenerumab",
+            "ch-aducanumab"
+          ],
+          "pair_counts": {
+            "concordant": 3,
+            "discordant": 0,
+            "tied": 0
+          },
+          "spearman_vs_stronger_binding": 1.0
+        },
+        "typed_contacts": {
+          "scores": {
+            "3D6": 6.939287139136597,
+            "ch-gantenerumab": 6.662077749984967,
+            "ch-aducanumab": 6.306617510412233
+          },
+          "descending_score_order": [
+            "3D6",
+            "ch-gantenerumab",
+            "ch-aducanumab"
+          ],
+          "pair_counts": {
+            "concordant": 3,
+            "discordant": 0,
+            "tied": 0
+          },
+          "spearman_vs_stronger_binding": 1.0
+        }
+      }
+    },
+    "linse_42_fibril": {
+      "source": "https://www.nature.com/articles/s41594-020-0505-6#Tab1",
+      "assay": "Same IgGs, Aβ42 fibrils, solution microfluidic diffusional sizing",
+      "measured_kd_nM_scored_subset": {
+        "3D6": 0.32,
+        "ch-gantenerumab": 29,
+        "ch-aducanumab": 1.5
+      },
+      "excluded_missing_score": [
+        "m266"
+      ],
+      "measured_order_strongest_first_in_subset": [
+        "3D6",
+        "ch-aducanumab",
+        "ch-gantenerumab"
+      ],
+      "strongest_reported_point_in_entire_assay": "3D6",
+      "arms": {
+        "composition": {
+          "scores": {
+            "3D6": 6.678596926732161,
+            "ch-gantenerumab": 6.292769453252432,
+            "ch-aducanumab": 6.216809030332429
+          },
+          "descending_score_order": [
+            "3D6",
+            "ch-gantenerumab",
+            "ch-aducanumab"
+          ],
+          "pair_counts": {
+            "concordant": 2,
+            "discordant": 1,
+            "tied": 0
+          },
+          "spearman_vs_stronger_binding": 0.5
+        },
+        "partner_blind": {
+          "scores": {
+            "3D6": 7.191392241818478,
+            "ch-gantenerumab": 6.688116876814722,
+            "ch-aducanumab": 5.904789943723368
+          },
+          "descending_score_order": [
+            "3D6",
+            "ch-gantenerumab",
+            "ch-aducanumab"
+          ],
+          "pair_counts": {
+            "concordant": 2,
+            "discordant": 1,
+            "tied": 0
+          },
+          "spearman_vs_stronger_binding": 0.5
+        },
+        "typed_contacts": {
+          "scores": {
+            "3D6": 6.939287139136597,
+            "ch-gantenerumab": 6.662077749984967,
+            "ch-aducanumab": 6.306617510412233
+          },
+          "descending_score_order": [
+            "3D6",
+            "ch-gantenerumab",
+            "ch-aducanumab"
+          ],
+          "pair_counts": {
+            "concordant": 2,
+            "discordant": 1,
+            "tied": 0
+          },
+          "spearman_vs_stronger_binding": 0.5
+        }
+      }
+    }
+  }
+}
