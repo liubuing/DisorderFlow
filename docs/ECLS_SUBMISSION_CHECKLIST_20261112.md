@@ -1,5 +1,13 @@
 # ECLS cross-architecture manuscript: submission checklist
 
+> **SUPERSEDED (noted 2026-12-05).** This checklist was written for the
+> standalone cross-architecture manuscript. That draft was integrated into
+> the unified ECLS manuscript on 2026-11-17 and is not a separate
+> submission, so the journal-choice, companion-disclosure and TODO items
+> below no longer apply. The scientific-content rows remain an accurate
+> index of the cross-architecture results, and the author-declaration items
+> carry over to `release/ecls_v1/submission_metadata.json`.
+
 Date: 2026-11-12. Local manuscript:
 `publication/ecls_cross_arch_manuscript_draft_v1.md`.
 Cover letter: `publication/ecls_cross_arch_cover_letter.md`.

@@ -10,7 +10,7 @@
 #   be reopened. "More analysis of the same data" is not such a condition.
 
 schema_version: 1
-updated: "2026-11-11"
+updated: "2026-12-05"
 registry_owner: "research lead"
 related:
   - docs/EVIDENCE_REGISTRY.yml
@@ -173,3 +173,98 @@ entries:
       New experimental data, a different matching criterion that is
       preregistered before looking at labels, or a different target class.
     citation_rule: "Pair the 'large negative pool' count with the '1/200 assembly' result; never quote one alone."
+
+  - id: cr9114_h3_panel_transfer
+    title: H3-antigen contact features do not transfer to the CR9114 panel
+    status: terminal_negative
+    claim_forbidden: >
+      The target-conditioned H3-antigen contact ranker, or H3 composition
+      alone, recovers strong CR9114 variants from a germline-heavy H3 library.
+    evidence:
+      - results/target_conditioned_cr9114_v1/evaluation.json
+      - docs/CR9114_H3_PANEL_PREREG_V1.md
+      - results/cr9114_representation_coverage_v1/NEXT_STEPS_20261119.md
+    key_numbers:
+      n: 437
+      k: 88
+      recall_at_k_typed_contacts: 0.068182
+      recall_at_k_partner_blind: 0.022727
+      recall_at_k_composition: 0.0
+      recall_at_k_class_baseline: 0.410628
+      random_expected_recall: 0.201373
+      typed_minus_class_baseline: -0.342446
+      typed_minus_class_baseline_ci95: [-0.416049, -0.260754]
+    why_it_failed: >
+      Every preregistered arm is below random expectation and far below the
+      "all weaker than WT" class baseline. With a fixed 4FQI backbone and a
+      C-alpha contact cutoff of 8 A, only 4 H3-antigen edges covering 3 of 14
+      H3 positions exist; 158 of 206 single mutants share the WT contact
+      vector, and the 20 contact columns active on the target panel are
+      constant in training.
+    what_would_change_it: >
+      A representation with better coverage and fewer collisions that also
+      improves grouped hold-out ranking on the exposed panel, followed by a
+      frozen one-shot evaluation on a panel never touched during development.
+      Restoring the main result by flipping scores, retuning the contact
+      cutoff or dropping difficult mutants is forbidden.
+    citation_rule: "Cite as a frozen preregistered negative; report the class baseline beside every recall."
+
+  - id: abeta_within_study_ranking
+    title: Typed H3-antigen contacts do not out-rank H3 composition within amyloid-beta assays
+    status: exhausted_with_existing_data
+    claim_forbidden: >
+      Contact-typed scoring orders anti-amyloid-beta antibodies by measured
+      affinity better than H3 amino-acid composition.
+    evidence:
+      - experiments/abeta_within_study_rank_v1/evaluation.json
+      - experiments/abeta_within_study_rank_v1/README.md
+      - results/screening_statistics_v1/evaluation.json
+    key_numbers:
+      n_scored_antibodies: 6
+      n_assay_groups: 4
+      pairs_per_group: 3
+      concordant_pairs_typed_contacts: [1, 3, 3, 2]
+      concordant_pairs_composition: [1, 3, 3, 2]
+      concordant_pairs_partner_blind: [0, 3, 3, 2]
+      min_holm6_p_over_six_comparisons: 0.303897
+    why_it_failed: >
+      Inside each single assay the typed-contact arm ties composition in all
+      four groups; in the Basi group the strongest measured antibody (12A11,
+      8.4 nM) is ranked last. Gantenerumab and aducanumab swap order between
+      the Linse monomer and fibril measurements, which one set of
+      short-peptide structure scores cannot represent. Cross-study pooling is
+      not allowed because the groups share antibodies and assay formats.
+    what_would_change_it: >
+      Composition-controlled, experimentally measured variants for one
+      scaffold and one epitope under one assay format, for example the
+      registered 21-code 4HIX blind sample once measured. Re-scoring the same
+      six antibodies is not a new test.
+    citation_rule: "Report per assay group only; never quote a pooled accuracy across groups."
+
+  - id: antigen_swap_adapter
+    title: The antigen-swap adapter does not reach its preregistered gate
+    status: preregistered_fail
+    claim_forbidden: >
+      The antigen-swap adapter is an improved antigen-conditioned designer,
+      or improves H3 recovery by reading the swapped antigen beyond what the
+      frozen base model already carries.
+    evidence: experiments/antigen_swap_v1/README.md
+    key_numbers:
+      pass_sign_accuracy_min: 0.6
+      v1_sign_accuracy: 0.556
+      v1_ci95: [0.455, 0.695]
+      v4_sign_accuracy: 0.521
+      v4_ci95: [0.427, 0.647]
+      frozen_base_donor_swap_sign: 0.718
+      frozen_base_permutation_sign: 0.748
+    why_it_failed: >
+      The adapter's recovery gain is sequence-only: a no-antigen control
+      matches it, its swap signal does not reproduce after the loss refactor,
+      and its delta is essentially uncorrelated with the base signal. The
+      frozen complex-aware ProteinMPNN base already carries family-level
+      antigen signal that the adapter does not improve.
+    what_would_change_it: >
+      A new mechanism, a new preregistration and an unexposed test set, for
+      example a different frozen base or structure-based pair features. More
+      epochs or more donors on the same split are not a new test.
+    citation_rule: "Cite as a preregistered negative for the antigen-conditioning branch."

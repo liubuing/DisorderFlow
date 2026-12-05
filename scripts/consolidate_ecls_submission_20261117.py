@@ -277,7 +277,9 @@ These checks do not enlarge the primary inference unit count or modify the origi
     write("release/ecls_v1/CLAIM_EVIDENCE_MAP.md", claim_map)
     cover = (ROOT/"publication/Cover_Letter_Bioinformatics.md").read_text(encoding="utf-8")
     cover = cover.replace("Author-review draft, 3 October 2026.", "Unified author-review draft, 17 November 2026.")
-    cover = cover.replace("The manuscript also reports a failed universal candidate-reranking gate", "The unified manuscript adds AntiFold replication on the same 15-cluster panel, a complete homology-filtered three-seed M3 scale curve (2/3 gate passes at epoch 10; 1/3 at epoch 20), and a separate 508-variant public-data retrospective with near-zero M3 affinity correlations. The former cross-architecture companion draft is integrated here and is not an additional submission. The manuscript also reports a failed universal candidate-reranking gate")
+    # Idempotent: a second run used to prepend the integration paragraph again.
+    if "The unified manuscript adds AntiFold replication" not in cover:
+        cover = cover.replace("The manuscript also reports a failed universal candidate-reranking gate", "The unified manuscript adds AntiFold replication on the same 15-cluster panel, a complete homology-filtered three-seed M3 scale curve (2/3 gate passes at epoch 10; 1/3 at epoch 20), and a separate 508-variant public-data retrospective with near-zero M3 affinity correlations. The former cross-architecture companion draft is integrated here and is not an additional submission. The manuscript also reports a failed universal candidate-reranking gate")
     write("publication/Cover_Letter_Bioinformatics.md", cover)
     for p, before in hashes.items():
         assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest() == before, p

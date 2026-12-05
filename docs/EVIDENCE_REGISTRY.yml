@@ -12,7 +12,7 @@
 #   claim.
 
 schema_version: 1
-updated: "2026-11-11"
+updated: "2026-12-05"
 maintainer_note: >
   This registry is intentionally conservative. Where a number exists only in a
   development report and not in a frozen JSON, the source is marked as a report
@@ -274,6 +274,254 @@ claims:
       endpoint: AF2 ipTM / PRODIGY (not binding)
     source: INTEGRATIVE_ANALYSIS.md
     note: Endpoint is AF2, not an experimental binding measurement.
+
+  ecls_cross_arch_m2:
+    status: development_replication
+    canonical:
+      n_records: 31
+      n_inference_units: 15
+      mean_advantage: 0.306928
+      median_advantage: 0.308123
+      bootstrap_mean_ci95: [0.124085, 0.497105]
+      positive_fraction: 0.8
+      criteria_passed: 4
+      criteria_total: 4
+    source: results/ecls_cross_arch_v1/decision_m2.json
+    forbidden_claims:
+      - exposure-controlled replication
+      - binding or affinity
+    note: >
+      AntiFold zero-shot on the same 31 records / 15 clusters. A same-panel
+      cross-architecture test, not an exposure control; the AntiFold training
+      exposure is not characterised here. Decision status "replication".
+
+  ecls_cross_arch_m3_seeds:
+    status: development_partial_seed_dependent
+    canonical:
+      n_seeds: 3
+      epoch10_means: [0.188379, 0.200147, 0.013169]
+      epoch10_gate_passes: 2
+      epoch20_means: [0.125565, 0.24565, -0.020475]
+      epoch20_gate_passes: 1
+      scale_curve_cells_complete: 15
+    source: results/ecls_cross_arch_v1/decision_m3_seeds.json
+    forbidden_claims:
+      - robust training-scale trend
+      - binding or affinity
+    note: >
+      From-scratch arm on the pre-2021 SAbDab set; decision status
+      "partial_seed_dependent_replication". Seed 20261113 is null at every
+      epoch. docs/ECLS_SCALE_CURVE_20261111.md describes these seed runs as the
+      homology-filtered training run, while docs/ECLS_CROSS_ARCH_STATUS_20261111.md
+      labels the same row "from-scratch, 4,506 PDBs"; the research lead should
+      confirm which training set the seed arm used.
+
+  ecls_aayl_m3_endpoint:
+    status: development_retrospective_null
+    canonical:
+      n_variants: 508
+      AAYL49_n: 281
+      AAYL49_spearman: 0.009413
+      AAYL51_n: 227
+      AAYL51_spearman: -0.001576
+    source: results/ecls_cross_arch_v1/decision_aayl_m3.json
+    note: >
+      AlphaSeq-estimated Kd and AF3-predicted parent structures; one antigen,
+      two lineages, unblinded retrospective. Decision status
+      "null_no_affinity_ranking".
+
+  cr9114_h3_panel_one_shot:
+    status: terminal_negative
+    canonical:
+      n: 437
+      k: 88
+      recall_at_k_composition: 0.0
+      recall_at_k_partner_blind: 0.022727
+      recall_at_k_typed_contacts: 0.068182
+      recall_at_k_class_baseline: 0.410628
+      random_expected_recall: 0.201373
+      typed_minus_class_baseline: -0.342446
+      typed_minus_class_baseline_ci95: [-0.416049, -0.260754]
+    source: results/target_conditioned_cr9114_v1/evaluation.json
+    forbidden_claims:
+      - cross-target affinity ranking
+      - binding or affinity
+    note: >
+      Frozen preregistered one-shot evaluation
+      (docs/CR9114_H3_PANEL_PREREG_V1.md). The panel is exposed: models
+      developed with its labels no longer qualify for independent validation
+      on it.
+
+  target_conditioned_ranker_aayl:
+    status: development_not_deployed
+    canonical:
+      AAYL49_n: 281
+      AAYL49_spearman_composition: -0.001117
+      AAYL49_spearman_composition_contact: 0.163713
+      AAYL49_top20_recall_composition_contact: 0.315789
+      AAYL49_random_expected_recall: 0.202847
+      AAYL51_n: 227
+      AAYL51_spearman_composition: -8.5e-05
+      AAYL51_spearman_composition_contact: 0.048293
+      AAYL51_top20_recall_composition_contact: 0.195652
+      AAYL51_random_expected_recall: 0.202643
+      deployed: false
+    source: results/target_conditioned_ranker_v1/evaluation.json
+    note: >
+      Grouped out-of-fold ridge arms on AAYL. One lineage shows a small gain
+      from C-alpha contact features over composition, the other none; the
+      ranker was not deployed. The partner-blind control is recorded in
+      results/target_conditioned_ranker_contact_control_v1/evaluation.json.
+
+  abeta_within_study_rank_v1:
+    status: retrospective_negative
+    canonical:
+      n_scored_antibodies: 6
+      n_assay_groups: 4
+      pairs_per_group: 3
+      concordant_pairs_composition: [1, 3, 3, 2]
+      concordant_pairs_partner_blind: [0, 3, 3, 2]
+      concordant_pairs_typed_contacts: [1, 3, 3, 2]
+    source: experiments/abeta_within_study_rank_v1/evaluation.json
+    note: >
+      Group order: Basi amyloid-beta 1-10 intact-IgG SPR; Arndt amyloid-beta
+      1-40 Fab SPR; Linse amyloid-beta 42 monomer; Linse amyloid-beta 42
+      fibril. Groups share antibodies and are never pooled; no total accuracy
+      is defined.
+
+  abeta_screening_statistics_v1:
+    status: posthoc_diagnostics
+    canonical:
+      strict_typed_contacts_spearman: 0.2
+      strict_typed_contacts_top20_recall: 0.0
+      expanded_typed_contacts_spearman: 0.478022
+      min_holm6_p_over_six_comparisons: 0.303897
+    source: results/screening_statistics_v1/evaluation.json
+    note: >
+      Exact permutation nulls with Holm adjustment across six arm/pool
+      comparisons. No comparison is significant; the smallest adjusted p-value
+      belongs to expanded typed contacts under the global uniform pair null.
+
+  desai_abeta_external_v1:
+    status: external_audit_not_applicable
+    canonical:
+      parent_mean_ec50_nM: 4.733772
+      best_variant_mean_ec50_nM: 0.216718
+      parent_over_best_variant_fold: 21.842987
+      within_family_pairs: 15
+      within_family_replicate_order_reversals: 1
+      pserm_spearman_round6: -0.2
+      pserm_spearman_round7: 0.0
+      local_enrichment_spearman_round6: 0.8
+      local_enrichment_spearman_round7: -0.3
+      H3_varied: false
+      new_4HIX_blind_measurements: 0
+    source: experiments/desai_abeta_external_v1/evaluation.json
+    note: >
+      Author archive reproduced to within 1e-6 nM. The six family members
+      share one H3 and vary only in H1 and L2, so the family is not an
+      independent ranking validation for H3-based scores. Screening
+      correlations describe the five author-selected variants only.
+
+  antigen_swap_v1:
+    status: preregistered_fail
+    canonical:
+      pass_sign_accuracy_min: 0.6
+      v1_sign_accuracy: 0.556
+      v1_ci95: [0.455, 0.695]
+      v4_sign_accuracy: 0.521
+      v4_ci95: [0.427, 0.647]
+      frozen_base_donor_swap_sign: 0.718
+      frozen_base_permutation_sign: 0.748
+    source: experiments/antigen_swap_v1/README.md
+    forbidden_claims:
+      - improved antigen-conditioned designer
+      - binding or affinity
+    note: >
+      The adapter's recovery gain is sequence-only: a no-antigen control
+      matches it and its swap signal did not reproduce. The frozen
+      complex-aware ProteinMPNN base carries family-level antigen signal that
+      the adapter does not improve. The README records the outcome as fail.
+
+  pae_v2_confidence_calibration:
+    status: preregistered_descriptive
+    canonical:
+      n_objects: 200
+      boltz2_pooled_auroc: 0.6013
+      boltz2_ci95: [0.5536, 0.7045]
+      boltz2_outcome: descriptive
+      af2_pooled_auroc: 0.5083
+      af2_ci95: [0.4338, 0.5815]
+      af2_outcome: "null"
+      chai1_pooled_auroc: 0.4872
+      chai1_ci95: [0.4174, 0.5448]
+      chai1_outcome: "null"
+    source: results/pae_v2_confcal_v1/decision.json
+    note: >
+      ipTM of three structure predictors against public AbBiBench binder
+      labels. Preregistered rule: pooled AUROC >= 0.70, CI lower > 0.60 and at
+      least 3 of 4 targets above 0.60 establish discrimination. No model
+      reached it.
+
+  assay_rank_within_target_v1:
+    status: development_only_exposed_assays
+    canonical:
+      d44_random_expected_recall: 0.201168
+      d44_recall_sequence: 0.398266
+      d44_recall_sequence_plus_structure: 0.408867
+      d44_recall_gain_vs_sequence: 0.010601
+      trast_h3_random_expected_recall: 0.205161
+      trast_h3_recall_sequence: 0.206667
+      trast_h3_recall_sequence_plus_structure: 0.257143
+      trast_h3_recall_gain_vs_sequence_mean_fold: 0.050476
+      trast_h3_recall_gain_vs_sequence_pooled_oof: -0.096774
+      blind_evaluation: false
+      deployed: false
+    source: results/assay_rank_within_target_v1/evaluation.json
+    note: >
+      Retrospective top-20% recall on previously exposed binding-score
+      libraries; mean-fold recall is the primary metric and the pooled
+      out-of-fold value is descriptive. The trastuzumab gain changes sign
+      between the two conventions. The blind protocol is locked
+      (results/assay_rank_blind_v1/model_lock.json) with no batch enrolled;
+      the lock also pins the out-of-fold table, which stays local because it
+      carries third-party per-record labels.
+
+  assay_tail_transfer_v1:
+    status: retrospective_development_only_previously_exposed_assays
+    canonical:
+      n_targets: 3
+      test_n_per_target: 50
+      mean_auroc_sequence: 0.2608
+      mean_auroc_sequence_plus_iptm: 0.390933
+      mean_auroc_raw_af2_iptm: 0.545067
+      mean_auroc_raw_boltz2_iptm: 0.653867
+      mean_auroc_raw_chai1_iptm: 0.468267
+      independent_blind_results: 0
+      automatic_candidate_selection: false
+    source: results/assay_tail_transfer_v1/summary.json
+    note: >
+      Both fitted arms sit below chance on held-out targets; the uncalibrated
+      Boltz-2 ipTM exceeds every fitted arm. No success threshold was
+      prespecified.
+
+  abeta_source_sample_registration:
+    status: registered_before_measurement
+    canonical:
+      designs: 18
+      proteinmpnn_drawn: 8
+      antifold_drawn: 10
+      identified_controls: 2
+      unassigned_control_slots: 1
+      results_at_registration: 0
+    source: results/abeta_source_sample_v1/registration.json
+    forbidden_claims:
+      - hit rate
+      - binding
+    note: >
+      Registered 2026-12-01 for the 4HIX source pools. The custodian sample
+      key is not published because the repository is public; the registration
+      pins its SHA-256. Measured returns: 0 of 18.
 
 # Values that were published once and later voided. Documents must either omit
 # them or carry an allowed marker near the hit.
