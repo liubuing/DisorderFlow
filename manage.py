@@ -13,6 +13,7 @@
   python manage.py config            显示当前配置
   python manage.py config --edit     在编辑器中打开配置
   python manage.py test              运行自检
+  python manage.py contracts         运行本机全量测试（含科学契约测试）
 """
 import os, sys, json, signal, time, yaml, subprocess, argparse
 from pathlib import Path
@@ -776,11 +777,41 @@ def cmd_test(args):
 
 
 # ═══════════════════════════════════════════
+def cmd_contracts(args):
+    """运行本机全量测试（含科学契约测试）"""
+    # CI 只执行纯 CPU 子集：tests/conftest.py 在没有本机冻结产物的干净检出上，
+    # 会把依赖这些产物的契约模块整体排除在收集之外。因此这些测试只能在本机运行。
+    env = {**os.environ, 'BFN_TEST_NO_GPU': '1'}
+    targets = args.targets or ['tests/']
+    cmd = [sys.executable, '-m', 'pytest', *targets, *args.pytest_args]
+    print(f"[*] 本机全量测试: {' '.join(cmd)}")
+    log_path = None
+    if not args.no_log:
+        log_dir = PROJECT_DIR / 'logs' / 'pytest_contracts'
+        log_dir.mkdir(parents=True, exist_ok=True)
+        log_path = log_dir / time.strftime('contracts_%Y%m%d_%H%M%S.txt')
+    proc = subprocess.Popen(cmd, cwd=str(PROJECT_DIR), env=env, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')
+    lines = []
+    for line in proc.stdout:
+        print(line, end='')
+        lines.append(line)
+    proc.wait()
+    if log_path is not None:
+        log_path.write_text(''.join(lines), encoding='utf-8')
+        print(f"[*] 日志: {log_path}")
+    if proc.returncode != 0:
+        print(f"[✗] pytest 退出码 {proc.returncode}")
+    else:
+        print("[✓] 测试全部通过")
+    raise SystemExit(proc.returncode)
+
+
 # CLI 入口
 # ═══════════════════════════════════════════
 
 def main():
-    # CLI 入口：start/stop/restart/status/batch/config/test 七个子命令；
+    # CLI 入口：start/stop/restart/status/batch/config/test/contracts 八个子命令；
     # 无参数时默认执行 start（保持旧行为兼容）
     parser = argparse.ArgumentParser(
         description='蛋白质序列设计平台 — 管理工具',
@@ -797,6 +828,8 @@ def main():
   python manage.py config               查看当前配置
   python manage.py config --edit        编辑配置文件
   python manage.py test                 运行环境自检
+  python manage.py contracts            运行本机全量测试（含科学契约测试）
+  python manage.py contracts tests/test_x.py -- -p no:cacheprovider
         """
     )
     sub = parser.add_subparsers(dest='command')
@@ -839,6 +872,12 @@ def main():
     # test
     sub.add_parser('test', help='环境自检')
 
+    # contracts
+    p_contracts = sub.add_parser('contracts', help='运行本机全量测试（含科学契约测试）')
+    p_contracts.add_argument('targets', nargs='*', help='测试路径，默认 tests/')
+    p_contracts.add_argument('pytest_args', nargs='*', help='传给 pytest 的选项，写在 -- 之后')
+    p_contracts.add_argument('--no-log', action='store_true', help='不写日志到 logs/pytest_contracts/')
+
     args = parser.parse_args()
 
     if args.command == 'start' or args.command is None:
@@ -855,6 +894,8 @@ def main():
         cmd_config(args)
     elif args.command == 'test':
         cmd_test(args)
+    elif args.command == 'contracts':
+        cmd_contracts(args)
 
 
 if __name__ == '__main__':

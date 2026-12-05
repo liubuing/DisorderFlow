@@ -228,6 +228,15 @@ D:\DisorderFlowRuntime\Python314\python.exe -m pytest `
 D:\DisorderFlowRuntime\Python314\python.exe -m pytest -q
 ```
 
+等价入口，会把完整输出写到 `logs/pytest_contracts/`：
+
+```powershell
+python manage.py contracts
+python manage.py contracts tests\test_flex_j0_contracts.py -- -p no:cacheprovider
+```
+
+CI 只执行纯 CPU 子集：`tests/conftest.py` 在没有本机冻结产物的干净检出上，把 35 个依赖这些产物的契约模块整体排除在收集之外。因此科学契约测试只能在本机运行，发布步骤之前先跑一次 `python manage.py contracts`。
+
 新增核心模块必须至少满足：
 
 - import/compile 成功；
