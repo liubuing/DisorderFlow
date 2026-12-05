@@ -1,0 +1,118 @@
+{
+  "classification": "diagnostic_not_confirmatory",
+  "scope": "post-hoc diagnostics after the frozen CR9114 evaluation; does not modify the frozen primary analysis or the ECLS conclusions",
+  "corrections_applied": {
+    "direction_baseline": "majority class 196/206 mutants weaker than WT = 0.9515",
+    "paired_delta_spearman": "identical to the within-207 Spearman (not independent); direction/magnitude only",
+    "near_duplicates": "206 single mutants retained for fine-ordering tests, not removed"
+  },
+  "label_direction": {
+    "aayl_endpoint_range": [
+      2.7110871486382377,
+      9.119433058735005
+    ],
+    "aayl_endpoint_mean": 7.005202792307925,
+    "cr9114_endpoint_range": [
+      5.0,
+      9.44490555142168
+    ],
+    "cr9114_endpoint_mean": 7.397277288509486,
+    "wt_endpoint": 9.28483264215154,
+    "orientation_check": "both endpoints are 9 - log10(KD in nM); higher = stronger; no sign bug",
+    "mutants_weaker_than_wt": 196,
+    "mutants_stronger_than_wt": 10,
+    "majority_direction_rate": 0.9514563106796117
+  },
+  "assay": {
+    "within_207_endpoint_sd": 0.974862371165495,
+    "within_207_endpoint_iqr": [
+      7.4934970749921295,
+      9.02617973688993
+    ],
+    "median_se_over_kd_all_437": 3.0217391304347827,
+    "paper_replicate_r": 0.61,
+    "paper_replicate_r_source": "recomputed from raw data per the authors public pipeline: log10-KD 0.61118 (2,148 pairs), expression 0.70841 (2,162 pairs); cited as 0.61 and 0.71",
+    "prediction_sd": {
+      "composition": 0.8240868067651018,
+      "partner_blind": 0.7715507046156376,
+      "typed_contacts": 1.5460584449604946
+    },
+    "measured_sd_437": 1.1850914340614969,
+    "direction_agreement_vs_majority": {
+      "composition": {
+        "observed": 0.3106796116504854,
+        "majority_baseline": 0.9514563106796117
+      },
+      "partner_blind": {
+        "observed": 0.38349514563106796,
+        "majority_baseline": 0.9514563106796117
+      },
+      "typed_contacts": {
+        "observed": 0.42718446601941745,
+        "majority_baseline": 0.9514563106796117
+      }
+    }
+  },
+  "structure": {
+    "contacts_total_4fqi": 4,
+    "contacting_h3_positions": [
+      4,
+      5,
+      6
+    ],
+    "contact_counts_per_position": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "antigen_length": 500,
+    "arm_prediction_collinearity": {
+      "composition_vs_typed": -0.04115797138903886,
+      "composition_vs_partner_blind": 0.7362079047813809,
+      "partner_blind_vs_typed": 0.3167712483213859
+    },
+    "spearman_pred_vs_express_within_207": {
+      "composition": 0.021717680988966415,
+      "partner_blind": 0.021608724667726578,
+      "typed_contacts": -0.12176935428150526
+    }
+  },
+  "permutation_null": {
+    "composition": {
+      "observed_within_207_rho": -0.48138847467319285,
+      "null_mean": 0.0013339074620814001,
+      "null_sd": 0.15164062345428472,
+      "null_p_one_sided_lower": 0.0
+    },
+    "partner_blind": {
+      "observed_within_207_rho": -0.21019731334579936,
+      "null_mean": -0.02100601224776509,
+      "null_sd": 0.1670308091548964,
+      "null_p_one_sided_lower": 0.16
+    },
+    "typed_contacts": {
+      "observed_within_207_rho": -0.0036993504066564773,
+      "null_mean": -0.012386021819995287,
+      "null_sd": 0.1487282453320938,
+      "null_p_one_sided_lower": 0.53
+    }
+  },
+  "input_digests": {
+    "pool": "3ad511968ce5e3e89a8f16f77b5842a916bf703cabe5601ff6027dec047531b0",
+    "manifest": "13ab451532394d4a8b8de1ae3e115ee523de522b03898e344cc62a59b95c570c",
+    "module": "b6977bcce0e87fcd0acb85c8ff88e98e96175c6387e1353b968803b00d866f62",
+    "v1_script": "23820d879847938787fe205bc2b780056cdd8a9f4f2c8e701e57faad2ccc6446"
+  },
+  "deployment": "research only"
+}

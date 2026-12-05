@@ -1,0 +1,219 @@
+{
+  "classification": "diagnostic_not_confirmatory",
+  "purpose": "is the contact-arm null caused by degenerate 4FQI/8A geometry?",
+  "frozen_reference": {
+    "4FQI_8A_recalls": {
+      "composition": 0.0,
+      "partner_blind": 0.022727272727272728,
+      "typed_contacts": 0.06818181818181818
+    },
+    "reproduced": {
+      "composition": true,
+      "partner_blind": true,
+      "typed_contacts": true
+    }
+  },
+  "variants": {
+    "4FQI_8A": {
+      "cutoff_A": 8.0,
+      "contact_edges": 4,
+      "contacting_h3_positions": [
+        4,
+        5,
+        6
+      ],
+      "arms": {
+        "composition": {
+          "recall_at_k": 0.0,
+          "within_207_spearman": -0.48138847467319285,
+          "within_207_recall_at_k": 0.023809523809523808,
+          "delta_direction_agreement": 0.3106796116504854
+        },
+        "partner_blind": {
+          "recall_at_k": 0.022727272727272728,
+          "within_207_spearman": -0.21019731334579936,
+          "within_207_recall_at_k": 0.023809523809523808,
+          "delta_direction_agreement": 0.38349514563106796
+        },
+        "typed_contacts": {
+          "recall_at_k": 0.06818181818181818,
+          "within_207_spearman": -0.0036993504066564773,
+          "within_207_recall_at_k": 0.11904761904761904,
+          "delta_direction_agreement": 0.42718446601941745
+        }
+      }
+    },
+    "4FQI_10A": {
+      "cutoff_A": 10.0,
+      "contact_edges": 18,
+      "contacting_h3_positions": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "arms": {
+        "composition": {
+          "recall_at_k": 0.0,
+          "within_207_spearman": -0.48138847467319285,
+          "within_207_recall_at_k": 0.023809523809523808,
+          "delta_direction_agreement": 0.3106796116504854
+        },
+        "partner_blind": {
+          "recall_at_k": 0.022727272727272728,
+          "within_207_spearman": -0.18349921274250697,
+          "within_207_recall_at_k": 0.023809523809523808,
+          "delta_direction_agreement": 0.38349514563106796
+        },
+        "typed_contacts": {
+          "recall_at_k": 0.022727272727272728,
+          "within_207_spearman": -0.08354808868035078,
+          "within_207_recall_at_k": 0.09523809523809523,
+          "delta_direction_agreement": 0.46601941747572817
+        }
+      }
+    },
+    "4FQI_12A": {
+      "cutoff_A": 12.0,
+      "contact_edges": 47,
+      "contacting_h3_positions": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "arms": {
+        "composition": {
+          "recall_at_k": 0.0,
+          "within_207_spearman": -0.48138847467319285,
+          "within_207_recall_at_k": 0.023809523809523808,
+          "delta_direction_agreement": 0.3106796116504854
+        },
+        "partner_blind": {
+          "recall_at_k": 0.0,
+          "within_207_spearman": -0.2039460532891148,
+          "within_207_recall_at_k": 0.11904761904761904,
+          "delta_direction_agreement": 0.35436893203883496
+        },
+        "typed_contacts": {
+          "recall_at_k": 0.0,
+          "within_207_spearman": -0.3382964459801619,
+          "within_207_recall_at_k": 0.0,
+          "delta_direction_agreement": 0.38349514563106796
+        }
+      }
+    },
+    "4FQY_8A": {
+      "cutoff_A": 8.0,
+      "contact_edges": 8,
+      "contacting_h3_positions": [
+        4,
+        5,
+        6
+      ],
+      "arms": {
+        "composition": {
+          "recall_at_k": 0.0,
+          "within_207_spearman": -0.48138847467319285,
+          "within_207_recall_at_k": 0.023809523809523808,
+          "delta_direction_agreement": 0.3106796116504854
+        },
+        "partner_blind": {
+          "recall_at_k": 0.022727272727272728,
+          "within_207_spearman": -0.21019731334579936,
+          "within_207_recall_at_k": 0.023809523809523808,
+          "delta_direction_agreement": 0.38349514563106796
+        },
+        "typed_contacts": {
+          "recall_at_k": 0.3522727272727273,
+          "within_207_spearman": 0.03607923652069365,
+          "within_207_recall_at_k": 0.11904761904761904,
+          "delta_direction_agreement": 0.5
+        }
+      }
+    },
+    "4FQY_10A": {
+      "cutoff_A": 10.0,
+      "contact_edges": 26,
+      "contacting_h3_positions": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "arms": {
+        "composition": {
+          "recall_at_k": 0.0,
+          "within_207_spearman": -0.48138847467319285,
+          "within_207_recall_at_k": 0.023809523809523808,
+          "delta_direction_agreement": 0.3106796116504854
+        },
+        "partner_blind": {
+          "recall_at_k": 0.022727272727272728,
+          "within_207_spearman": -0.19557339355652587,
+          "within_207_recall_at_k": 0.023809523809523808,
+          "delta_direction_agreement": 0.38349514563106796
+        },
+        "typed_contacts": {
+          "recall_at_k": 0.11363636363636363,
+          "within_207_spearman": 0.053885738369422224,
+          "within_207_recall_at_k": 0.07142857142857142,
+          "delta_direction_agreement": 0.5145631067961165
+        }
+      }
+    },
+    "4FQY_12A": {
+      "cutoff_A": 12.0,
+      "contact_edges": 53,
+      "contacting_h3_positions": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "arms": {
+        "composition": {
+          "recall_at_k": 0.0,
+          "within_207_spearman": -0.48138847467319285,
+          "within_207_recall_at_k": 0.023809523809523808,
+          "delta_direction_agreement": 0.3106796116504854
+        },
+        "partner_blind": {
+          "recall_at_k": 0.0,
+          "within_207_spearman": -0.21172500056628218,
+          "within_207_recall_at_k": 0.09523809523809523,
+          "delta_direction_agreement": 0.3640776699029126
+        },
+        "typed_contacts": {
+          "recall_at_k": 0.0,
+          "within_207_spearman": -0.31013304309083684,
+          "within_207_recall_at_k": 0.07142857142857142,
+          "delta_direction_agreement": 0.33495145631067963
+        }
+      }
+    }
+  },
+  "notes": [
+    "training and query geometry recomputed consistently per variant",
+    "composition arm is geometry-independent; included for completeness",
+    "chance recall 88/437 = 0.2014; class baseline 85/207 = 0.4106"
+  ],
+  "input_digests": {
+    "pool": "3ad511968ce5e3e89a8f16f77b5842a916bf703cabe5601ff6027dec047531b0",
+    "fqy": "acc2e9217e32195200dde672f8ebe8c5ae6d7b8f41abf9bebf86268acacf4c44",
+    "module": "b6977bcce0e87fcd0acb85c8ff88e98e96175c6387e1353b968803b00d866f62",
+    "v1_script": "23820d879847938787fe205bc2b780056cdd8a9f4f2c8e701e57faad2ccc6446"
+  },
+  "deployment": "research only"
+}

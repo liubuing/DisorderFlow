@@ -1,0 +1,519 @@
+{
+  "protocol": {
+    "classification": "posthoc_diagnostics_and_conditional_design_power",
+    "source_sha256": "dc85965472ca6289a8cb1e3944576bedc28faf0432b622d3588e06b4b190a514",
+    "plan_sha256": "2fc3d481c9c895da6659447fa23cd258f5e20b028df83532a89e5af2d6267590",
+    "script_sha256": "53db14c0fccb7f89767ad978829c84e032dc59d573b6a78b72649b2307bcf6b4",
+    "seed": 20261118,
+    "global_mc_draws": 100000,
+    "alpha": 0.05,
+    "multiplicity": "Holm adjustment across 6 arm/pool comparisons for each endpoint/null separately",
+    "CR9114_counts": "n437 k88; parent/mutant207 with 85 true-top records, per existing draft. Raw source table not independently located in this run.",
+    "power_model": "fixed-budget Fisher noncentral hypergeometric overlap with odds calibrated to expected recall",
+    "dependence": "Hypothetical effective independent unit counts 437,220,110,55; illustrative sensitivity, not estimated clusters.",
+    "measurement_noise": "Independent equal Gaussian log10 errors assumed only for sensitivity. Actual assay uncertainty and cross-study bias unknown."
+  },
+  "abeta": {
+    "strict": {
+      "composition": {
+        "spearman": 0.4616902584383194,
+        "top20_recall": 1.0,
+        "budget": 1,
+        "global_uniform_pair_null": {
+          "draws": 120,
+          "exact": true,
+          "spearman_one_sided_p": 0.21666666666666667,
+          "top20_one_sided_p": 0.2,
+          "spearman_one_sided_p_holm6": 1.0,
+          "top20_one_sided_p_holm6": 1.0
+        },
+        "within_study_exchangeability_null": {
+          "draws": 24,
+          "exact": true,
+          "spearman_one_sided_p": 0.5833333333333334,
+          "top20_one_sided_p": 1.0,
+          "spearman_one_sided_p_holm6": 1.0,
+          "top20_one_sided_p_holm6": 1.0
+        },
+        "study_block_sizes": [
+          1,
+          4
+        ]
+      },
+      "partner_blind": {
+        "spearman": 0.4616902584383194,
+        "top20_recall": 1.0,
+        "budget": 1,
+        "global_uniform_pair_null": {
+          "draws": 120,
+          "exact": true,
+          "spearman_one_sided_p": 0.21666666666666667,
+          "top20_one_sided_p": 0.2,
+          "spearman_one_sided_p_holm6": 1.0,
+          "top20_one_sided_p_holm6": 1.0
+        },
+        "within_study_exchangeability_null": {
+          "draws": 24,
+          "exact": true,
+          "spearman_one_sided_p": 0.5833333333333334,
+          "top20_one_sided_p": 1.0,
+          "spearman_one_sided_p_holm6": 1.0,
+          "top20_one_sided_p_holm6": 1.0
+        },
+        "study_block_sizes": [
+          1,
+          4
+        ]
+      },
+      "typed_contacts": {
+        "spearman": 0.19999999999999996,
+        "top20_recall": 0.0,
+        "budget": 1,
+        "global_uniform_pair_null": {
+          "draws": 120,
+          "exact": true,
+          "spearman_one_sided_p": 0.39166666666666666,
+          "top20_one_sided_p": 1.0,
+          "spearman_one_sided_p_holm6": 1.0,
+          "top20_one_sided_p_holm6": 1.0
+        },
+        "within_study_exchangeability_null": {
+          "draws": 24,
+          "exact": true,
+          "spearman_one_sided_p": 0.375,
+          "top20_one_sided_p": 1.0,
+          "spearman_one_sided_p_holm6": 1.0,
+          "top20_one_sided_p_holm6": 1.0
+        },
+        "study_block_sizes": [
+          1,
+          4
+        ]
+      }
+    },
+    "expanded": {
+      "composition": {
+        "spearman": 0.14030274620958602,
+        "top20_recall": 0.3333333333333333,
+        "budget": 3,
+        "global_uniform_pair_null": {
+          "draws": 100000,
+          "exact": false,
+          "spearman_one_sided_p": 0.32201677983220167,
+          "top20_one_sided_p": 0.5807541924580755,
+          "spearman_one_sided_p_holm6": 1.0,
+          "top20_one_sided_p_holm6": 1.0
+        },
+        "within_study_exchangeability_null": {
+          "draws": 864,
+          "exact": true,
+          "spearman_one_sided_p": 0.2013888888888889,
+          "top20_one_sided_p": 1.0,
+          "spearman_one_sided_p_holm6": 1.0,
+          "top20_one_sided_p_holm6": 1.0
+        },
+        "study_block_sizes": [
+          1,
+          3,
+          1,
+          1,
+          3,
+          4
+        ]
+      },
+      "partner_blind": {
+        "spearman": 0.019257239675825533,
+        "top20_recall": 0.6666666666666666,
+        "budget": 3,
+        "global_uniform_pair_null": {
+          "draws": 100000,
+          "exact": false,
+          "spearman_one_sided_p": 0.4771352286477135,
+          "top20_one_sided_p": 0.10895891041089589,
+          "spearman_one_sided_p_holm6": 1.0,
+          "top20_one_sided_p_holm6": 0.6537534624653754
+        },
+        "within_study_exchangeability_null": {
+          "draws": 864,
+          "exact": true,
+          "spearman_one_sided_p": 0.3263888888888889,
+          "top20_one_sided_p": 0.3333333333333333,
+          "spearman_one_sided_p_holm6": 1.0,
+          "top20_one_sided_p_holm6": 1.0
+        },
+        "study_block_sizes": [
+          1,
+          3,
+          1,
+          1,
+          3,
+          4
+        ]
+      },
+      "typed_contacts": {
+        "spearman": 0.47802197802197804,
+        "top20_recall": 0.3333333333333333,
+        "budget": 3,
+        "global_uniform_pair_null": {
+          "draws": 100000,
+          "exact": false,
+          "spearman_one_sided_p": 0.05064949350506495,
+          "top20_one_sided_p": 0.5802541974580254,
+          "spearman_one_sided_p_holm6": 0.3038969610303897,
+          "top20_one_sided_p_holm6": 1.0
+        },
+        "within_study_exchangeability_null": {
+          "draws": 864,
+          "exact": true,
+          "spearman_one_sided_p": 0.19907407407407407,
+          "top20_one_sided_p": 1.0,
+          "spearman_one_sided_p_holm6": 1.0,
+          "top20_one_sided_p_holm6": 1.0
+        },
+        "study_block_sizes": [
+          1,
+          3,
+          1,
+          1,
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "conditional_power": [
+    {
+      "independent_units_assumed": 437,
+      "budget": 88,
+      "true_top_count": 88,
+      "alpha": 0.05,
+      "random_expected_recall": 0.20137299771167047,
+      "critical_overlap": 24,
+      "critical_observed_recall": 0.2727272727272727,
+      "actual_null_size": 0.04547870612308587,
+      "expected_recall_for_80percent_power": 0.3023906453210265,
+      "alternatives": [
+        {
+          "expected_recall": 0.25,
+          "selection_odds_ratio": 1.4280504035658361,
+          "power": 0.3328482297502313
+        },
+        {
+          "expected_recall": 0.3,
+          "selection_odds_ratio": 1.9959706316536217,
+          "power": 0.7836971927665762
+        },
+        {
+          "expected_recall": 0.35,
+          "selection_odds_ratio": 2.739380591523488,
+          "power": 0.9749237225690195
+        },
+        {
+          "expected_recall": 0.4,
+          "selection_odds_ratio": 3.7258143394052565,
+          "power": 0.9990769573584495
+        },
+        {
+          "expected_recall": 0.5,
+          "selection_odds_ratio": 6.889064372055888,
+          "power": 0.9999999735661478
+        }
+      ]
+    },
+    {
+      "independent_units_assumed": 437,
+      "budget": 88,
+      "true_top_count": 88,
+      "alpha": 0.016666666666666666,
+      "random_expected_recall": 0.20137299771167047,
+      "critical_overlap": 26,
+      "critical_observed_recall": 0.29545454545454547,
+      "actual_null_size": 0.012139019072433244,
+      "expected_recall_for_80percent_power": 0.32548125201033806,
+      "alternatives": [
+        {
+          "expected_recall": 0.25,
+          "selection_odds_ratio": 1.4280504035658361,
+          "power": 0.16203832765946427
+        },
+        {
+          "expected_recall": 0.3,
+          "selection_odds_ratio": 1.9959706316536217,
+          "power": 0.5937017326002796
+        },
+        {
+          "expected_recall": 0.35,
+          "selection_odds_ratio": 2.739380591523488,
+          "power": 0.9215856723581239
+        },
+        {
+          "expected_recall": 0.4,
+          "selection_odds_ratio": 3.7258143394052565,
+          "power": 0.9949833692148421
+        },
+        {
+          "expected_recall": 0.5,
+          "selection_odds_ratio": 6.889064372055888,
+          "power": 0.9999995358976186
+        }
+      ]
+    },
+    {
+      "independent_units_assumed": 220,
+      "budget": 44,
+      "true_top_count": 44,
+      "alpha": 0.05,
+      "random_expected_recall": 0.2,
+      "critical_overlap": 14,
+      "critical_observed_recall": 0.3181818181818182,
+      "actual_null_size": 0.027132123038850202,
+      "expected_recall_for_80percent_power": 0.35786946423384347,
+      "alternatives": [
+        {
+          "expected_recall": 0.25,
+          "selection_odds_ratio": 1.441871321867684,
+          "power": 0.1596342857395156
+        },
+        {
+          "expected_recall": 0.3,
+          "selection_odds_ratio": 2.0131297777948145,
+          "power": 0.4499057009659918
+        },
+        {
+          "expected_recall": 0.35,
+          "selection_odds_ratio": 2.7598619317125372,
+          "power": 0.7616310916697968
+        },
+        {
+          "expected_recall": 0.4,
+          "selection_odds_ratio": 3.7492521897546216,
+          "power": 0.9374884724557624
+        },
+        {
+          "expected_recall": 0.5,
+          "selection_odds_ratio": 6.913717899974574,
+          "power": 0.9992796451458854
+        }
+      ]
+    },
+    {
+      "independent_units_assumed": 220,
+      "budget": 44,
+      "true_top_count": 44,
+      "alpha": 0.016666666666666666,
+      "random_expected_recall": 0.2,
+      "critical_overlap": 15,
+      "critical_observed_recall": 0.3409090909090909,
+      "actual_null_size": 0.010318199915960446,
+      "expected_recall_for_80percent_power": 0.38078885983659727,
+      "alternatives": [
+        {
+          "expected_recall": 0.25,
+          "selection_odds_ratio": 1.441871321867684,
+          "power": 0.08367399287721616
+        },
+        {
+          "expected_recall": 0.3,
+          "selection_odds_ratio": 2.0131297777948145,
+          "power": 0.3060610752220547
+        },
+        {
+          "expected_recall": 0.35,
+          "selection_odds_ratio": 2.7598619317125372,
+          "power": 0.6304616259956943
+        },
+        {
+          "expected_recall": 0.4,
+          "selection_odds_ratio": 3.7492521897546216,
+          "power": 0.8764477311690955
+        },
+        {
+          "expected_recall": 0.5,
+          "selection_odds_ratio": 6.913717899974574,
+          "power": 0.9975344862976933
+        }
+      ]
+    },
+    {
+      "independent_units_assumed": 110,
+      "budget": 22,
+      "true_top_count": 22,
+      "alpha": 0.05,
+      "random_expected_recall": 0.2,
+      "critical_overlap": 8,
+      "critical_observed_recall": 0.36363636363636365,
+      "actual_null_size": 0.036919596467585844,
+      "expected_recall_for_80percent_power": 0.41356437237241683,
+      "alternatives": [
+        {
+          "expected_recall": 0.25,
+          "selection_odds_ratio": 1.4393014605636198,
+          "power": 0.13096459524147597
+        },
+        {
+          "expected_recall": 0.3,
+          "selection_odds_ratio": 2.0058717206620975,
+          "power": 0.30863877522659466
+        },
+        {
+          "expected_recall": 0.35,
+          "selection_odds_ratio": 2.744645423292656,
+          "power": 0.5389568865739153
+        },
+        {
+          "expected_recall": 0.4,
+          "selection_odds_ratio": 3.7209127990033326,
+          "power": 0.7528451978946239
+        },
+        {
+          "expected_recall": 0.5,
+          "selection_odds_ratio": 6.828412792120533,
+          "power": 0.9683275464186198
+        }
+      ]
+    },
+    {
+      "independent_units_assumed": 110,
+      "budget": 22,
+      "true_top_count": 22,
+      "alpha": 0.016666666666666666,
+      "random_expected_recall": 0.2,
+      "critical_overlap": 9,
+      "critical_observed_recall": 0.4090909090909091,
+      "actual_null_size": 0.009921421994796158,
+      "expected_recall_for_80percent_power": 0.4586518436434344,
+      "alternatives": [
+        {
+          "expected_recall": 0.25,
+          "selection_odds_ratio": 1.4393014605636198,
+          "power": 0.04867258570192735
+        },
+        {
+          "expected_recall": 0.3,
+          "selection_odds_ratio": 2.0058717206620975,
+          "power": 0.1510914694717922
+        },
+        {
+          "expected_recall": 0.35,
+          "selection_odds_ratio": 2.744645423292656,
+          "power": 0.3330395004896525
+        },
+        {
+          "expected_recall": 0.4,
+          "selection_odds_ratio": 3.7209127990033326,
+          "power": 0.5619151903033511
+        },
+        {
+          "expected_recall": 0.5,
+          "selection_odds_ratio": 6.828412792120533,
+          "power": 0.9082341580691357
+        }
+      ]
+    },
+    {
+      "independent_units_assumed": 55,
+      "budget": 11,
+      "true_top_count": 11,
+      "alpha": 0.05,
+      "random_expected_recall": 0.2,
+      "critical_overlap": 5,
+      "critical_observed_recall": 0.45454545454545453,
+      "actual_null_size": 0.031842371749926414,
+      "expected_recall_for_80percent_power": 0.5099600494668192,
+      "alternatives": [
+        {
+          "expected_recall": 0.25,
+          "selection_odds_ratio": 1.4341713471437134,
+          "power": 0.0849078978036806
+        },
+        {
+          "expected_recall": 0.3,
+          "selection_odds_ratio": 1.9914156029270567,
+          "power": 0.17755246691154258
+        },
+        {
+          "expected_recall": 0.35,
+          "selection_odds_ratio": 2.7144174209652747,
+          "power": 0.3099367981852238
+        },
+        {
+          "expected_recall": 0.4,
+          "selection_odds_ratio": 3.664782294466566,
+          "power": 0.4691939959221591
+        },
+        {
+          "expected_recall": 0.5,
+          "selection_odds_ratio": 6.660656822054784,
+          "power": 0.7755766892486551
+        }
+      ]
+    },
+    {
+      "independent_units_assumed": 55,
+      "budget": 11,
+      "true_top_count": 11,
+      "alpha": 0.016666666666666666,
+      "random_expected_recall": 0.2,
+      "critical_overlap": 6,
+      "critical_observed_recall": 0.5454545454545454,
+      "actual_null_size": 0.004586334699694199,
+      "expected_recall_for_80percent_power": 0.5962549384190969,
+      "alternatives": [
+        {
+          "expected_recall": 0.25,
+          "selection_odds_ratio": 1.4341713471437134,
+          "power": 0.017032629282473507
+        },
+        {
+          "expected_recall": 0.3,
+          "selection_odds_ratio": 1.9914156029270567,
+          "power": 0.047610042392134976
+        },
+        {
+          "expected_recall": 0.35,
+          "selection_odds_ratio": 2.7144174209652747,
+          "power": 0.1077735575883432
+        },
+        {
+          "expected_recall": 0.4,
+          "selection_odds_ratio": 3.664782294466566,
+          "power": 0.20623070267341453
+        },
+        {
+          "expected_recall": 0.5,
+          "selection_odds_ratio": 6.660656822054784,
+          "power": 0.5049155648046643
+        }
+      ]
+    }
+  ],
+  "CR9114_category_baseline": {
+    "selection": "uniformly sample 88 from the 207 parent/mutant records",
+    "expected_hits": 36.13526570048309,
+    "expected_recall": 0.4106280193236715,
+    "probability_reject_global_random_null": 0.9998689030004003,
+    "counts_status": "conditional on draft counts; source-level recheck pending"
+  },
+  "measurement_noise_sensitivity": {
+    "observed_log10_ratio_1p3_over_1p1": 0.07255066714861166,
+    "actual_measurement_uncertainty": "unknown",
+    "assumed_log10_SD_sensitivity": [
+      {
+        "SD_each": 0.02,
+        "probability_order_flips": 0.005157995824081636
+      },
+      {
+        "SD_each": 0.05,
+        "probability_order_flips": 0.15244075454850392
+      },
+      {
+        "SD_each": 0.1,
+        "probability_order_flips": 0.303971922455995
+      },
+      {
+        "SD_each": 0.2,
+        "probability_order_flips": 0.398780327418955
+      }
+    ]
+  }
+}

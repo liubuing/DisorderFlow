@@ -1,0 +1,119 @@
+{
+  "dataset_revision": "556fd6913aa231c0d342a8658818be8f963fd582",
+  "targets": {
+    "1mlc": {
+      "target_name": "hen egg-white lysozyme",
+      "raw_rows": 1229,
+      "unique_pairs": 1229,
+      "exact_duplicates_removed": 0,
+      "source_sha256": "b7455794e73086dd5aba9536c75e7317b88349c5d0c7a36d39b91a98a8463407",
+      "audited_bundles": 50,
+      "matched_predictions_per_model": 50,
+      "measurement_class": "selection_enrichment",
+      "direction": "higher_is_better_benchmark_declared_not_numerically_verified",
+      "source_limitations": [
+        "row-level censoring provenance absent from curated CSV",
+        "exact original-to-curated transformation and parent mapping not yet crosswalked"
+      ],
+      "replicate_id_present": false,
+      "censoring_column_present": false,
+      "tails": {
+        "upper": {
+          "n": 25,
+          "min": 9.278463991,
+          "max": 10.17632309,
+          "cut_ties_excluded": 0
+        },
+        "lower": {
+          "n": 25,
+          "min": -4.100742618,
+          "max": -2.289554595,
+          "cut_ties_excluded": 0
+        }
+      }
+    },
+    "1n8z": {
+      "target_name": "human HER2",
+      "raw_rows": 419,
+      "unique_pairs": 419,
+      "exact_duplicates_removed": 0,
+      "source_sha256": "2ca138b0c6324b3cfa074dfdaa9fced69d2777e7e90d384d1cfb2fb2bd720348",
+      "audited_bundles": 50,
+      "matched_predictions_per_model": 50,
+      "measurement_class": "Kd_affinity_assay_original_method_to_verify",
+      "direction": "higher_is_better_benchmark_declared_not_numerically_verified",
+      "source_limitations": [
+        "row-level censoring provenance absent from curated CSV",
+        "exact original-to-curated transformation and parent mapping not yet crosswalked"
+      ],
+      "replicate_id_present": false,
+      "censoring_column_present": false,
+      "tails": {
+        "upper": {
+          "n": 25,
+          "min": 8.201349354554731,
+          "max": 9.2518119729938,
+          "cut_ties_excluded": 0
+        },
+        "lower": {
+          "n": 25,
+          "min": 5.597927856364727,
+          "max": 6.192302649192609,
+          "cut_ties_excluded": 0
+        }
+      }
+    },
+    "2fjg": {
+      "target_name": "human VEGF",
+      "raw_rows": 2223,
+      "unique_pairs": 2223,
+      "exact_duplicates_removed": 0,
+      "source_sha256": "2e9827c1b6cedd282bd7674dae8017e3ffc1442309ffcbdd3eaef6e5be1bce2c",
+      "audited_bundles": 50,
+      "matched_predictions_per_model": 50,
+      "measurement_class": "selection_enrichment",
+      "direction": "higher_is_better_benchmark_declared_not_numerically_verified",
+      "source_limitations": [
+        "row-level censoring provenance absent from curated CSV",
+        "exact original-to-curated transformation and parent mapping not yet crosswalked"
+      ],
+      "replicate_id_present": false,
+      "censoring_column_present": false,
+      "tails": {
+        "upper": {
+          "n": 25,
+          "min": 0.3649032997028498,
+          "max": 0.5021238962899821,
+          "cut_ties_excluded": 0
+        },
+        "lower": {
+          "n": 25,
+          "min": -3.010299956639812,
+          "max": -1.756602261042577,
+          "cut_ties_excluded": 0
+        }
+      }
+    }
+  },
+  "cross_target_exact_pair_overlap": 0,
+  "excluded_datasets": {
+    "abeta": {
+      "source": "experiments/abeta_pairs_panel_v3/ENDPOINTS.csv",
+      "sha256": "4096ba348f135cdfd4b175f47d72bef166720fcd516c5e66ad9d1fa5cee30cdc",
+      "n": 27,
+      "counts_by_endpoint_type": {
+        "point_estimate": 16,
+        "lower_bound": 3,
+        "not_detected": 7,
+        "reported_range": 1
+      },
+      "n_used_for_fitting_or_scoring": 0,
+      "reason": "Incomparable assay and endpoint types"
+    }
+  },
+  "protocol_sha256": "50d4592b753164d64afab22f27efd73b52d4244c8cd7b713249703f917f77930",
+  "script_sha256": "6fc2e3e7d39cc38ed8acc8ba26761d49d9823302618822df17bff9f862a5e72c",
+  "numpy_version": "2.5.0",
+  "sklearn_version": "1.9.0",
+  "python_version": "3.14.5"
+}

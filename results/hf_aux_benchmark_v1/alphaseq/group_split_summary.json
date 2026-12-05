@@ -1,0 +1,9 @@
+{
+  "n": 3,
+  "mean": {
+    "composition_group": 0.313841772478146,
+    "esm2_group": 0.7143211989105741,
+    "combo_group": 0.7161020806209099
+  },
+  "note": "KMeans-on-ESM2 group split; near-duplicates grouped; not MMseqs2 identity clusters"
+}

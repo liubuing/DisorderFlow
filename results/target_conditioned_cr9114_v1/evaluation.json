@@ -1,0 +1,171 @@
+{
+  "classification": "frozen_preregistered_evaluation_one_shot",
+  "prereg": "docs/CR9114_H3_PANEL_PREREG_V1.md",
+  "counts": {
+    "n": 437,
+    "k": 88,
+    "parent_mutants": 207,
+    "parent_in_true_top": 85
+  },
+  "primary": {
+    "composition": {
+      "recall_at_k": 0.0,
+      "spearman_full": -0.65096886109837
+    },
+    "partner_blind": {
+      "recall_at_k": 0.022727272727272728,
+      "spearman_full": -0.3159613643958429
+    },
+    "typed_contacts": {
+      "recall_at_k": 0.06818181818181818,
+      "spearman_full": 0.2106301729710894
+    },
+    "class_baseline": {
+      "recall_at_k": 0.41062801932367154,
+      "spearman_full": 0.6961330705878294
+    }
+  },
+  "bootstrap_ci95": {
+    "composition": [
+      0.0,
+      0.022727272727272728
+    ],
+    "partner_blind": [
+      0.0,
+      0.056818181818181816
+    ],
+    "typed_contacts": [
+      0.011363636363636364,
+      0.13636363636363635
+    ],
+    "class_baseline": [
+      0.3783783783783784,
+      0.4554973821989528
+    ]
+  },
+  "gains": {
+    "composition": {
+      "vs_class_baseline": {
+        "point": -0.41062801932367154,
+        "ci95": [
+          -0.45350122850122854,
+          -0.37719298245614025
+        ]
+      },
+      "vs_random": {
+        "point": -0.20137299771167047,
+        "ci95": [
+          -0.20137299771167047,
+          -0.17864572498439774
+        ]
+      }
+    },
+    "partner_blind": {
+      "vs_class_baseline": {
+        "point": -0.38790074659639884,
+        "ci95": [
+          -0.44413374583531645,
+          -0.33863636363636374
+        ]
+      },
+      "vs_random": {
+        "point": -0.17864572498439774,
+        "ci95": [
+          -0.20137299771167047,
+          -0.14455481589348865
+        ]
+      }
+    },
+    "typed_contacts": {
+      "vs_class_baseline": {
+        "point": -0.34244620114185337,
+        "ci95": [
+          -0.41604912944198663,
+          -0.2607544390061895
+        ]
+      },
+      "vs_random": {
+        "point": -0.1331911795298523,
+        "ci95": [
+          -0.19000936134803412,
+          -0.06500936134803412
+        ]
+      }
+    }
+  },
+  "within_207": {
+    "composition": {
+      "n": 207,
+      "k": 42,
+      "spearman": -0.48138847467319285,
+      "recall_at_k": 0.023809523809523808
+    },
+    "partner_blind": {
+      "n": 207,
+      "k": 42,
+      "spearman": -0.21019731334579936,
+      "recall_at_k": 0.023809523809523808
+    },
+    "typed_contacts": {
+      "n": 207,
+      "k": 42,
+      "spearman": -0.0036993504066564773,
+      "recall_at_k": 0.11904761904761904
+    }
+  },
+  "paired_delta_206": {
+    "composition": {
+      "n": 206,
+      "spearman": -0.4798012855407126,
+      "directional_agreement": 0.3106796116504854
+    },
+    "partner_blind": {
+      "n": 206,
+      "spearman": -0.2085009968007303,
+      "directional_agreement": 0.38349514563106796
+    },
+    "typed_contacts": {
+      "n": 206,
+      "spearman": -0.0006990815845722266,
+      "directional_agreement": 0.42718446601941745
+    }
+  },
+  "express_quartile_spearman": {
+    "0": {
+      "composition": -0.6552110000505772,
+      "partner_blind": -0.41818105998515104,
+      "typed_contacts": 0.2061644533908689
+    },
+    "1": {
+      "composition": -0.6975710790748422,
+      "partner_blind": -0.3511755275315942,
+      "typed_contacts": 0.06297435802456651
+    },
+    "2": {
+      "composition": -0.7460695504374388,
+      "partner_blind": -0.36494639001772555,
+      "typed_contacts": 0.13548916216587076
+    },
+    "3": {
+      "composition": -0.43523001879476786,
+      "partner_blind": -0.10207407710066252,
+      "typed_contacts": 0.3268480385868041
+    }
+  },
+  "random_expected_recall": 0.20137299771167047,
+  "limitations": [
+    "single antigen family (H5 HA structure approximates the mini-HA assay)",
+    "germline-heavy-backbone library measured against somatic CR9114 structure",
+    "Tite-Seq apparent KD; replicate correlation 0.71; documented false positives at the strong end",
+    "post hoc filtering already applied by the authors (2,162 of 3,606)"
+  ],
+  "input_digests": {
+    "pool": "3ad511968ce5e3e89a8f16f77b5842a916bf703cabe5601ff6027dec047531b0",
+    "cohort": "8ffbb4e0ed9e2aae5b0f5f1c8d79ecec572b4f15b74101de4f6c3540c81073f6",
+    "manifest": "13ab451532394d4a8b8de1ae3e115ee523de522b03898e344cc62a59b95c570c",
+    "module": "b6977bcce0e87fcd0acb85c8ff88e98e96175c6387e1353b968803b00d866f62",
+    "v1_script": "23820d879847938787fe205bc2b780056cdd8a9f4f2c8e701e57faad2ccc6446",
+    "control_script": "2126d3e1ce6fa5c0485316f274a087885ef6db107feac745132ea14f7b8d602a"
+  },
+  "deployment": "research only; app and checkpoints unchanged"
+}

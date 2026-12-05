@@ -1,0 +1,8 @@
+{
+  "n_complexes": 28,
+  "n_positive": 27,
+  "mean_advantage": 0.6596655111887733,
+  "median_advantage": 0.6066003012747476,
+  "fraction_positive": 0.9642857142857143,
+  "claim_boundary": "reference-aligned H3 replication on SAbDab2-Epi val/test; not frozen 31/15; not binding"
+}

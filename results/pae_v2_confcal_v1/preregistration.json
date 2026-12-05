@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "line": "pae_v2_confcal_v1",
+  "status": "frozen_before_scoring",
+  "frozen_at": "2026-11-14",
+  "human_doc": "docs/PAE_V2_CONFIDENCE_CALIBRATION_PREREG_V1.md",
+  "question": "Can sequence-only co-folding confidence (no templates, no real MSA) discriminate measured binders from measured non-binders across AbBiBench targets, and how do AF2-multimer-v3, Boltz-2 and Chai-1 compare?",
+  "source_dataset": {
+    "name": "AbBibench/Antibody_Binding_Benchmark_Dataset",
+    "revision": "556fd6913aa231c0d342a8658818be8f963fd582",
+    "receipts": "data/abbibench_sequence_mapping_v1/acquisition.json",
+    "receipt_verification": "all 5 downloaded CSV sha256 match receipts (2026-11-14)",
+    "csv_sha256": {
+      "1mhp_LC": "19609658bc63be90f67cd9ebef2d5118d1f7583393c072e7706f77cb7d4283a5",
+      "1mlc": "b7455794e73086dd5aba9536c75e7317b88349c5d0c7a36d39b91a98a8463407",
+      "1n8z": "2ca138b0c6324b3cfa074dfdaa9fced69d2777e7e90d384d1cfb2fb2bd720348",
+      "2fjg": "2e9827c1b6cedd282bd7674dae8017e3ffc1442309ffcbdd3eaef6e5be1bce2c",
+      "4fqi_h1": "2c401c2056e4b035d07667e86f5bb5d47bae8db9b9539eb4f4cba8401c18cfac"
+    }
+  },
+  "eligibility_rules": [
+    "target CSV acquired locally with matching receipt sha256",
+    "structural instance present in data/abbibench_structural_audit_v1/structural_manifest.json",
+    "variant rows >= 200",
+    "binding_score parseable as float; rank use only per endpoint dictionary policy"
+  ],
+  "targets": [
+    {
+      "target": "1mlc",
+      "instance": "ABB002",
+      "antigen_chains": [
+        "E"
+      ],
+      "n_rows": 1229,
+      "measurement_class": "selection_enrichment"
+    },
+    {
+      "target": "1n8z",
+      "instance": "ABB003",
+      "antigen_chains": [
+        "C"
+      ],
+      "n_rows": 419,
+      "measurement_class": "Kd_affinity_assay_original_method_to_verify"
+    },
+    {
+      "target": "2fjg",
+      "instance": "ABB004",
+      "antigen_chains": [
+        "V"
+      ],
+      "n_rows": 2223,
+      "measurement_class": "selection_enrichment"
+    },
+    {
+      "target": "4fqi_h1",
+      "instance": "ABB006",
+      "antigen_chains": [
+        "A",
+        "B"
+      ],
+      "n_rows": 65094,
+      "measurement_class": "yeast_display_titration_affinity"
+    }
+  ],
+  "excluded_by_rule": {
+    "1mhp_LC": "69 rows < 200"
+  },
+  "arms": {
+    "binder": "top 25 by binding_score descending, deterministic tiebreak by (heavy,light) lexicographic",
+    "non_binder": "bottom 25 by binding_score ascending, same tiebreak",
+    "dedup": "by (heavy_chain_seq, light_chain_seq) before arm selection",
+    "per_target": 25,
+    "total_predictions_per_model": 200
+  },
+  "model_inputs": "sequences only: variant heavy + variant light (CSV) + antigen chain sequences (structural manifest); no templates, no structure files, no MSA (query-only a3m for Boltz-2; single-sequence AF2; MSA-free Chai-1)",
+  "models": {
+    "boltz2": {
+      "env": "venv_wsl_boltz",
+      "flags": "--no_kernels",
+      "checkpoint": "data/boltz_cache/boltz2_conf.ckpt"
+    },
+    "af2_multimer_v3": {
+      "env": "venv_wsl",
+      "model": "alphafold2_multimer_v3 model_1",
+      "mode": "single_sequence"
+    },
+    "chai1": {
+      "env": "venv_wsl_chai",
+      "package": "chai-lab"
+    }
+  },
+  "primary_endpoint": {
+    "metric": "pooled AUROC binder vs non-binder per model",
+    "ci": "target-cluster bootstrap, B=2000",
+    "secondary": "per-target AUROC; inter-model score Spearman; composition-matched shuffle arms as methodological reference only"
+  },
+  "decision_rules": [
+    {
+      "outcome": "discrimination_established",
+      "rule": "pooled AUROC >= 0.70 AND CI lower > 0.60 AND >=3/4 targets AUROC > 0.6"
+    },
+    {
+      "outcome": "descriptive",
+      "rule": "positive direction but primary rule not met"
+    },
+    {
+      "outcome": "null",
+      "rule": "pooled AUROC <= 0.55 or direction flip"
+    }
+  ],
+  "power_note": "200 predictions, 4 target clusters; MDE at 80% power roughly AUROC 0.65-0.70; below-rule results are declared descriptive only",
+  "claim_boundary": [
+    "no wet-lab; labels are rank-use-only per endpoint dictionary policy",
+    "no affinity-prediction or design-capability claim",
+    "ECLS frozen results and PAE v30 frozen deployment mapping untouched",
+    "new line, does not continue v31 numbering"
+  ],
+  "panel_artifact": {
+    "path": "results/pae_v2_confcal_v1/panel.json",
+    "sha256": "0de1bd7c16a00bc16a3644b063e98791471bb1725e624a0ee15a4a1ddcfb8389",
+    "total_predictions": 200,
+    "frozen_at": "2026-11-14"
+  },
+  "addenda": [
+    {
+      "date": "2026-11-14",
+      "reason": "modules/af2_jax_runner.run_multimer_prediction accepts a single-chain epi_seq only",
+      "rule": "for multi-antigen-chain targets (4fqi_h1, chains A,B), the AF2 arm uses the FIRST manifest antigen chain (A); Boltz-2 and Chai-1 arms use all manifest antigen chains natively",
+      "scope": "af2_multimer_v3 arm only; does not affect arm construction or labels"
+    }
+  ],
+  "run_record": [
+    {
+      "date": "2026-11-14",
+      "event": "boltz2_batch_launched",
+      "detail": "200 YAMLs, --no_kernels, gpu, out=results/pae_v2_confcal_v1/boltz2; ~2 min/prediction"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "af2_batch_driver_ready",
+      "detail": "scripts/run_pae_v2_af2_batch_v1.py (single-sequence multimer v3 model_1, resume-able); queued behind boltz2 for GPU"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "chai1_installed",
+      "detail": "chai-lab 0.6.1 in venv_wsl_chai; driver scripts/run_pae_v2_chai_batch_v1.py (MSA-free, 1 diffusion sample)"
+    },
+    {
+      "date": "2026-11-14",
+      "event": "analysis_tool_ready",
+      "detail": "scripts/analyze_pae_v2_confcal_v1.py implements the frozen decision rules; no outcome peeking before all arms complete"
+    },
+    {
+      "date": "2026-11-15",
+      "event": "boltz2_batch_complete",
+      "detail": "200/200, 0 failures"
+    },
+    {
+      "date": "2026-11-15",
+      "event": "af2_batch_complete",
+      "detail": "200/200, 0 failures (~9-25s/pred)"
+    },
+    {
+      "date": "2026-11-15",
+      "event": "chai1_batch_complete",
+      "detail": "200/200, 0 failures; interrupted twice by system sleep and degraded by WSL VM RAM pressure (fixed via 25-record chunked processes); inputs untouched"
+    },
+    {
+      "date": "2026-11-15",
+      "event": "analysis_complete",
+      "detail": "metric-collection bugs found and fixed (late-bound target label, shape-(1,) scalar handling, Mann-Whitney rank base) BEFORE any claim was made; predictions and arms untouched; final decision.json computed once on corrected collections"
+    },
+    {
+      "date": "2026-11-16",
+      "event": "affinity_arm_closed_infeasible",
+      "detail": "released pipeline supports ligand binders only; arm closed before scoring; prereg addendum retained as feasibility record"
+    }
+  ],
+  "affinity_arm": {
+    "status": "infeasible_with_released_pipeline",
+    "frozen_at": "2026-11-16",
+    "motivation": "the primary endpoint used structural confidence (ipTM); Boltz-2 also ships a dedicated affinity head (boltz2_aff.ckpt) whose purpose is binding-strength ranking — testing it on the same frozen panel separates 'confidence in general fails' from 'a purpose-built affinity predictor has measurable signal'",
+    "panel": "REUSES the frozen panel.json verbatim (same 200 objects, same binder/non-binder labels, sha256 unchanged); no re-selection",
+    "input": "same sequence-only YAMLs plus properties: [{affinity: {binder: <first-antigen-chain Boltz id = C>}}]; for multi-antigen targets the first manifest antigen chain is the declared binder (same addendum rule as the AF2 arm)",
+    "primary_endpoint": {
+      "metric": "pooled AUROC (binder vs non-binder) on affinity_pred_value, target-cluster bootstrap B=2000",
+      "decision_rules": "identical to the preregistered primary rule: AUROC>=0.70 AND CI lower>0.60 AND >=3/4 targets>0.6 -> discrimination_established; pooled in (0.55,0.70) positive direction -> descriptive; else null"
+    },
+    "secondary": [
+      "per-target AUROC; mean per-target Spearman(affinity_pred_value, binding_score) with cluster bootstrap",
+      "affinity_probability_binary AUROC as reference only"
+    ],
+    "claim_boundary": "the affinity head was trained predominantly on protein-ligand data; protein-protein applicability is exactly what is being tested; no affinity-prediction claim regardless of outcome — outcome labels are rank-use-only",
+    "closed_at": "2026-11-16",
+    "closure_evidence": [
+      "boltz 2.2.1 data/parse/schema.py: \"Chain ... is not a ligand! Affinity is currently only supported for ligands.\" — the released affinity pipeline rejects protein binders outright",
+      "batch launched and stopped at 3/200 before any affinity output existed; partial conf-only outputs deleted; no numbers produced, nothing scored"
+    ],
+    "scientific_note": "this is itself a boundary fact: the only open-weights affinity head in the 2025 frontier stack cannot be applied to protein-protein binders without reimplementing the head; AbBiBench protein-binder ranking therefore cannot be served by the released Boltz-2 affinity CLI path"
+  }
+}

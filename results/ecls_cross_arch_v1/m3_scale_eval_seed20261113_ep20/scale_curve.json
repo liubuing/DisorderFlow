@@ -1,0 +1,12 @@
+{
+  "20": {
+    "mean_ecls_advantage": -0.020475,
+    "median_ecls_advantage": -0.083546,
+    "ci95": [
+      -0.164312,
+      0.136758
+    ],
+    "fraction_positive": 0.4,
+    "gate_pass": false
+  }
+}

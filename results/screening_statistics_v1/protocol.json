@@ -1,0 +1,14 @@
+{
+  "classification": "posthoc_diagnostics_and_conditional_design_power",
+  "source_sha256": "dc85965472ca6289a8cb1e3944576bedc28faf0432b622d3588e06b4b190a514",
+  "plan_sha256": "2fc3d481c9c895da6659447fa23cd258f5e20b028df83532a89e5af2d6267590",
+  "script_sha256": "53db14c0fccb7f89767ad978829c84e032dc59d573b6a78b72649b2307bcf6b4",
+  "seed": 20261118,
+  "global_mc_draws": 100000,
+  "alpha": 0.05,
+  "multiplicity": "Holm adjustment across 6 arm/pool comparisons for each endpoint/null separately",
+  "CR9114_counts": "n437 k88; parent/mutant207 with 85 true-top records, per existing draft. Raw source table not independently located in this run.",
+  "power_model": "fixed-budget Fisher noncentral hypergeometric overlap with odds calibrated to expected recall",
+  "dependence": "Hypothetical effective independent unit counts 437,220,110,55; illustrative sensitivity, not estimated clusters.",
+  "measurement_noise": "Independent equal Gaussian log10 errors assumed only for sensitivity. Actual assay uncertainty and cross-study bias unknown."
+}

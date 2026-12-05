@@ -1,0 +1,22 @@
+{
+  "n_complexes": 408,
+  "n_positive": 400,
+  "mean_advantage": 0.6722907355057369,
+  "median_advantage": 0.6380558699662133,
+  "fraction_positive": 0.9803921568627451,
+  "n_anarci": 408,
+  "n_reference": 0,
+  "by_split": {
+    "test": {
+      "n": 120,
+      "mean_advantage": 0.735719609527526,
+      "fraction_positive": 0.975
+    },
+    "val": {
+      "n": 288,
+      "mean_advantage": 0.6458620379966581,
+      "fraction_positive": 0.9826388888888888
+    }
+  },
+  "claim_boundary": "ANARCI/IMGT H3 replication on SAbDab2-Epi val/test; not frozen 31/15; not binding"
+}

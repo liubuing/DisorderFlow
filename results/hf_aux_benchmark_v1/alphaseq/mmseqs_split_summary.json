@@ -1,0 +1,9 @@
+{
+  "n": 3,
+  "mean": {
+    "composition_mmseqs": 0.2946940666563963,
+    "esm2_mmseqs": 0.7031206267873878,
+    "combo_mmseqs": 0.7035742308506165
+  },
+  "note": "MMseqs2 90% identity / 80% coverage, single-step clustering"
+}

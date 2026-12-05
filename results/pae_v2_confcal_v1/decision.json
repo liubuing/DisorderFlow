@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "line": "pae_v2_confcal_v1",
+  "models": {
+    "boltz2": {
+      "status": "ok",
+      "primary_metric": "iptm",
+      "n": 200,
+      "pooled_auroc": 0.6013,
+      "ci95": [
+        0.5536,
+        0.7045
+      ],
+      "per_target_auroc": {
+        "1mlc": 0.5536,
+        "1n8z": 0.72,
+        "2fjg": 0.688,
+        "4fqi_h1": 0.8416
+      },
+      "targets_gt_0.6": 3,
+      "outcome": "descriptive"
+    },
+    "af2": {
+      "status": "ok",
+      "primary_metric": "iptm",
+      "n": 200,
+      "pooled_auroc": 0.5083,
+      "ci95": [
+        0.4338,
+        0.5815
+      ],
+      "per_target_auroc": {
+        "1mlc": 0.6288,
+        "1n8z": 0.6384,
+        "2fjg": 0.368,
+        "4fqi_h1": 0.5584
+      },
+      "targets_gt_0.6": 2,
+      "outcome": "null"
+    },
+    "chai1": {
+      "status": "ok",
+      "primary_metric": "iptm",
+      "n": 200,
+      "pooled_auroc": 0.4872,
+      "ci95": [
+        0.4174,
+        0.5448
+      ],
+      "per_target_auroc": {
+        "1mlc": 0.4528,
+        "1n8z": 0.3584,
+        "2fjg": 0.5936,
+        "4fqi_h1": 0.3744
+      },
+      "targets_gt_0.6": 0,
+      "outcome": "null"
+    }
+  },
+  "inter_model_spearman_primary": {
+    "af2_boltz2": 0.4043,
+    "af2_chai1": 0.401,
+    "boltz2_chai1": -0.3938
+  },
+  "prereg_rule_note": "primary rule: pooled AUROC>=0.70 AND CI lower>0.60 AND >=3/4 targets>0.6 -> discrimination_established; 0.55-0.70 -> descriptive; else null"
+}

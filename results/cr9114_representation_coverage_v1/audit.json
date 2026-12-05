@@ -1,0 +1,89 @@
+{
+  "classification": "posthoc_development_diagnostic_not_confirmatory",
+  "model_fit_performed": false,
+  "predictions_recomputed": false,
+  "input_sha256": {
+    "pool": "3ad511968ce5e3e89a8f16f77b5842a916bf703cabe5601ff6027dec047531b0",
+    "cohort": "8ffbb4e0ed9e2aae5b0f5f1c8d79ecec572b4f15b74101de4f6c3540c81073f6",
+    "manifest": "13ab451532394d4a8b8de1ae3e115ee523de522b03898e344cc62a59b95c570c",
+    "module": "b6977bcce0e87fcd0acb85c8ff88e98e96175c6387e1353b968803b00d866f62",
+    "v1_script": "23820d879847938787fe205bc2b780056cdd8a9f4f2c8e701e57faad2ccc6446",
+    "control_script": "2126d3e1ce6fa5c0485316f274a087885ef6db107feac745132ea14f7b8d602a",
+    "evaluation": "8c95a9c72901d2020da03440a87e7e0fe3f75655f67dae7dd956cca66c4e0a3e",
+    "prereg": "ccb1e368c6499a57e2071e3b4bbdb95a6b89ef72a247e4c65cddcdbc30e234e2",
+    "evaluation_script": "02251b93821f3345656d2046cb8da3c76165eeff02123d829d74cb91be862dd3"
+  },
+  "frozen_evaluation_input_matches": {
+    "pool": true,
+    "cohort": true,
+    "manifest": true,
+    "module": true,
+    "v1_script": true,
+    "control_script": true
+  },
+  "pool_source_checksum_matches": {
+    "xlsx": true,
+    "kd_quality_csv": true
+  },
+  "label_conversion": {
+    "orientation": "higher = stronger; both use -log10(KD_M)",
+    "aayl_max_abs_residual": 0.0,
+    "cr9114_max_abs_residual": 0.0,
+    "cr9114_quality_kd_max_log10_residual": 5.329070518200751e-15,
+    "scope": "numeric conversion only; does not establish assay equivalence"
+  },
+  "target_geometry": {
+    "h3_length": 14,
+    "observed_antigen_length": 500,
+    "ca_contact_edges": 4,
+    "h3_positions_with_contact": 3
+  },
+  "parent_panel": {
+    "n": 207,
+    "single_mutants": 206,
+    "mutants_without_direct_ca_contact_at_changed_position": 158,
+    "contact_vectors_equal_to_wt_including_wt": 159,
+    "unique_contact_vectors": 49,
+    "unique_full_vectors": 186,
+    "identical_full_feature_groups": 21,
+    "variants_in_identical_full_feature_groups": 42,
+    "maximum_group_size": 2,
+    "maximum_within_identical_feature_endpoint_spread_log10": 2.7795176735829203,
+    "mutants_weaker_than_wt": 196,
+    "mutants_stronger_than_wt": 10
+  },
+  "training_support": {
+    "rows": 508,
+    "parent_lineages": 2,
+    "unique_antigen_sequences": 1,
+    "rows_per_parent": {
+      "AAYL49": 281,
+      "AAYL51": 227
+    },
+    "geometry_per_parent": {
+      "AAYL49": {
+        "h3_length": 11,
+        "observed_antigen_length": 14,
+        "ca_contact_edges": 9,
+        "h3_positions_with_contact": 3
+      },
+      "AAYL51": {
+        "h3_length": 12,
+        "observed_antigen_length": 14,
+        "ca_contact_edges": 15,
+        "h3_positions_with_contact": 6
+      }
+    },
+    "feature_columns": 420,
+    "variable_columns": 155,
+    "target_active_contact_columns_constant_in_training": 20
+  },
+  "interpretation_limits": [
+    "Sparse direct contacts do not prove the cause of transfer failure.",
+    "Identical features force identical predictions; observed differences may also include assay noise.",
+    "Constant training columns provide no learnable Ridge effect after centering.",
+    "Subtracting the common WT reference preserves Spearman ranks on the same 206 mutants; n=207 also includes WT.",
+    "All exposed CR9114 analyses are development diagnostics for future model changes."
+  ],
+  "protected_inputs_unchanged": true
+}

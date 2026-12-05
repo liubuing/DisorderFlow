@@ -1,0 +1,81 @@
+{
+  "classification": "retrospective development on previously exposed binding-score libraries",
+  "protocol_sha256": "cc49fcf59ec7a16b5e566f819f8f096702c1fafd8704aea0f283608b73ab1c38",
+  "script_sha256": "a96d1c4bcd96cb932384faa177236bdae4f575cd9fe9eebcc19995f0e56047b3",
+  "deployment": false,
+  "blind_evaluation": false,
+  "targets": {
+    "d44": {
+      "sequence_baseline": {
+        "features": [
+          "blosum62"
+        ],
+        "mean": [
+          -1.38525390625
+        ],
+        "scale": [
+          1.4699188613556586
+        ],
+        "coef": [
+          0.466836985623348
+        ],
+        "intercept": -1.8696080564941668
+      },
+      "baseline_plus_structure": {
+        "features": [
+          "blosum62",
+          "dils"
+        ],
+        "mean": [
+          -1.38525390625,
+          -0.1778127388388384
+        ],
+        "scale": [
+          1.4699188613556586,
+          0.9165209295074571
+        ],
+        "coef": [
+          0.4683636877154794,
+          0.04145955539151491
+        ],
+        "intercept": -1.8696080564941668
+      }
+    },
+    "trast_h3": {
+      "sequence_baseline": {
+        "features": [
+          "blosum_vs_wt"
+        ],
+        "mean": [
+          -11.695364238410596
+        ],
+        "scale": [
+          8.413953545825168
+        ],
+        "coef": [
+          0.02309383842543303
+        ],
+        "intercept": 1.463063174919715
+      },
+      "baseline_plus_structure": {
+        "features": [
+          "blosum_vs_wt",
+          "advantage"
+        ],
+        "mean": [
+          -11.695364238410596,
+          -0.010720419929189576
+        ],
+        "scale": [
+          8.413953545825168,
+          0.13692512315564861
+        ],
+        "coef": [
+          0.04900425427249495,
+          -0.05578055192616445
+        ],
+        "intercept": 1.463063174919715
+      }
+    }
+  }
+}

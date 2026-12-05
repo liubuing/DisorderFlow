@@ -1,0 +1,13 @@
+{
+  "status": "models_locked_awaiting_new_unmeasured_batch",
+  "files": {
+    "configs/benchmarks/assay_rank_blind_v1.json": "7fb4124265bd5e5b52b5bc75192e1ccbe76c22fce5b6c995900ee354d73e7885",
+    "scripts/assay_rank_blind_v1.py": "e7d0b0158e453f03d9e8f28d991224b16dfbee765e798da47cf3ac3444b5bf75",
+    "results/assay_rank_within_target_v1/models.json": "e47e957ef4864981b529aa29a99827ce6bc79b65eeea288de101ea31a59431cf",
+    "results/assay_rank_within_target_v1/oof.csv": "5b488b20503d425d043eb3746190a20da8bb4c86c7f4d6195c5a2bc54fcf11b3",
+    "results/assay_tail_transfer_v1/model_parameters.json": "71e5229a31d94eeadbdc72037e54535d5def55b83b1175dbaf7709a004703128",
+    "scripts/evaluate_target_conditioned_ranker_v1.py": "23820d879847938787fe205bc2b780056cdd8a9f4f2c8e701e57faad2ccc6446",
+    "data/hf_aux_benchmark_v1/abcdr_binding/curated/trast_set.csv": "3c59f7018fc44c9da585c72434c63885ae830099385c948e153c73f190730d12"
+  },
+  "candidate_prediction": "Within-target models only. The tail classifiers are archived for provenance."
+}

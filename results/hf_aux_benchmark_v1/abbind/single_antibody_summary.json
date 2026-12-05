@@ -1,0 +1,145 @@
+{
+  "summary": {
+    "label": "single_antibody",
+    "n_complexes": 12,
+    "n_rows": 280,
+    "rho_dils": {
+      "mean": -0.2171066754820868,
+      "median": -0.15186931371667192,
+      "fraction_negative": 0.8333333333333334,
+      "ci95": [
+        -0.37531075394588975,
+        -0.06442223930247512
+      ]
+    },
+    "rho_complex": {
+      "mean": -0.16400810028540524,
+      "median": -0.15484862770119012,
+      "fraction_negative": 0.75,
+      "ci95": [
+        -0.3380651098572063,
+        -0.00998047351576204
+      ]
+    },
+    "rho_composition": {
+      "mean": 0.08155834447880377,
+      "median": 0.05630809774276303,
+      "fraction_negative": 0.3333333333333333,
+      "ci95": [
+        -0.03285847294368092,
+        0.2170325504880713
+      ]
+    },
+    "permutation_p_dils": 0.0009998000399920016
+  },
+  "halves": {
+    "A": {
+      "label": "half_A",
+      "n_complexes": 3,
+      "n_rows": 57,
+      "rho_dils": {
+        "mean": -0.2641831354543261,
+        "median": -0.11108395718754097,
+        "fraction_negative": 0.6666666666666666,
+        "ci95": [
+          -0.7562661989798207,
+          0.07480074980438343
+        ]
+      },
+      "rho_complex": {
+        "mean": -0.18383796656838777,
+        "median": -0.2058756006542426,
+        "fraction_negative": 1.0,
+        "ci95": [
+          -0.29552427381731816,
+          -0.05011402523360257
+        ]
+      },
+      "rho_composition": {
+        "mean": 0.3447364443826461,
+        "median": 0.34197535403046964,
+        "fraction_negative": 0.0,
+        "ci95": [
+          0.02100110240513996,
+          0.6712328767123288
+        ]
+      },
+      "permutation_p_dils": 0.03659268146370726
+    },
+    "B": {
+      "label": "half_B",
+      "n_complexes": 9,
+      "n_rows": 223,
+      "rho_dils": {
+        "mean": -0.201414522158007,
+        "median": -0.1539610693512875,
+        "fraction_negative": 0.8888888888888888,
+        "ci95": [
+          -0.3585013985672833,
+          -0.0382775777591364
+        ]
+      },
+      "rho_complex": {
+        "mean": -0.15739814485774442,
+        "median": -0.11550205329921229,
+        "fraction_negative": 0.6666666666666666,
+        "ci95": [
+          -0.38660705821257857,
+          0.04069104299473614
+        ]
+      },
+      "rho_composition": {
+        "mean": -0.006167688822477037,
+        "median": 0.050114025233602574,
+        "fraction_negative": 0.4444444444444444,
+        "ci95": [
+          -0.08086391899171883,
+          0.06229140441455643
+        ]
+      },
+      "permutation_p_dils": 0.0065986802639472104
+    }
+  },
+  "families": {
+    "botulinum neurotoxin type a": {
+      "n_complexes": 1,
+      "mean_rho": 0.2634877454665004
+    },
+    "envelope glycoprotein gp160": {
+      "n_complexes": 1,
+      "mean_rho": -0.7562661989798207
+    },
+    "epidermal growth factor receptor": {
+      "n_complexes": 1,
+      "mean_rho": -0.020792726936499428
+    },
+    "hen egg white lysozyme": {
+      "n_complexes": 3,
+      "mean_rho": -0.2616082291461706
+    },
+    "integrin alpha 1, (residues 169-360)": {
+      "n_complexes": 1,
+      "mean_rho": -0.016746614133934003
+    },
+    "lysozyme": {
+      "n_complexes": 1,
+      "mean_rho": -0.29179466096643103
+    },
+    "membrane-type serine protease 1": {
+      "n_complexes": 1,
+      "mean_rho": -0.5835203781754599
+    },
+    "receptor protein-tyrosine kinase erbb-2": {
+      "n_complexes": 1,
+      "mean_rho": -0.14977755808205634
+    },
+    "receptor tyrosine-protein kinase erbb-2": {
+      "n_complexes": 1,
+      "mean_rho": -0.1539610693512875
+    },
+    "vascular endothelial growth factor a": {
+      "n_complexes": 1,
+      "mean_rho": -0.11108395718754097
+    }
+  }
+}

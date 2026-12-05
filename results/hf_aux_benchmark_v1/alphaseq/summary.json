@@ -1,0 +1,12 @@
+{
+  "n_datasets": 8,
+  "n_targets": 19,
+  "means": {
+    "composition": 0.27873717674579623,
+    "esm2": 0.642457893856552,
+    "composition_esm2": 0.6476410558321909
+  },
+  "fraction_esm2_beats_composition": 1.0,
+  "fraction_combo_beats_composition": 1.0,
+  "claim_boundary": "optimistic random-fold sequence benchmark on public AlphaSeq affinity; not cluster-held-out, not IDP/peptide, not binding validation"
+}

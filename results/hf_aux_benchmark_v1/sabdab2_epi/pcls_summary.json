@@ -1,0 +1,8 @@
+{
+  "n_complexes": 29,
+  "n_positive": 25,
+  "mean_advantage": 0.546009513121759,
+  "median_advantage": 0.5336574147099797,
+  "fraction_positive": 0.8620689655172413,
+  "claim_boundary": "peptide-side development pilot; not the frozen H3 ECLS; not binding"
+}

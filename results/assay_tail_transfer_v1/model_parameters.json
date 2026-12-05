@@ -1,0 +1,107 @@
+{
+  "status": "retrospective_development_only_previously_exposed_assays",
+  "targets": [
+    "1mlc",
+    "1n8z",
+    "2fjg"
+  ],
+  "n": 150,
+  "fit": {
+    "scaler": "StandardScaler",
+    "estimator": "LogisticRegression",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "class_weight": null
+  },
+  "arms": {
+    "sequence": {
+      "feature_order": [
+        "heavy_length",
+        "heavy_aromatic_fraction",
+        "heavy_charged_fraction",
+        "light_length",
+        "light_aromatic_fraction",
+        "light_charged_fraction"
+      ],
+      "mean": [
+        118.66666666666667,
+        0.1409670247574717,
+        0.15842723788794683,
+        108.33333333333333,
+        0.10466146503186707,
+        0.15376261110634748
+      ],
+      "scale": [
+        1.699673171197595,
+        0.010340264263036126,
+        0.01068978121979012,
+        0.942809041582064,
+        0.009173198914738117,
+        0.010304258838972392
+      ],
+      "coefficients": [
+        -0.16019376572091748,
+        0.2915230062837481,
+        0.5990281537575426,
+        -0.17243425680252233,
+        0.0040238360382269635,
+        -0.11812830342234465
+      ],
+      "intercept": -0.0024010890962562464
+    },
+    "sequence_plus_iptm": {
+      "feature_order": [
+        "heavy_length",
+        "heavy_aromatic_fraction",
+        "heavy_charged_fraction",
+        "light_length",
+        "light_aromatic_fraction",
+        "light_charged_fraction",
+        "af2_iptm",
+        "boltz2_iptm",
+        "chai1_iptm"
+      ],
+      "mean": [
+        118.66666666666667,
+        0.1409670247574717,
+        0.15842723788794683,
+        108.33333333333333,
+        0.10466146503186707,
+        0.15376261110634748,
+        0.49444371461868286,
+        0.6139874058961868,
+        0.5525147207578023
+      ],
+      "scale": [
+        1.699673171197595,
+        0.010340264263036126,
+        0.01068978121979012,
+        0.942809041582064,
+        0.009173198914738117,
+        0.010304258838972392,
+        0.1705717250889955,
+        0.14793477371037098,
+        0.11392547207630369
+      ],
+      "coefficients": [
+        -0.08400960475645207,
+        0.22420687046234958,
+        0.7170716319451464,
+        -0.16026215144088418,
+        0.05888057536852116,
+        -0.13433373826975975,
+        0.0963716613113885,
+        0.8306213391953754,
+        -0.47767610217540546
+      ],
+      "intercept": 0.010680111342262133
+    }
+  },
+  "score": "signed logit for selected assay tails",
+  "protocol_sha256": "50d4592b753164d64afab22f27efd73b52d4244c8cd7b713249703f917f77930",
+  "script_sha256": "6fc2e3e7d39cc38ed8acc8ba26761d49d9823302618822df17bff9f862a5e72c",
+  "numpy_version": "2.5.0",
+  "sklearn_version": "1.9.0",
+  "python_version": "3.14.5"
+}

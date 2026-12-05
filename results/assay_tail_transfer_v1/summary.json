@@ -1,0 +1,62 @@
+{
+  "status": "retrospective_development_only_previously_exposed_assays",
+  "endpoint": "Upper tail vs lower tail within each published binding_score assay, using its declared direction. Use only benchmark rank, with no assumed absolute binding threshold or conversion to Kd.",
+  "targets": [
+    "1mlc",
+    "1n8z",
+    "2fjg"
+  ],
+  "held_target_folds": {
+    "1mlc": {
+      "train_n": 100,
+      "test_n": 50,
+      "auroc": {
+        "sequence": 0.23600000000000002,
+        "sequence_plus_iptm": 0.3216,
+        "af2_iptm": 0.6288,
+        "boltz2_iptm": 0.5536,
+        "chai1_iptm": 0.45280000000000004
+      },
+      "added_structure_delta_auroc": 0.08559999999999998
+    },
+    "1n8z": {
+      "train_n": 100,
+      "test_n": 50,
+      "auroc": {
+        "sequence": 0.23120000000000004,
+        "sequence_plus_iptm": 0.34879999999999994,
+        "af2_iptm": 0.6384,
+        "boltz2_iptm": 0.72,
+        "chai1_iptm": 0.3584
+      },
+      "added_structure_delta_auroc": 0.1175999999999999
+    },
+    "2fjg": {
+      "train_n": 100,
+      "test_n": 50,
+      "auroc": {
+        "sequence": 0.31520000000000004,
+        "sequence_plus_iptm": 0.5024,
+        "af2_iptm": 0.368,
+        "boltz2_iptm": 0.688,
+        "chai1_iptm": 0.5936
+      },
+      "added_structure_delta_auroc": 0.18719999999999992
+    }
+  },
+  "equal_target_mean_auroc": {
+    "sequence": 0.26080000000000003,
+    "sequence_plus_iptm": 0.3909333333333333,
+    "af2_iptm": 0.5450666666666666,
+    "boltz2_iptm": 0.6538666666666667,
+    "chai1_iptm": 0.46826666666666666
+  },
+  "mean_added_structure_delta_auroc": 0.13013333333333327,
+  "independent_blind_results": 0,
+  "automatic_candidate_selection": false,
+  "protocol_sha256": "50d4592b753164d64afab22f27efd73b52d4244c8cd7b713249703f917f77930",
+  "script_sha256": "6fc2e3e7d39cc38ed8acc8ba26761d49d9823302618822df17bff9f862a5e72c",
+  "numpy_version": "2.5.0",
+  "sklearn_version": "1.9.0",
+  "python_version": "3.14.5"
+}

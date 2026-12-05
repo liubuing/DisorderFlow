@@ -1,0 +1,74 @@
+{
+  "antifold_designs": 200,
+  "antifold_unique_h3": 125,
+  "antifold_dev_pass_fraction": 1.0,
+  "antifold_mean_n_mut": 5.245,
+  "antifold_mutated_positions": [],
+  "mpnn_shortlist_n": 51,
+  "mpnn_unique_h3": 51,
+  "mpnn_dev_pass_fraction": 1.0,
+  "mpnn_mean_n_mut": 7.0588235294117645,
+  "selected": [
+    {
+      "design_id": "4HIX-AF001",
+      "h3": "VREDYSYGVFDY",
+      "af_score": 1.1296,
+      "n_mut": 6
+    },
+    {
+      "design_id": "4HIX-AF002",
+      "h3": "VRYDEFYGAMDY",
+      "af_score": 1.0714,
+      "n_mut": 5
+    },
+    {
+      "design_id": "4HIX-AF003",
+      "h3": "VRHDRYYGTADY",
+      "af_score": 1.0707,
+      "n_mut": 5
+    },
+    {
+      "design_id": "4HIX-AF004",
+      "h3": "VRMDMYYGAIDY",
+      "af_score": 1.0488,
+      "n_mut": 5
+    },
+    {
+      "design_id": "4HIX-AF005",
+      "h3": "VREDVSFGTMDY",
+      "af_score": 1.035,
+      "n_mut": 6
+    },
+    {
+      "design_id": "4HIX-AF006",
+      "h3": "VRHDARYGSFDY",
+      "af_score": 1.0253,
+      "n_mut": 5
+    },
+    {
+      "design_id": "4HIX-AF007",
+      "h3": "VRMDLSSGAPDY",
+      "af_score": 1.0232,
+      "n_mut": 5
+    },
+    {
+      "design_id": "4HIX-AF008",
+      "h3": "VRWDLRYGSMDY",
+      "af_score": 1.0151,
+      "n_mut": 5
+    },
+    {
+      "design_id": "4HIX-AF009",
+      "h3": "VRYDIRFGAFDY",
+      "af_score": 0.9952,
+      "n_mut": 5
+    },
+    {
+      "design_id": "4HIX-AF010",
+      "h3": "VRQDGSYGHMDY",
+      "af_score": 0.9801,
+      "n_mut": 6
+    }
+  ],
+  "claim_boundary": "generator comparison only; no binding/affinity claim"
+}

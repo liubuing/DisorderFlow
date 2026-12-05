@@ -1,0 +1,39 @@
+{
+  "target": "4HIX / amyloid-beta N terminus",
+  "stage": "sample_draw_registered_before_measurement",
+  "protocol_sha256": "32d614af0a427381e56890084e8c3d8a05c44043c4a83b5a33f1b5db38f4e87f",
+  "script_sha256": "175ec3127495955bc58c3dd6b1d68d869bc3ba89ade2eb5a8c0b4753c3171585",
+  "inputs_sha256": {
+    "results/design_v1_20261101/mpnn_designs.json": "ff07e18ec701475e5094ca59a201df44bb95785fa42eafc27054ce957d8bb0c8",
+    "results/hf_aux_benchmark_v1/antifold_4hix/antifold_all_scores.csv": "d1d1a369bc83f9aea34c219391f092017f98a1cf88b102c6bcefede23710ea77",
+    "experiments/wetlab_bli_v2_20261118/selected_constructs.csv": "014509b8b1d1134fb413aa7f9e7024a02e5d9c3f6a11ba2581b4c926945a3453"
+  },
+  "cohorts": {
+    "proteinmpnn": {
+      "eligible_unique": 60,
+      "drawn": 8,
+      "also_on_historical_shortlist": 1
+    },
+    "antifold": {
+      "eligible_unique": 125,
+      "drawn": 10,
+      "also_on_historical_shortlist": 1
+    }
+  },
+  "designs": 18,
+  "identified_controls": 2,
+  "unassigned_control_slots": 1,
+  "results_at_registration": 0,
+  "pending": [
+    "facility contact and schedule",
+    "construct review",
+    "unrelated control identity",
+    "facility-specific measurement and hit criteria before unblinding"
+  ],
+  "operator_handoff": "Make a working copy of operator/blank_measurement_form.csv. Custodian retains the sample key and registration digest. No specimens are recorded as prepared.",
+  "ranking_scope": "Source scores archived within each generator only. Full-pool recall cannot be recovered from partial measurements.",
+  "artifact_sha256": {
+    "custodian/sample_key.csv": "e0857c20f88b0d1b07a7432e0a93eeee719532499f70a34a285aab2422c12a7b",
+    "operator/blank_measurement_form.csv": "99c207b2d07197e34297aa5c124cc2c1b794a809fbb7e8ac0a4e4e1e2f336300"
+  }
+}
