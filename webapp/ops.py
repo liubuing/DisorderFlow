@@ -196,7 +196,7 @@ def design_disease(params: dict, outdir: Path, progress: Progress = _noop) -> Op
     - 设计几何用支架真实 PDB（知识库 pdb_file），没有时才退到 α-helix 模板并显著标注；
     - 表位做 provenance 记录 + 表面性质报告（供 CDR 互补性人工判读），不参与打分；
     - AF2 multimer 复合体验证为可选开关（默认关）：CDR 嫁接回支架全长序列 +
-      表位连续肽段 → alphafold2_multimer_v3 → 接口级联阈值 → Quality 分档。
+      表位连续肽段 → alphafold2_multimer_v3 → AF2 界面结构置信度。
     """
     import cascade_filter as cf
     import misfolding_knowledge_base as mkb
@@ -258,7 +258,7 @@ def design_disease(params: dict, outdir: Path, progress: Progress = _noop) -> Op
     progress(0.15, desc="设计抗体序列")
     if tool.startswith("BFN"):
         report, fasta_text, results = run_bfn_protein(
-            ab_pdb, region, samples, stochastic, eval_mode)
+            ab_pdb, region, samples, stochastic, eval_mode, defer_cascade=True)
     elif tool == "ProteinMPNN":
         chain = region.split(":", 1)[0]
         report, fasta_text, results = run_mpnn(ab_pdb, chain, samples, 0.1, 42, "")
@@ -268,12 +268,13 @@ def design_disease(params: dict, outdir: Path, progress: Progress = _noop) -> Op
 
     from webapp.state import cascade_settings
     thresholds, weights = cascade_settings("misfolding_disease")
-    filtered, cascade_report = results, ""
     try:
-        filtered, cascade_report = cf.apply_cascade_misfolding(
-            results, use_af2=False, thresholds=thresholds, weights=weights)
-    except Exception:  # noqa: BLE001 - 级联失败不阻断产出
-        filtered = results
+        ranked, cascade_report = cf.apply_cascade_misfolding(
+            results, use_af2=False, thresholds=thresholds, weights=weights,
+            use_bfn_confidence=False)
+    except Exception as exc:  # 保留原始 FASTA，避免把未筛选候选送入 AF2
+        ranked = []
+        cascade_report = f"序列初筛失败：{type(exc).__name__}: {exc}"
 
     # ── 表位表面性质报告（口径 v1：只做判读辅助，不参与打分） ──
     epitope_report = ""
@@ -306,12 +307,12 @@ def design_disease(params: dict, outdir: Path, progress: Progress = _noop) -> Op
     af2_notes: list[str] = []
     antigen_seq = ""
     af2_artifacts: list[Path] = []
-    if af2_validate:
+    if af2_validate and ranked:
         try:
             progress(0.5, desc="AF2 复合体验证")
             from af2_validator import validate_sequences
 
-            candidates = (filtered or results)[:af2_topk]
+            candidates = ranked[:af2_topk]
             for index, item in enumerate(candidates):
                 designed = (item.get("sequence") or "").replace("/", "").strip()
                 if tool.startswith("BFN"):
@@ -379,15 +380,15 @@ def design_disease(params: dict, outdir: Path, progress: Progress = _noop) -> Op
             af2_notes.append(f"AF2 复合体验证跳过: {type(exc).__name__}: {exc}")
 
     # ── 结果表：AF2 开启时附接口列 ──
-    ranked = filtered or results
     record_rows = []
     for index, item in enumerate(ranked, 1):
         row = {
-            "Rank": index,
+            "序列初筛顺序": index,
             "Sequence": (item.get("sequence") or "")[:40],
             "PPL": round(item["ppl"], 2) if item.get("ppl") is not None else "-",
-            "pLDDT": round(item["plddt"], 3) if item.get("plddt") is not None else "-",
-            "ipTM": round(item["iptm"], 3) if item.get("iptm") is not None else "-",
+            "BFN pLDDT": round(item["plddt"], 3) if item.get("plddt") is not None else "-",
+            "BFN ipTM": round(item["iptm"], 3) if item.get("iptm") is not None else "-",
+            "结合实测状态": "本次无实测记录",
         }
         if af2_validate:
             validated = af2_map.get(index - 1)
@@ -398,7 +399,7 @@ def design_disease(params: dict, outdir: Path, progress: Progress = _noop) -> Op
                 "AF2 ipTM": round(iptm, 3) if iptm is not None else "-",
                 "AF2 maxPAE": (round(validated["max_pae"], 1)
                                if validated and validated.get("max_pae") is not None else "-"),
-                "Quality": confidence_quality_label(iptm, confidence_thresholds, "iptm")
+                "AF2 界面结构置信度": confidence_quality_label(iptm, confidence_thresholds, "iptm")
                 if iptm is not None else "-",
             })
         record_rows.append(row)
@@ -434,8 +435,8 @@ def design_disease(params: dict, outdir: Path, progress: Progress = _noop) -> Op
     context.extend(af2_notes)
     log = "\n\n".join(part for part in ["\n".join(context), report, cascade_report]
                       if part.strip())
-    if not filtered and not af2_map:
-        return OpResult("warn", "设计完成但没有候选通过级联", columns, rows, log)
+    if not ranked:
+        return OpResult("warn", "没有候选通过序列初筛", columns, rows, log, artifacts)
     summary = f"完成 · {len(ranked)} 条候选 · 表位 {epitope or '—'}"
     if af2_validate:
         summary += f" · AF2 {len(af2_map)}/{len(grafted)} 成功"

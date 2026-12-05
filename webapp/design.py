@@ -281,7 +281,7 @@ def run_bfn_antibody(pdb_path, heavy, light, num_samples, stochastic, eval_mode)
     if diag:
         lines.append(diag)
     return '\n'.join(lines), fasta_str, results_list
-def run_bfn_protein(pdb_path, region_spec, num_samples, stochastic, eval_mode):
+def run_bfn_protein(pdb_path, region_spec, num_samples, stochastic, eval_mode, *, defer_cascade=False):
     # 通用蛋白区域设计 Web 入口：与抗体版同构，只是用 mask_region 按区域遮蔽
     from disorderflow.datasets.protein import preprocess_protein_structure
     from disorderflow.utils.train import recursive_to
@@ -356,7 +356,8 @@ def run_bfn_protein(pdb_path, region_spec, num_samples, stochastic, eval_mode):
 
     # Cascade filter
     pdb_name = os.path.basename(pdb_path).replace('.pdb', '')
-    filtered, filter_report = cf.apply_cascade(results_list)
+    # The disease workbench applies its sequence-only cascade after generation.
+    filtered, filter_report = ([], "") if defer_cascade else cf.apply_cascade(results_list)
     if filtered:
         fasta_str, best_filtered = cf.format_filtered_fasta(filtered, f"BFN_protein_{pdb_name}")
         lines.append("")
@@ -371,7 +372,8 @@ def run_bfn_protein(pdb_path, region_spec, num_samples, stochastic, eval_mode):
             tag = f"BFN_protein_{pdb_name}_sample_{idx} PPL={ppl_val:.2f} pLDDT={plddt_v:.2f} ipTM={iptm_v:.2f} PAE={pae_v:.1f} region={region_spec}"
             if rec: tag += f" {rec}"
             fasta_lines.append(f">{tag}\n{seq}")
-        fasta_lines.append(f">BFN_protein_{pdb_name}_best PPL={best_ppl:.2f}\n{best_seq}")
+        if not defer_cascade:
+            fasta_lines.append(f">BFN_protein_{pdb_name}_best PPL={best_ppl:.2f}\n{best_seq}")
         fasta_str = '\n'.join(fasta_lines)
         lines.append("")
         lines.append(filter_report)

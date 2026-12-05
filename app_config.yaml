@@ -105,12 +105,9 @@ misfolding_disease:
   cascade:
     thresholds:
       entropy_max: 2.8
-      iptm_min: 0.25
       ppl_max: 200.0
     weights:
       entropy_inv: 0.1
-      iptm: 0.45
-      plddt: 0.15
       ppl_inv: 0.15
       recovery: 0.15
   defaults:

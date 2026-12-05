@@ -109,6 +109,8 @@ def apply_cascade(
     results: List[Dict],
     thresholds: Optional[Dict] = None,
     weights: Optional[Dict] = None,
+    *,
+    use_bfn_confidence: bool = True,
 ) -> Tuple[List[Dict], str]:
     """Apply three-stage cascade filter and return (filtered_results, report).
 
@@ -127,6 +129,8 @@ def apply_cascade(
     """
     th = {**DEFAULT_THRESHOLDS, **(thresholds or {})}
     w = {**DEFAULT_WEIGHTS, **(weights or {})}
+    if not use_bfn_confidence:
+        w.update(iptm=0.0, plddt=0.0)
 
     report_lines = []
     n_input = len(results)
@@ -147,10 +151,10 @@ def apply_cascade(
         off_iptm = r.get('off_target_iptm')
         immuno = r.get('immunogenicity')
 
-        if plddt is not None and plddt < th['plddt_min']:
+        if use_bfn_confidence and plddt is not None and plddt < th['plddt_min']:
             stage1_reasons['plddt'] += 1
             continue
-        if iptm is not None and iptm < th['iptm_min']:
+        if use_bfn_confidence and iptm is not None and iptm < th['iptm_min']:
             stage1_reasons['iptm'] += 1
             continue
         if ppl is not None and ppl > th['ppl_max']:
@@ -223,8 +227,6 @@ def apply_cascade(
     max_ent = max(entropies) if entropies else 2.996
 
     for r in stage2:
-        plddt = r.get('plddt', 0.0) or 0.0
-        iptm = r.get('iptm', 0.0) or 0.0
         ppl = r.get('ppl')
         entropy = r.get('entropy')
         recovery = r.get('recovery', 0.0) or 0.0
@@ -258,10 +260,11 @@ def apply_cascade(
         complexity = _cdr_complexity(seq) if seq else 1.0
         r['complexity'] = round(complexity, 4)
 
+        confidence_score = 0.0
+        if use_bfn_confidence:
+            confidence_score = w['iptm'] * (r.get('iptm') or 0.0) + w['plddt'] * (r.get('plddt') or 0.0)
         composite = (
-            w['iptm'] * iptm +
-            w['plddt'] * plddt +
-            quality_score +
+            confidence_score + quality_score +
             w['recovery'] * recovery +
             w.get('complexity', 0.10) * complexity
         )
@@ -527,7 +530,8 @@ MISFOLDING_AF2_WEIGHTS = {
 }
 
 
-def apply_cascade_misfolding(results, use_af2=False, thresholds=None, weights=None):
+def apply_cascade_misfolding(results, use_af2=False, thresholds=None, weights=None, *,
+                             use_bfn_confidence=True):
     """Apply misfolding-disease-aware cascade with IDP-relaxed thresholds.
 
     ``thresholds``/``weights`` come from app_config.misfolding_disease.cascade and
@@ -543,6 +547,7 @@ def apply_cascade_misfolding(results, use_af2=False, thresholds=None, weights=No
         results,
         thresholds={**MISFOLDING_CASCADE_THRESHOLDS, **(thresholds or {})},
         weights={**MISFOLDING_CASCADE_WEIGHTS, **(weights or {})},
+        use_bfn_confidence=use_bfn_confidence,
     )
 
 

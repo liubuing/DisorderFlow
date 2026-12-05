@@ -447,24 +447,20 @@
 
   function renderTable(table, columns, rows) {
     const cols = visibleColumns(columns);
-    const shown = cols.map((c) => c.index);
-    const qualityIndex = cols.findIndex((c) => /quality/i.test(c.name));
-    const head = `<thead><tr>${cols.map((c) => {
-      const numeric = /^(Rank|PPL|Entropy|pLDDT|ipTM|PAE|Composite|Position|pTM|InterfacePAE)$/i.test(c.name);
-      return `<th class="${numeric ? "n" : ""}">${escapeHtml(c.name)}</th>`;
-    }).join("")}</tr></thead>`;
+    const numeric = /^(Rank|序列初筛顺序|PPL|Entropy|(?:BFN |AF2 )?(?:pLDDT|ipTM)|AF2 maxPAE|PAE|Composite|Position|pTM|InterfacePAE)$/i;
+    const head = `<thead><tr>${cols.map(({ name }) =>
+      `<th class="${numeric.test(name) ? "n" : ""}">${escapeHtml(name)}</th>`
+    ).join("")}</tr></thead>`;
 
-    const body = rows.map((row) => `<tr>${shown.map((index, position) => {
+    const body = rows.map((row) => `<tr>${cols.map(({ name, index }) => {
       const cell = row[index];
-      if (position === qualityIndex) return `<td>${quality(cell)}</td>`;
+      if (/quality/i.test(name) || name === "AF2 界面结构置信度") return `<td>${quality(cell)}</td>`;
       const raw = String(cell ?? "");
       const text = escapeHtml(raw);
-      const numeric = /^(Rank|PPL|Entropy|pLDDT|ipTM|PAE|Composite|Position|pTM|InterfacePAE)$/i
-        .test(cols[position].name);
-      const inner = window.DFBio && /sequence|residue/i.test(cols[position].name)
+      const inner = window.DFBio && /sequence|residue/i.test(name)
         && /^[A-Z]+$/.test(raw)
         ? window.DFBio.residueHtml(raw) : text;
-      return `<td class="${numeric ? "n" : ""}" title="${text}"><span class="cell">${inner}</span></td>`;
+      return `<td class="${numeric.test(name) ? "n" : ""}" title="${text}"><span class="cell">${inner}</span></td>`;
     }).join("")}</tr>`).join("");
 
     table.innerHTML = head + `<tbody>${body}</tbody>`;
